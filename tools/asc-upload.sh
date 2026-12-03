@@ -2,6 +2,9 @@
 # Archive -> upload to App Store Connect -> texts -> screenshots -> attach build -> submit for review.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# dotfiles travel without the dot in the zip
+if [ -f gitignore.txt ]; then mv -f gitignore.txt .gitignore; fi
+if [ -f zenodo.json ]; then mv -f zenodo.json .zenodo.json; fi
 VERSION=$(/usr/bin/awk -F' = ' '/MARKETING_VERSION/{gsub(/;/,"",$2); print $2; exit}' Agogik.xcodeproj/project.pbxproj)
 BUILD=$(/usr/bin/awk -F' = ' '/CURRENT_PROJECT_VERSION/{gsub(/;/,"",$2); print $2; exit}' Agogik.xcodeproj/project.pbxproj)
 echo "Agogik $VERSION ($BUILD)"
