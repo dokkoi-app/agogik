@@ -33,8 +33,9 @@ struct MarketingView: View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             let isPad = w > 700
-            let frameW = isPad ? w * 0.50 : w * 0.80
-            let frameH = frameW * 2.17
+            // iPad screenshots show an iPad, iPhone screenshots an iPhone
+            let frameW = isPad ? w * 0.74 : w * 0.80
+            let frameH = DeviceFrame<EmptyView>.height(forWidth: frameW, pad: isPad)
             ZStack(alignment: .top) {
                 Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
                 VStack(spacing: 10) {
@@ -56,8 +57,8 @@ struct MarketingView: View {
                 .padding(.horizontal, w * 0.07)
                 .padding(.top, h * 0.085)   // clear of the Dynamic Island area
 
-                DeviceFrame(width: frameW) {
-                    PhoneScreen(scene: scene, piece: piece)
+                DeviceFrame(width: frameW, pad: isPad) {
+                    PhoneScreen(scene: scene, piece: piece, pad: isPad)
                 }
                 .frame(width: frameW, height: frameH)
                 .position(x: w / 2, y: h * 0.30 + frameH / 2)
@@ -123,25 +124,34 @@ struct CalloutCard: View {
     }
 }
 
-/// A plain phone bezel around app content rendered at iPhone size and scaled to fit.
+/// A plain bezel around app content rendered at the device's own point size and scaled to fit:
+/// an iPhone with its Dynamic Island, or an iPad (no island, thin even bezel, 4:3-ish screen).
 struct DeviceFrame<Content: View>: View {
     var width: CGFloat
+    var pad: Bool = false
     @ViewBuilder var content: Content
-    let inner = CGSize(width: 393, height: 852)
+
+    static func inner(pad: Bool) -> CGSize { pad ? CGSize(width: 820, height: 1180) : CGSize(width: 393, height: 852) }
+    static func bezel(_ width: CGFloat, pad: Bool) -> CGFloat { width * (pad ? 0.022 : 0.035) }
+    static func height(forWidth width: CGFloat, pad: Bool) -> CGFloat {
+        let i = inner(pad: pad), b = bezel(width, pad: pad)
+        return i.height * (width - b * 2) / i.width + b * 2
+    }
 
     var body: some View {
-        let bezel = width * 0.035
+        let inner = Self.inner(pad: pad)
+        let bezel = Self.bezel(width, pad: pad)
         let scale = (width - bezel * 2) / inner.width
         ZStack(alignment: .top) {
-            RoundedRectangle(cornerRadius: width * 0.13).fill(Color.black)
+            RoundedRectangle(cornerRadius: pad ? width * 0.045 : width * 0.13).fill(Color.black)
             content
                 .frame(width: inner.width, height: inner.height)
                 .background(Color(uiColor: .systemGroupedBackground))
                 .overlay(alignment: .top) {
                     // the Dynamic Island belongs to the drawn iPhone, not to the page behind it
-                    Capsule().fill(Color.black).frame(width: 126, height: 37).padding(.top, 11)
+                    if !pad { Capsule().fill(Color.black).frame(width: 126, height: 37).padding(.top, 11) }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 48))
+                .clipShape(RoundedRectangle(cornerRadius: pad ? 18 : 48))
                 .scaleEffect(scale, anchor: .top)
                 .frame(width: inner.width * scale, height: inner.height * scale, alignment: .top)
                 .padding(.top, bezel)
@@ -163,22 +173,40 @@ enum MarketingData {
 struct PhoneScreen: View {
     let scene: Int
     let piece: Piece?
+    var pad: Bool = false
     @EnvironmentObject var library: Library
     @State private var selection: Double?
 
+    /// iPad screens have room for a taller chart and list.
+    var block: CGFloat { pad ? 380 : 230 }
+
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                Text("9:41").font(.system(size: 16, weight: .semibold)).frame(width: 96)
-                Spacer()
-                HStack(spacing: 5) {
-                    Image(systemName: "cellularbars")
-                    Image(systemName: "wifi")
-                    Image(systemName: "battery.100")
+            if pad {
+                // iPad status bar: time and date on the left, no island
+                HStack {
+                    Text("9:41  Tue Jan 9").font(.system(size: 13, weight: .semibold))
+                    Spacer()
+                    HStack(spacing: 5) {
+                        Image(systemName: "wifi")
+                        Image(systemName: "battery.100")
+                    }
+                    .font(.system(size: 13, weight: .semibold))
                 }
-                .font(.system(size: 14, weight: .semibold)).frame(width: 96)
+                .padding(.horizontal, 22).padding(.top, 8).padding(.bottom, 14)
+            } else {
+                HStack {
+                    Text("9:41").font(.system(size: 16, weight: .semibold)).frame(width: 96)
+                    Spacer()
+                    HStack(spacing: 5) {
+                        Image(systemName: "cellularbars")
+                        Image(systemName: "wifi")
+                        Image(systemName: "battery.100")
+                    }
+                    .font(.system(size: 14, weight: .semibold)).frame(width: 96)
+                }
+                .frame(height: 37).padding(.horizontal, 12).padding(.top, 11).padding(.bottom, 6)
             }
-            .frame(height: 37).padding(.horizontal, 12).padding(.top, 11).padding(.bottom, 6)
             if let p = piece {
                 content(p)
             }
@@ -201,12 +229,12 @@ struct PhoneScreen: View {
                 Text(p.composer).font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 18)
                 card {
                     chart(records: records, primary: own.first, against: refs.first, band: scene == 3)
-                        .frame(height: 230)
+                        .frame(height: block)
                 }
                 if scene == 3, let d = MarketingData.distribution, let o = own.first {
                     List { DistributionSection(distribution: d, curve: o.curve) }
                         .scrollDisabled(true)
-                        .frame(height: 230)
+                        .frame(height: block)
                 } else if scene == 2, let o = own.first, let r = refs.first {
                     listen(o, r)
                 } else if let o = own.first, let r = refs.first {
@@ -303,7 +331,7 @@ struct PhoneScreen: View {
             Text(String(localized: "Thursday lessons")).font(.system(size: 22, weight: .bold)).padding(.horizontal, 18)
             card {
                 chart(records: Array(students.prefix(2)) + Array(refs.prefix(1)), primary: students.first, against: refs.first, band: false)
-                    .frame(height: 230)
+                    .frame(height: block)
             }
             VStack(spacing: 0) {
                 ForEach(Array(students.enumerated()), id: \.offset) { i, r in
