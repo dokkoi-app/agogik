@@ -24,16 +24,23 @@ git push -u origin main
 # 2) Cloudflare D1 + Worker
 cd worker
 npm install --silent
+# Wrangler needs Node.js 22.12 or later. With an older Node, run it on Node 22 fetched by npx (nothing is installed globally).
+if node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)'; then
+  wr() { npx wrangler "$@"; }
+else
+  echo "Node $(node -v) is older than Wrangler needs; running Wrangler on Node 22 through npx."
+  wr() { npx -y node@22 node_modules/wrangler/bin/wrangler.js "$@"; }
+fi
 if grep -q REPLACE_WITH_D1_ID wrangler.toml; then
-  ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s).find(d=>d.name==="agogik");console.log(x?x.uuid:"")})')
+  ID=$(wr d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=(s.trim()?JSON.parse(s):[]).find(d=>d.name==="agogik");console.log(x?x.uuid:"")})' || true)
   if [ -z "$ID" ]; then
-    npx wrangler d1 create agogik >/dev/null
-    ID=$(npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{console.log(JSON.parse(s).find(d=>d.name==="agogik").uuid)})')
+    wr d1 create agogik >/dev/null
+    ID=$(wr d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{console.log(JSON.parse(s).find(d=>d.name==="agogik").uuid)})')
   fi
   node -e 'const fs=require("fs");const f="wrangler.toml";fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace("REPLACE_WITH_D1_ID",process.argv[1]))' "$ID"
 fi
-npx wrangler d1 execute agogik --remote --file=seed/references.sql >/dev/null
-URL=$( (npx wrangler deploy 2>&1 | tee /dev/stderr | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -1) || true )
+wr d1 execute agogik --remote --file=seed/references.sql >/dev/null
+URL=$( (wr deploy 2>&1 | tee /dev/stderr | grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' | head -1) || true )
 cd ..
 if [ -n "$URL" ]; then
   printf '{"api": "%s"}\n' "$URL" > Agogik/Resources/server.json
