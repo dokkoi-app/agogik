@@ -4,11 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BUNDLE=com.agogik.Agogik
-OUT=tools/screenshots
+OUT="$(pwd)/tools/screenshots"   # absolute: simctl resolves paths on its own side
 rm -rf "$OUT" && mkdir -p "$OUT"
 xcodebuild -project Agogik.xcodeproj -scheme Agogik -configuration Debug -sdk iphonesimulator \
   -destination "generic/platform=iOS Simulator" -derivedDataPath build/sim build -quiet
-APP=build/sim/Build/Products/Debug-iphonesimulator/Agogik.app
+APP="$(pwd)/build/sim/Build/Products/Debug-iphonesimulator/Agogik.app"
 
 pick() {  # newest available device whose name matches $1
   xcrun simctl list devices available -j | /usr/bin/python3 -c '
@@ -30,13 +30,13 @@ shoot() {  # udid folder
   xcrun simctl bootstatus "$UDID" -b >/dev/null
   xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiBars 3 --cellularBars 4 --batteryState discharging --batteryLevel 100 || true
   xcrun simctl install "$UDID" "$APP"
-  for LANG in en ja; do
-    mkdir -p "$OUT/$LANG/$DEV"
-    LOCALE=$([ "$LANG" = ja ] && echo ja_JP || echo en_US)
+  for L in en ja; do
+    mkdir -p "$OUT/$L/$DEV"
+    LOCALE=$([ "$L" = ja ] && echo ja_JP || echo en_US)
     for N in 1 2 3 4 5; do
-      xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -AgogikScreenshot "$N" -AppleLanguages "($LANG)" -AppleLocale "$LOCALE" >/dev/null
+      xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -AgogikScreenshot "$N" -AppleLanguages "($L)" -AppleLocale "$LOCALE" >/dev/null
       sleep 5
-      xcrun simctl io "$UDID" screenshot "$OUT/$LANG/$DEV/$N.png" >/dev/null
+      xcrun simctl io "$UDID" screenshot "$OUT/$L/$DEV/$N.png" >/dev/null
     done
   done
   xcrun simctl shutdown "$UDID" || true

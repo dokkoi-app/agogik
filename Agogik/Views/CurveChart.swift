@@ -35,7 +35,8 @@ struct BandPoint: Identifiable {
 enum CurveBuilder {
     static let palette: [Color] = [.orange, .purple, .teal, .brown, .pink, .indigo, .mint]
 
-    /// Values of a curve per beat index, optionally smoothed over ±1 beat. With `relative`, tempo is shown as a percentage
+    /// Values of a curve per beat index, optionally smoothed over about one measure (the phrase shape a musician reads;
+    /// beat-to-beat detail such as a waltz's lilt shows with smoothing off). With `relative`, tempo is shown as a percentage
     /// of the performance's own median pace, so that a fast and a slow performance can be compared by their rubato alone.
     static func values(_ c: PerformanceCurve, metric: CurveMetric, smooth: Bool, relative: Bool = false) -> [Int: Double] {
         var v: [Int: Double] = [:]
@@ -48,7 +49,8 @@ enum CurveBuilder {
             case .dynamics: v[b.index] = b.relLevel
             }
         }
-        return smooth ? Compare.smooth(v, radius: 1) : v
+        let beatsPerMeasure = c.beats.map(\.beat).max() ?? 2
+        return smooth ? Compare.smooth(v, radius: max(1, beatsPerMeasure - 1)) : v
     }
 
     static func points(_ v: [Int: Double]) -> [ChartPoint] {
@@ -142,6 +144,7 @@ struct CurveChart: View {
         }
         .chartXScale(domain: xDomain)
         .chartYScale(domain: yDomain)
+        .chartPlotStyle { $0.clipped() }   // values outside the robust y range must not draw over the rest of the screen
         .chartXAxis {
             AxisMarks(values: axisValues) { value in
                 AxisGridLine()

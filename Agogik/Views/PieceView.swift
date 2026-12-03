@@ -232,7 +232,7 @@ struct PieceView: View {
                 .frame(maxWidth: 220)
                 Spacer()
                 Menu {
-                    Toggle("Smooth (3 beats)", isOn: $smooth)
+                    Toggle("Smooth (about one measure)", isOn: $smooth)
                     if metric == .tempo { Toggle("Tempo relative to each performance's pace", isOn: $relativeTempo) }
                     if distribution != nil { Toggle("Show distribution", isOn: $showBand) }
                 } label: {

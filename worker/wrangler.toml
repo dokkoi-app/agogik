@@ -7,7 +7,7 @@ keep_vars = true
 [[d1_databases]]
 binding = "DB"
 database_name = "agogik"
-database_id = "4e947286-ce14-4c27-8b4a-f46e4f5fc559"
+database_id = "REPLACE_WITH_D1_ID"
 
 [vars]
 APP_STORE_URL = "https://apps.apple.com/app/agogik"

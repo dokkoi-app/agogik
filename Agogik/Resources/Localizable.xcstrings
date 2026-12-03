@@ -1563,13 +1563,13 @@
         }
       }
     },
-    "Smooth (3 beats)": {
+    "Smooth (about one measure)": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "なめらかに（3拍）"
+            "value": "なめらかに（約1小節）"
           }
         }
       }

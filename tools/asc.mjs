@@ -4,8 +4,8 @@
 //   node tools/asc.mjs shots   tools/screenshots
 //   node tools/asc.mjs submit  1.0 <buildNumber>
 //   node tools/asc.mjs check
-// API key: env ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY_PATH (or ASC_PRIVATE_KEY), otherwise the Mac keychain
-// items used by the other apps' tools/asc-notes.mjs, otherwise the items "agogik-asc" (key-id, issuer-id, private-key).
+// API key (Agogik's own, App Manager): env ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY_PATH (or ASC_PRIVATE_KEY),
+// otherwise the login-keychain items "agogik-asc" (key-id, issuer-id, private-key) saved by tools/asc-key.sh.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -19,7 +19,13 @@ function keychain(service, account) {
   try {
     const args = ["find-generic-password", "-s", service, "-w"];
     if (account) args.splice(3, 0, "-a", account);
-    return execFileSync("security", args, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    const v = execFileSync("security", args, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    // `security -w` prints multi-line secrets (the .p8 key) as hex
+    if (/^([0-9a-f]{2})+$/i.test(v) && v.length > 64) {
+      const t = Buffer.from(v, "hex").toString("utf8");
+      if (t.includes("PRIVATE KEY")) return t.trim();
+    }
+    return v;
   } catch { return null; }
 }
 
@@ -63,8 +69,6 @@ function credentials() {
     return { kid: process.env.ASC_KEY_ID, issuer: process.env.ASC_ISSUER_ID,
              key: process.env.ASC_PRIVATE_KEY ?? fs.readFileSync(process.env.ASC_PRIVATE_KEY_PATH, "utf8") };
   }
-  const sib = keyFromSiblingTools();
-  if (sib) return sib;
   const kid = keychain("agogik-asc", "key-id"), issuer = keychain("agogik-asc", "issuer-id"), key = keychain("agogik-asc", "private-key");
   if (kid && issuer && key) return { kid, issuer, key };
   console.error("App Store Connect API key not found. Run once:  bash tools/asc-key.sh");
@@ -232,6 +236,7 @@ try {
   else if (cmd === "shots") await shots(rest[0] ?? "tools/screenshots");
   else if (cmd === "submit") await submit(rest[0], rest[1]);
   else if (cmd === "check") await check();
+  else if (cmd === "key") { credentials(); console.log("ok"); }
   else { console.error("usage: asc.mjs texts|shots|submit|check"); process.exit(1); }
 } catch (e) {
   console.error(String(e));

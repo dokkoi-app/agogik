@@ -33,7 +33,7 @@ struct MarketingView: View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             let isPad = w > 700
-            let frameW = isPad ? w * 0.62 : w * 0.80
+            let frameW = isPad ? w * 0.50 : w * 0.80
             let frameH = frameW * 2.17
             ZStack(alignment: .top) {
                 Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
@@ -60,12 +60,12 @@ struct MarketingView: View {
                     PhoneScreen(scene: scene, piece: piece)
                 }
                 .frame(width: frameW, height: frameH)
-                .position(x: w / 2, y: h * (isPad ? 0.33 : 0.30) + frameH / 2)
+                .position(x: w / 2, y: h * 0.30 + frameH / 2)
 
                 if let callout = callout {
                     callout
                         .scaleEffect(isPad ? 1.5 : 1.0)
-                        .position(x: w * (scene % 2 == 0 ? 0.30 : 0.70), y: h * (isPad ? 0.80 : 0.78))
+                        .position(x: w * (scene % 2 == 0 ? 0.32 : 0.68), y: h * 0.935)   // below the screen content, never over it
                         .shadow(color: .black.opacity(0.18), radius: 16, y: 8)
                 }
             }
@@ -193,7 +193,7 @@ struct PhoneScreen: View {
                 if scene == 3, let d = MarketingData.distribution, let o = own.first {
                     List { DistributionSection(distribution: d, curve: o.curve) }
                         .scrollDisabled(true)
-                        .frame(height: 420)
+                        .frame(height: 230)
                 } else if let o = own.first, let r = refs.first {
                     insights(o, r)
                 }
@@ -230,7 +230,7 @@ struct PhoneScreen: View {
     }
 
     func insights(_ o: PerformanceRecord, _ r: PerformanceRecord) -> some View {
-        let devs = Compare.deviations(o.curve, against: r.curve).filter { $0.kind == .rushed || $0.kind == .heldBack }.prefix(4)
+        let devs = Compare.deviations(o.curve, against: r.curve).filter { $0.kind == .rushed || $0.kind == .heldBack }.prefix(2)
         return VStack(alignment: .leading, spacing: 10) {
             Text("Where it rushed or held back").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 18)
             VStack(spacing: 0) {
