@@ -101,7 +101,29 @@ async function app() {
   return r.data[0];
 }
 
+/** Takes a version that is waiting for (or in) review back out, so its screenshots and texts can be replaced. */
+async function unlock(appId) {
+  const subs = (await api("GET", `/v1/reviewSubmissions?filter[app]=${appId}&filter[platform]=IOS&limit=20`)).data;
+  let cancelled = false;
+  for (const s of subs) {
+    if (["WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES"].includes(s.attributes.state)) {
+      await api("PATCH", `/v1/reviewSubmissions/${s.id}`, { data: { type: "reviewSubmissions", id: s.id, attributes: { canceled: true } } });
+      console.log(`removed review submission ${s.id} (${s.attributes.state}) from review`);
+      cancelled = true;
+    }
+  }
+  if (!cancelled) return;
+  for (let i = 0; i < 40; i++) {
+    const vs = (await api("GET", `/v1/apps/${appId}/appStoreVersions?filter[platform]=IOS&limit=20`)).data;
+    if (!vs.some((x) => ["WAITING_FOR_REVIEW", "IN_REVIEW"].includes(x.attributes.appStoreState))) return;
+    console.log("waiting for the version to leave review…");
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
+  throw new Error("the version is still in review after 10 minutes; run again later");
+}
+
 async function editableVersion(appId, versionString) {
+  await unlock(appId);
   const r = await api("GET", `/v1/apps/${appId}/appStoreVersions?filter[platform]=IOS&limit=20`);
   const editable = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"];
   let v = r.data.find((x) => x.attributes.versionString === versionString && editable.includes(x.attributes.appStoreState));
@@ -214,9 +236,11 @@ async function submit(versionString, buildNumber) {
   if (build?.attributes.processingState !== "VALID") throw new Error("build did not finish processing in 45 minutes; run again later");
   await api("PATCH", `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: "builds", id: build.id } });
   console.log(`build ${buildNumber} attached to ${versionString}`);
-  const sub = (await api("POST", "/v1/reviewSubmissions", { data: { type: "reviewSubmissions", attributes: { platform: "IOS" },
+  const open = (await api("GET", `/v1/reviewSubmissions?filter[app]=${a.id}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5`)).data;
+  const sub = open[0] ?? (await api("POST", "/v1/reviewSubmissions", { data: { type: "reviewSubmissions", attributes: { platform: "IOS" },
     relationships: { app: { data: { type: "apps", id: a.id } } } } })).data;
-  await api("POST", "/v1/reviewSubmissionItems", { data: { type: "reviewSubmissionItems",
+  const items = (await api("GET", `/v1/reviewSubmissions/${sub.id}/items`)).data;
+  if (!items.length) await api("POST", "/v1/reviewSubmissionItems", { data: { type: "reviewSubmissionItems",
     relationships: { reviewSubmission: { data: { type: "reviewSubmissions", id: sub.id } },
                      appStoreVersion: { data: { type: "appStoreVersions", id: v.id } } } } });
   await api("PATCH", `/v1/reviewSubmissions/${sub.id}`, { data: { type: "reviewSubmissions", id: sub.id, attributes: { submitted: true } } });

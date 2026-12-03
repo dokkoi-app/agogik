@@ -40,6 +40,7 @@ shoot() {  # udid folder
     done
   done
   xcrun simctl shutdown "$UDID" || true
+  if [ "$DEV" = iphone ]; then swift "$(pwd)/tools/cover-island.swift" "$OUT"/*/iphone/*.png; fi
 }
 
 IPHONE=$(pick "iPhone.*Pro Max")

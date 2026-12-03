@@ -54,7 +54,7 @@ struct MarketingView: View {
                         .foregroundStyle(.tertiary)
                 }
                 .padding(.horizontal, w * 0.07)
-                .padding(.top, h * 0.065)
+                .padding(.top, h * 0.085)   // clear of the Dynamic Island area
 
                 DeviceFrame(width: frameW) {
                     PhoneScreen(scene: scene, piece: piece)
@@ -137,6 +137,10 @@ struct DeviceFrame<Content: View>: View {
             content
                 .frame(width: inner.width, height: inner.height)
                 .background(Color(uiColor: .systemGroupedBackground))
+                .overlay(alignment: .top) {
+                    // the Dynamic Island belongs to the drawn iPhone, not to the page behind it
+                    Capsule().fill(Color.black).frame(width: 126, height: 37).padding(.top, 11)
+                }
                 .clipShape(RoundedRectangle(cornerRadius: 48))
                 .scaleEffect(scale, anchor: .top)
                 .frame(width: inner.width * scale, height: inner.height * scale, alignment: .top)
@@ -165,12 +169,16 @@ struct PhoneScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("9:41").font(.system(size: 16, weight: .semibold))
+                Text("9:41").font(.system(size: 16, weight: .semibold)).frame(width: 96)
                 Spacer()
-                Image(systemName: "wifi")
-                Image(systemName: "battery.100")
+                HStack(spacing: 5) {
+                    Image(systemName: "cellularbars")
+                    Image(systemName: "wifi")
+                    Image(systemName: "battery.100")
+                }
+                .font(.system(size: 14, weight: .semibold)).frame(width: 96)
             }
-            .padding(.horizontal, 30).padding(.top, 16).padding(.bottom, 6)
+            .frame(height: 37).padding(.horizontal, 12).padding(.top, 11).padding(.bottom, 6)
             if let p = piece {
                 content(p)
             }
