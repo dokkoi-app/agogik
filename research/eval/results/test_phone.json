@@ -1,0 +1,1911 @@
+{
+ "config": "test_phone",
+ "args": [],
+ "audio": "audio_phone.wav",
+ "split": "test",
+ "performances": 150,
+ "excluded": [
+  "Beethoven__Piano_Sonatas__17-3__KaszoS11M",
+  "Beethoven__Piano_Sonatas__26-3__HONG05M",
+  "Liszt__Sonata__Yeletskiy05M",
+  "Liszt__Transcendental_Etudes__4__LeeE04M"
+ ],
+ "analysed": 150,
+ "covered": 115,
+ "errors": [],
+ "uncovered": [
+  [
+   "Bach__Prelude__bwv_860__YoungS01M",
+   145,
+   145,
+   "unfold"
+  ],
+  [
+   "Balakirev__Islamey__CHEN10M",
+   164,
+   1041,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__12-1__Kleisen05M",
+   75,
+   652,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__16-1__LeeSH02M",
+   282,
+   648,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__16-2__LuoJ04M",
+   78,
+   359,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__17-1__KaszoS09M",
+   1268,
+   1273,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__17-1_no_repeat__KabuliL02M",
+   901,
+   905,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__17-2__USHIKI05M",
+   281,
+   309,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__22-1__KOLESO04M",
+   397,
+   462,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__23-1__Yi02M",
+   277,
+   1046,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__24-1__Lisiecki05M",
+   156,
+   813,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__24-1_no_2_repeat__DeTurck06M",
+   156,
+   545,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__24-1_no_repeat__Lou02M",
+   360,
+   409,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__29-4__ChowK05M",
+   33,
+   1222,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__3-1__Bult-ItoS03M",
+   1033,
+   1064,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__31-1__Zuber04M",
+   164,
+   346,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__31-3_4__AbdelmoulaJS05M",
+   268,
+   528,
+   "unfold"
+  ],
+  [
+   "Beethoven__Piano_Sonatas__5-1__SunD02M",
+   223,
+   847,
+   "unfold"
+  ],
+  [
+   "Chopin__Ballades__1__BuiJL04M",
+   645,
+   653,
+   "unfold"
+  ],
+  [
+   "Chopin__Barcarolle__LeeSH05M",
+   396,
+   463,
+   "unfold"
+  ],
+  [
+   "Chopin__Etudes_op_10__8__KyykhynenT09M",
+   0,
+   378,
+   "unfold"
+  ],
+  [
+   "Chopin__Etudes_op_25__12__HouKimberly03M",
+   28,
+   331,
+   "unfold"
+  ],
+  [
+   "Chopin__Etudes_op_25__5__Levitsky10M",
+   405,
+   429,
+   "unfold"
+  ],
+  [
+   "Debussy__Images_Book_1__1_Reflets_dans_lEau__ParkJH13M",
+   95,
+   373,
+   "unfold"
+  ],
+  [
+   "Debussy__Pour_le_Piano__1__MunA12M",
+   148,
+   487,
+   "unfold"
+  ],
+  [
+   "Glinka__The_Lark__Kleisen07M",
+   297,
+   311,
+   "unfold"
+  ],
+  [
+   "Liszt__Gran_Etudes_de_Paganini__2_La_campanella__LiuC05M",
+   247,
+   284,
+   "unfold"
+  ],
+  [
+   "Liszt__Hungarian_Rhapsodies__6__LiA09M",
+   240,
+   563,
+   "unfold"
+  ],
+  [
+   "Liszt__Mephisto_Waltz__Tysman07M",
+   591,
+   2602,
+   "unfold"
+  ],
+  [
+   "Liszt__Transcendental_Etudes__1__Huang13M",
+   80,
+   92,
+   "unfold"
+  ],
+  [
+   "Mozart__Fantasie_475__Huangci05M",
+   148,
+   682,
+   "unfold"
+  ],
+  [
+   "Schubert__Impromptu_op.90_D.899__1__Teo06M",
+   715,
+   813,
+   "unfold"
+  ],
+  [
+   "Schubert__Impromptu_op142__3__WangH06M",
+   231,
+   431,
+   "unfold"
+  ],
+  [
+   "Schumann__Kreisleriana__1__ParkJH04M",
+   111,
+   240,
+   "unfold"
+  ],
+  [
+   "Schumann__Kreisleriana__1_no_first_repeat__JohannsonP02M",
+   56,
+   192,
+   "none"
+  ]
+ ],
+ "allBeats": {
+  "n": 46034,
+  "meanMs": 77.019803821881,
+  "medianMs": 9.266226749532258,
+  "p90Ms": 89.96441584027247,
+  "within25": 0.7543554763870183,
+  "within50": 0.8537819872268323,
+  "within100": 0.9059390884998045
+ },
+ "onsetBeats": {
+  "n": 42997,
+  "meanMs": 68.1365598681524,
+  "medianMs": 8.912072468703514,
+  "p90Ms": 75.01365807286221,
+  "within25": 0.7698676651859432,
+  "within50": 0.8674093541409866,
+  "within100": 0.9169709514617299
+ },
+ "pieceMedianOfMediansMs": 8.001851996318976,
+ "tempoAbsLog2Err": {
+  "median": 0.037537734211122935,
+  "within5pct": 0.6676977367286034
+ },
+ "levelVelocitySpearman": {
+  "median": 0.797183075133365,
+  "mean": 0.7742456236275614,
+  "n": 115
+ },
+ "realTimeFactor": {
+  "median": 0.008001538961099426
+ },
+ "perPiece": [
+  {
+   "id": "Bach__Fugue__bwv_846__Shi05M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 106,
+   "gtBeats": 106,
+   "confidence": 0.9984005149021125,
+   "repeatMode": "unfold",
+   "pathCost": 0.6581763625144958,
+   "medianMs": 7.247544814617868
+  },
+  {
+   "id": "Bach__Fugue__bwv_848__Zhou01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 217,
+   "gtBeats": 217,
+   "confidence": 0.9562724492801488,
+   "repeatMode": "unfold",
+   "pathCost": 0.8257467746734619,
+   "medianMs": 4.793471687619899
+  },
+  {
+   "id": "Bach__Fugue__bwv_854__MiyashitaM01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 111,
+   "gtBeats": 111,
+   "confidence": 0.9968934869984348,
+   "repeatMode": "unfold",
+   "pathCost": 0.6914428472518921,
+   "medianMs": 3.587565241993218
+  },
+  {
+   "id": "Bach__Fugue__bwv_856__LuoJ01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 211,
+   "gtBeats": 215,
+   "confidence": 0.9973409212042493,
+   "repeatMode": "unfold",
+   "pathCost": 0.6836443543434143,
+   "medianMs": 4.584727585552173
+  },
+  {
+   "id": "Bach__Fugue__bwv_857__Bult-ItoS02M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 228,
+   "gtBeats": 228,
+   "confidence": 0.9294190635231767,
+   "repeatMode": "unfold",
+   "pathCost": 0.6390518546104431,
+   "medianMs": 8.738202963748165
+  },
+  {
+   "id": "Bach__Fugue__bwv_858__Zhang01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 136,
+   "gtBeats": 136,
+   "confidence": 0.9949012804622194,
+   "repeatMode": "unfold",
+   "pathCost": 0.7163172960281372,
+   "medianMs": 8.001851996318976
+  },
+  {
+   "id": "Bach__Fugue__bwv_860__YoungS01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 172,
+   "gtBeats": 172,
+   "confidence": 0.972934896254522,
+   "repeatMode": "unfold",
+   "pathCost": 0.7010385394096375,
+   "medianMs": 4.448272996628699
+  },
+  {
+   "id": "Bach__Fugue__bwv_862__Song04M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 138,
+   "gtBeats": 138,
+   "confidence": 0.9637483144628983,
+   "repeatMode": "unfold",
+   "pathCost": 0.7370347380638123,
+   "medianMs": 7.390662731665998
+  },
+  {
+   "id": "Bach__Fugue__bwv_863__LeeN01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 160,
+   "gtBeats": 160,
+   "confidence": 0.9748997325636107,
+   "repeatMode": "unfold",
+   "pathCost": 0.520887553691864,
+   "medianMs": 4.478076444925705
+  },
+  {
+   "id": "Bach__Fugue__bwv_864__SunD01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 160,
+   "gtBeats": 160,
+   "confidence": 0.9747688171784484,
+   "repeatMode": "unfold",
+   "pathCost": 0.562662661075592,
+   "medianMs": 3.528088138402552
+  },
+  {
+   "id": "Bach__Fugue__bwv_865__Teo01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 346,
+   "gtBeats": 346,
+   "confidence": 0.9687158622619695,
+   "repeatMode": "unfold",
+   "pathCost": 0.7415869832038879,
+   "medianMs": 5.949208445628074
+  },
+  {
+   "id": "Bach__Fugue__bwv_868__GonzalezJ05M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 132,
+   "gtBeats": 132,
+   "confidence": 0.9623193320433877,
+   "repeatMode": "unfold",
+   "pathCost": 0.73943030834198,
+   "medianMs": 6.523203294236168
+  },
+  {
+   "id": "Bach__Fugue__bwv_870__LeeE01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 164,
+   "gtBeats": 164,
+   "confidence": 0.972739072317746,
+   "repeatMode": "unfold",
+   "pathCost": 0.6912322640419006,
+   "medianMs": 4.045588079808482
+  },
+  {
+   "id": "Bach__Fugue__bwv_873__Lisiecki13M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 281,
+   "gtBeats": 281,
+   "confidence": 0.9054564431941682,
+   "repeatMode": "unfold",
+   "pathCost": 0.8589345216751099,
+   "medianMs": 8.775540489423861
+  },
+  {
+   "id": "Bach__Fugue__bwv_874__WongWY01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 99,
+   "gtBeats": 99,
+   "confidence": 0.9999089106843776,
+   "repeatMode": "unfold",
+   "pathCost": 0.5148210525512695,
+   "medianMs": 6.313045872914813
+  },
+  {
+   "id": "Bach__Fugue__bwv_875__CaoJ01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 107,
+   "gtBeats": 107,
+   "confidence": 0.96009172521426,
+   "repeatMode": "unfold",
+   "pathCost": 0.6829625368118286,
+   "medianMs": 5.217384969608219
+  },
+  {
+   "id": "Bach__Fugue__bwv_876__Song01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 139,
+   "gtBeats": 139,
+   "confidence": 0.9976449351539489,
+   "repeatMode": "unfold",
+   "pathCost": 0.6775585412979126,
+   "medianMs": 5.789749813924772
+  },
+  {
+   "id": "Bach__Fugue__bwv_880__WangA04M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 196,
+   "gtBeats": 196,
+   "confidence": 0.9274446435424574,
+   "repeatMode": "unfold",
+   "pathCost": 0.836081862449646,
+   "medianMs": 3.919415300508433
+  },
+  {
+   "id": "Bach__Fugue__bwv_883__KaiRuiR03",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 277,
+   "gtBeats": 277,
+   "confidence": 0.9835694733696373,
+   "repeatMode": "unfold",
+   "pathCost": 0.6711379885673523,
+   "medianMs": 1336.9828771975847
+  },
+  {
+   "id": "Bach__Fugue__bwv_884__LiA01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 210,
+   "gtBeats": 214,
+   "confidence": 0.9535197410330032,
+   "repeatMode": "unfold",
+   "pathCost": 0.8033795952796936,
+   "medianMs": 6.5230483437939135
+  },
+  {
+   "id": "Bach__Fugue__bwv_887__LiYZ01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 285,
+   "gtBeats": 285,
+   "confidence": 0.971778824368171,
+   "repeatMode": "unfold",
+   "pathCost": 0.5415198802947998,
+   "medianMs": 4.9515760531448905
+  },
+  {
+   "id": "Bach__Fugue__bwv_889__LiuY01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 110,
+   "gtBeats": 110,
+   "confidence": 0.9525286232805943,
+   "repeatMode": "unfold",
+   "pathCost": 0.7588794231414795,
+   "medianMs": 4.882706910649404
+  },
+  {
+   "id": "Bach__Fugue__bwv_891__Duepree06M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 301,
+   "gtBeats": 301,
+   "confidence": 0.9612448823293094,
+   "repeatMode": "unfold",
+   "pathCost": 0.7619262337684631,
+   "medianMs": 6.597680347312007
+  },
+  {
+   "id": "Bach__Fugue__bwv_892__KabuliL01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 207,
+   "gtBeats": 207,
+   "confidence": 0.9988686369389349,
+   "repeatMode": "unfold",
+   "pathCost": 0.6408399939537048,
+   "medianMs": 5.314453196461955
+  },
+  {
+   "id": "Bach__Fugue__bwv_893__Kleisen04M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 291,
+   "gtBeats": 300,
+   "confidence": 0.8980927536679203,
+   "repeatMode": "unfold",
+   "pathCost": 0.8560208678245544,
+   "medianMs": 8.630764020139736
+  },
+  {
+   "id": "Bach__Prelude__bwv_846__Shi05M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 137,
+   "gtBeats": 137,
+   "confidence": 0.5926762454985687,
+   "repeatMode": "unfold",
+   "pathCost": 0.9492409825325012,
+   "medianMs": 8.093392113337927
+  },
+  {
+   "id": "Bach__Prelude__bwv_848__LeeSH01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 310,
+   "gtBeats": 310,
+   "confidence": 0.9545186678095706,
+   "repeatMode": "unfold",
+   "pathCost": 0.8111853003501892,
+   "medianMs": 5.3496908633938745
+  },
+  {
+   "id": "Bach__Prelude__bwv_854__Ozaki01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 93,
+   "gtBeats": 93,
+   "confidence": 0.9960107699037858,
+   "repeatMode": "unfold",
+   "pathCost": 0.7039920091629028,
+   "medianMs": 5.9527687074840685
+  },
+  {
+   "id": "Bach__Prelude__bwv_856__LuoJ01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 72,
+   "gtBeats": 72,
+   "confidence": 0.9227090024456117,
+   "repeatMode": "unfold",
+   "pathCost": 0.8560131788253784,
+   "medianMs": 5.605596021929671
+  },
+  {
+   "id": "Bach__Prelude__bwv_860__YoungS01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 145,
+   "gtBeats": 145,
+   "confidence": 0.9611912398387749,
+   "repeatMode": "unfold",
+   "pathCost": 0.7566267251968384,
+   "medianMs": 4.575915190798696
+  },
+  {
+   "id": "Bach__Prelude__bwv_862__Song04M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 130,
+   "gtBeats": 130,
+   "confidence": 0.9298035253116834,
+   "repeatMode": "unfold",
+   "pathCost": 0.8222711682319641,
+   "medianMs": 5.194051444425085
+  },
+  {
+   "id": "Bach__Prelude__bwv_863__LeeN01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 57,
+   "gtBeats": 57,
+   "confidence": 0.999174908279314,
+   "repeatMode": "unfold",
+   "pathCost": 0.6250404715538025,
+   "medianMs": 5.582267160562537
+  },
+  {
+   "id": "Bach__Prelude__bwv_864__SunD01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 95,
+   "gtBeats": 95,
+   "confidence": 0.9986289557698326,
+   "repeatMode": "unfold",
+   "pathCost": 0.6504594683647156,
+   "medianMs": 4.264581457931627
+  },
+  {
+   "id": "Bach__Prelude__bwv_867__Sham01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 95,
+   "gtBeats": 95,
+   "confidence": 0.9572501973794754,
+   "repeatMode": "unfold",
+   "pathCost": 0.614835798740387,
+   "medianMs": 7.810467484400618
+  },
+  {
+   "id": "Bach__Prelude__bwv_868__GonzalezJ05M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 75,
+   "gtBeats": 75,
+   "confidence": 0.9937515742355522,
+   "repeatMode": "unfold",
+   "pathCost": 0.7265421152114868,
+   "medianMs": 7.6662859420153495
+  },
+  {
+   "id": "Bach__Prelude__bwv_870__ChenW01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 133,
+   "gtBeats": 133,
+   "confidence": 0.9687829259130526,
+   "repeatMode": "unfold",
+   "pathCost": 0.6428320407867432,
+   "medianMs": 5.767386289690535
+  },
+  {
+   "id": "Bach__Prelude__bwv_873__Lisiecki13M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 184,
+   "gtBeats": 184,
+   "confidence": 0.9682913868416216,
+   "repeatMode": "unfold",
+   "pathCost": 0.7511997818946838,
+   "medianMs": 11.136741234153646
+  },
+  {
+   "id": "Bach__Prelude__bwv_874__BianF01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 224,
+   "gtBeats": 224,
+   "confidence": 0.9849894989682789,
+   "repeatMode": "unfold",
+   "pathCost": 0.7684730887413025,
+   "medianMs": 5.868479907803703
+  },
+  {
+   "id": "Bach__Prelude__bwv_876__Song01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 212,
+   "gtBeats": 212,
+   "confidence": 0.9520585612728187,
+   "repeatMode": "unfold",
+   "pathCost": 0.8055600523948669,
+   "medianMs": 6.070588439394342
+  },
+  {
+   "id": "Bach__Prelude__bwv_880__WangA04M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 216,
+   "gtBeats": 216,
+   "confidence": 0.9150609468450892,
+   "repeatMode": "unfold",
+   "pathCost": 0.8611471652984619,
+   "medianMs": 6.923631439530453
+  },
+  {
+   "id": "Bach__Prelude__bwv_883__GuoE01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 127,
+   "gtBeats": 127,
+   "confidence": 0.9666477502797219,
+   "repeatMode": "unfold",
+   "pathCost": 0.6734586954116821,
+   "medianMs": 9.790082947318979
+  },
+  {
+   "id": "Bach__Prelude__bwv_884__LiA01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 144,
+   "gtBeats": 144,
+   "confidence": 0.9479091822578984,
+   "repeatMode": "unfold",
+   "pathCost": 0.8349364995956421,
+   "medianMs": 5.30418076846928
+  },
+  {
+   "id": "Bach__Prelude__bwv_887__LiYZ01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 200,
+   "gtBeats": 200,
+   "confidence": 0.9837209867463217,
+   "repeatMode": "unfold",
+   "pathCost": 0.7749267220497131,
+   "medianMs": 4.491281290054161
+  },
+  {
+   "id": "Bach__Prelude__bwv_888__ZhaoK01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 132,
+   "gtBeats": 132,
+   "confidence": 0.9992293953956043,
+   "repeatMode": "unfold",
+   "pathCost": 0.6216217875480652,
+   "medianMs": 4.953738549488662
+  },
+  {
+   "id": "Bach__Prelude__bwv_889__Wang01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 128,
+   "gtBeats": 128,
+   "confidence": 0.985164962606335,
+   "repeatMode": "unfold",
+   "pathCost": 0.7702091336250305,
+   "medianMs": 6.286464637456746
+  },
+  {
+   "id": "Bach__Prelude__bwv_891__Duepree06M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 165,
+   "gtBeats": 165,
+   "confidence": 0.9468676281888208,
+   "repeatMode": "unfold",
+   "pathCost": 0.8055167198181152,
+   "medianMs": 6.593885083006512
+  },
+  {
+   "id": "Bach__Prelude__bwv_892__Hou01M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 180,
+   "gtBeats": 181,
+   "confidence": 0.7243839048352056,
+   "repeatMode": "unfold",
+   "pathCost": 0.9229974746704102,
+   "medianMs": 6.7702515510781325
+  },
+  {
+   "id": "Bach__Prelude__bwv_893__Kleisen04M",
+   "split": "test",
+   "composer": "Bach",
+   "matched": 131,
+   "gtBeats": 131,
+   "confidence": 0.93153508389968,
+   "repeatMode": "unfold",
+   "pathCost": 0.8199461698532104,
+   "medianMs": 7.043470424335396
+  },
+  {
+   "id": "Balakirev__Islamey__CHEN10M",
+   "split": "test",
+   "composer": "Balakirev",
+   "matched": 164,
+   "gtBeats": 1041,
+   "confidence": 0.688785780363845,
+   "repeatMode": "unfold",
+   "pathCost": 0.8967260718345642,
+   "medianMs": 11.0371990613638
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__10-1__Hou02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 399,
+   "gtBeats": 399,
+   "confidence": 0.9211586509367286,
+   "repeatMode": "unfold",
+   "pathCost": 0.8330702185630798,
+   "medianMs": 7.801604275229579
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__11-1__LiYZ03M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 794,
+   "gtBeats": 794,
+   "confidence": 0.9818036090044252,
+   "repeatMode": "unfold",
+   "pathCost": 0.7402520179748535,
+   "medianMs": 5.299943177348609
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__12-1__Kleisen05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 75,
+   "gtBeats": 652,
+   "confidence": 0.914649329833239,
+   "repeatMode": "unfold",
+   "pathCost": 0.7999988198280334,
+   "medianMs": 7.7606441110411595
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__16-1__LeeSH02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 282,
+   "gtBeats": 648,
+   "confidence": 0.9492687069326057,
+   "repeatMode": "unfold",
+   "pathCost": 0.7694768905639648,
+   "medianMs": 6.256923086926491
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__16-2__LuoJ04M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 78,
+   "gtBeats": 359,
+   "confidence": 0.9755576704090422,
+   "repeatMode": "unfold",
+   "pathCost": 0.6743134260177612,
+   "medianMs": 9.953463006070251
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__17-1__KaszoS09M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 1268,
+   "gtBeats": 1273,
+   "confidence": 0.895870429186914,
+   "repeatMode": "unfold",
+   "pathCost": 0.7697945833206177,
+   "medianMs": 9.775698476317984
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__17-1_no_repeat__KabuliL02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 901,
+   "gtBeats": 905,
+   "confidence": 0.9045734717980893,
+   "repeatMode": "unfold",
+   "pathCost": 0.785559356212616,
+   "medianMs": 8.907343960061098
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__17-2__USHIKI05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 281,
+   "gtBeats": 309,
+   "confidence": 0.9642177918967308,
+   "repeatMode": "unfold",
+   "pathCost": 0.6855296492576599,
+   "medianMs": 13.283077441030855
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__18-1__KOLESO06M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 743,
+   "gtBeats": 757,
+   "confidence": 0.9821704343913656,
+   "repeatMode": "unfold",
+   "pathCost": 0.7620078325271606,
+   "medianMs": 9.922677755241693
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__18-4__ChenGuang06M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 823,
+   "gtBeats": 823,
+   "confidence": 0.8833496553680714,
+   "repeatMode": "unfold",
+   "pathCost": 0.8685784935951233,
+   "medianMs": 8.196108065817498
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__21-2__YOO05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 56,
+   "gtBeats": 56,
+   "confidence": 0.999605252093161,
+   "repeatMode": "unfold",
+   "pathCost": 0.5881565809249878,
+   "medianMs": 16.850377587182663
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__21-3__Sekino05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 1055,
+   "gtBeats": 1085,
+   "confidence": 0.5365555861596979,
+   "repeatMode": "unfold",
+   "pathCost": 0.9497405886650085,
+   "medianMs": 11.640525703569438
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__22-1__KOLESO04M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 397,
+   "gtBeats": 462,
+   "confidence": 0.9386570874114809,
+   "repeatMode": "unfold",
+   "pathCost": 0.7491822838783264,
+   "medianMs": 9.074564010575159
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__22-2__KOLESO04M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 416,
+   "gtBeats": 416,
+   "confidence": 0.6989118145909853,
+   "repeatMode": "unfold",
+   "pathCost": 0.9289407730102539,
+   "medianMs": 8.619486268713672
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__23-1__Yi02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 277,
+   "gtBeats": 1046,
+   "confidence": 0.7140258133574228,
+   "repeatMode": "unfold",
+   "pathCost": 0.8802913427352905,
+   "medianMs": 14.035820462382276
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__24-1__Lisiecki05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 156,
+   "gtBeats": 813,
+   "confidence": 0.9654798020786486,
+   "repeatMode": "unfold",
+   "pathCost": 0.7297461628913879,
+   "medianMs": 12.838978444406735
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__24-1_no_2_repeat__DeTurck06M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 156,
+   "gtBeats": 545,
+   "confidence": 0.9800371192652316,
+   "repeatMode": "unfold",
+   "pathCost": 0.7191082239151001,
+   "medianMs": 7.789445456708677
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__24-1_no_repeat__Lou02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 360,
+   "gtBeats": 409,
+   "confidence": 0.9645471707298877,
+   "repeatMode": "unfold",
+   "pathCost": 0.7263460755348206,
+   "medianMs": 7.398346765512542
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__26-1_no_repeat__Kim02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 985,
+   "gtBeats": 985,
+   "confidence": 0.9674737976518692,
+   "repeatMode": "unfold",
+   "pathCost": 0.7075101733207703,
+   "medianMs": 9.102191935141946
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__26-2__HONG05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 84,
+   "gtBeats": 84,
+   "confidence": 0.9991133505795331,
+   "repeatMode": "unfold",
+   "pathCost": 0.6286413073539734,
+   "medianMs": 12.153156506758744
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__27-1__GiacomelliN04M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 734,
+   "gtBeats": 734,
+   "confidence": 0.9104483708739909,
+   "repeatMode": "unfold",
+   "pathCost": 0.6617463827133179,
+   "medianMs": 9.062828906408527
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__27-2__GiacomelliN05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 580,
+   "gtBeats": 580,
+   "confidence": 0.9444186100001073,
+   "repeatMode": "unfold",
+   "pathCost": 0.7883455157279968,
+   "medianMs": 8.029278872399459
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__28-1__KimHJ02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 204,
+   "gtBeats": 204,
+   "confidence": 0.9794191717246816,
+   "repeatMode": "unfold",
+   "pathCost": 0.6290550827980042,
+   "medianMs": 14.469622261167103
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__29-4__ChowK05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 33,
+   "gtBeats": 1222,
+   "confidence": 0.7925944677302018,
+   "repeatMode": "unfold",
+   "pathCost": 0.8593866229057312,
+   "medianMs": 12.18366836246787
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__3-1__Bult-ItoS03M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 1033,
+   "gtBeats": 1064,
+   "confidence": 0.8414707903403268,
+   "repeatMode": "unfold",
+   "pathCost": 0.6693769693374634,
+   "medianMs": 4.959109105982407
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__3-2__MiyashitaM04M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 164,
+   "gtBeats": 164,
+   "confidence": 0.9750444269764194,
+   "repeatMode": "unfold",
+   "pathCost": 0.5919857621192932,
+   "medianMs": 7.916110537316001
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__30-1__MaslovV02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 211,
+   "gtBeats": 216,
+   "confidence": 0.8781985466318729,
+   "repeatMode": "unfold",
+   "pathCost": 0.804256796836853,
+   "medianMs": 9.932296763253134
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__31-1__Zuber04M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 164,
+   "gtBeats": 346,
+   "confidence": 0.9413937672633729,
+   "repeatMode": "unfold",
+   "pathCost": 0.7595891952514648,
+   "medianMs": 13.112950617355068
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__31-2__ADIG05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 460,
+   "gtBeats": 460,
+   "confidence": 0.9573135567122381,
+   "repeatMode": "unfold",
+   "pathCost": 0.7396791577339172,
+   "medianMs": 7.152877489723153
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__31-3_4__AbdelmoulaJS05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 268,
+   "gtBeats": 528,
+   "confidence": 0.9426403608606463,
+   "repeatMode": "unfold",
+   "pathCost": 0.7409902215003967,
+   "medianMs": 7.728066695268154
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__4-1__Chon03M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 721,
+   "gtBeats": 721,
+   "confidence": 0.9458219504701492,
+   "repeatMode": "unfold",
+   "pathCost": 0.7676225304603577,
+   "medianMs": 7.88717005699624
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__5-1__SunD02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 223,
+   "gtBeats": 847,
+   "confidence": 0.9890245237201245,
+   "repeatMode": "unfold",
+   "pathCost": 0.6568022966384888,
+   "medianMs": 4.630775637707529
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__7-1__Wang02M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 686,
+   "gtBeats": 686,
+   "confidence": 0.8852615575224294,
+   "repeatMode": "unfold",
+   "pathCost": 0.8101177215576172,
+   "medianMs": 7.142754852088373
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__7-4__LeeS05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 448,
+   "gtBeats": 449,
+   "confidence": 0.8653750988562868,
+   "repeatMode": "unfold",
+   "pathCost": 0.7612905502319336,
+   "medianMs": 9.41362963573944
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__8-1__Na06M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 653,
+   "gtBeats": 653,
+   "confidence": 0.8211148521963115,
+   "repeatMode": "unfold",
+   "pathCost": 0.7530968189239502,
+   "medianMs": 8.565954595439962
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__8-3__Na06M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 419,
+   "gtBeats": 419,
+   "confidence": 0.980008157231281,
+   "repeatMode": "unfold",
+   "pathCost": 0.785388171672821,
+   "medianMs": 7.648969078914547
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__9-1__Tysman05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 646,
+   "gtBeats": 646,
+   "confidence": 0.8848099044885446,
+   "repeatMode": "unfold",
+   "pathCost": 0.7368356585502625,
+   "medianMs": 8.733444357361009
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__9-3__Tysman05M",
+   "split": "test",
+   "composer": "Beethoven",
+   "matched": 262,
+   "gtBeats": 262,
+   "confidence": 0.8943563932669905,
+   "repeatMode": "unfold",
+   "pathCost": 0.8161240220069885,
+   "medianMs": 8.46388527241615
+  },
+  {
+   "id": "Chopin__Ballades__1__BuiJL04M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 645,
+   "gtBeats": 653,
+   "confidence": 0.8571958526909021,
+   "repeatMode": "unfold",
+   "pathCost": 0.7571293115615845,
+   "medianMs": 14.904363960397404
+  },
+  {
+   "id": "Chopin__Ballades__2__Denisova17M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 406,
+   "gtBeats": 408,
+   "confidence": 0.7588308276454019,
+   "repeatMode": "unfold",
+   "pathCost": 0.8095472455024719,
+   "medianMs": 12.511776058218516
+  },
+  {
+   "id": "Chopin__Ballades__4__Levitsky18M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 483,
+   "gtBeats": 483,
+   "confidence": 0.6643758058367425,
+   "repeatMode": "unfold",
+   "pathCost": 0.8676832318305969,
+   "medianMs": 20.592232067315308
+  },
+  {
+   "id": "Chopin__Barcarolle__LeeSH05M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 396,
+   "gtBeats": 463,
+   "confidence": 0.945659229227887,
+   "repeatMode": "unfold",
+   "pathCost": 0.7766228318214417,
+   "medianMs": 13.469185158648145
+  },
+  {
+   "id": "Chopin__Berceuse_op_57__Teo11M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 139,
+   "gtBeats": 139,
+   "confidence": 0.9913903585886052,
+   "repeatMode": "unfold",
+   "pathCost": 0.7426887154579163,
+   "medianMs": 13.365253559697976
+  },
+  {
+   "id": "Chopin__Etudes_op_10__10__WangH02M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 305,
+   "gtBeats": 305,
+   "confidence": 0.7666512207844598,
+   "repeatMode": "unfold",
+   "pathCost": 0.8963246941566467,
+   "medianMs": 10.944194814868524
+  },
+  {
+   "id": "Chopin__Etudes_op_10__12__ZhangYunling02M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 333,
+   "gtBeats": 334,
+   "confidence": 0.24563489415723064,
+   "repeatMode": "unfold",
+   "pathCost": 1.0222548246383667,
+   "medianMs": 10.24252054794772
+  },
+  {
+   "id": "Chopin__Etudes_op_10__2__Hebert03M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 193,
+   "gtBeats": 193,
+   "confidence": 0.9338339810654073,
+   "repeatMode": "unfold",
+   "pathCost": 0.799258828163147,
+   "medianMs": 5.652383934624083
+  },
+  {
+   "id": "Chopin__Etudes_op_10__5__LiA03M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 169,
+   "gtBeats": 169,
+   "confidence": 0.9557560569439291,
+   "repeatMode": "unfold",
+   "pathCost": 0.7880794405937195,
+   "medianMs": 8.683662974766193
+  },
+  {
+   "id": "Chopin__Etudes_op_10__8__KyykhynenT09M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 0,
+   "gtBeats": 378,
+   "confidence": 0.6860925318742893,
+   "repeatMode": "unfold",
+   "pathCost": 0.9268501996994019,
+   "medianMs": null
+  },
+  {
+   "id": "Chopin__Etudes_op_25__10__Ozel05M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 398,
+   "gtBeats": 398,
+   "confidence": 0.9262459962521754,
+   "repeatMode": "unfold",
+   "pathCost": 0.8016632795333862,
+   "medianMs": 10.945432417276635
+  },
+  {
+   "id": "Chopin__Etudes_op_25__11__Song02M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 380,
+   "gtBeats": 381,
+   "confidence": 0.8464875683988135,
+   "repeatMode": "unfold",
+   "pathCost": 0.8281295895576477,
+   "medianMs": 9.484436947953867
+  },
+  {
+   "id": "Chopin__Etudes_op_25__12__HouKimberly03M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 28,
+   "gtBeats": 331,
+   "confidence": 0.014277426366398246,
+   "repeatMode": "unfold",
+   "pathCost": 1.1625136137008667,
+   "medianMs": 56.136888319499704
+  },
+  {
+   "id": "Chopin__Etudes_op_25__1__Wong03M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 193,
+   "gtBeats": 194,
+   "confidence": 0.28226333221592065,
+   "repeatMode": "unfold",
+   "pathCost": 1.0205931663513184,
+   "medianMs": 20.49773065999716
+  },
+  {
+   "id": "Chopin__Etudes_op_25__5__Levitsky10M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 405,
+   "gtBeats": 429,
+   "confidence": 0.7378402878922434,
+   "repeatMode": "unfold",
+   "pathCost": 0.8420783877372742,
+   "medianMs": 13.534871928470693
+  },
+  {
+   "id": "Chopin__Polonaises__53__YeF11M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 531,
+   "gtBeats": 541,
+   "confidence": 0.7572289301024715,
+   "repeatMode": "unfold",
+   "pathCost": 0.7400855422019958,
+   "medianMs": 10.438875454596541
+  },
+  {
+   "id": "Chopin__Scherzos__20__ZhangYunling04M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 1873,
+   "gtBeats": 1873,
+   "confidence": 0.8104439814243025,
+   "repeatMode": "unfold",
+   "pathCost": 0.8312536478042603,
+   "medianMs": 11.627080642483634
+  },
+  {
+   "id": "Chopin__Scherzos__31__TuanS05M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 2325,
+   "gtBeats": 2338,
+   "confidence": 0.904916364913286,
+   "repeatMode": "unfold",
+   "pathCost": 0.7996845245361328,
+   "medianMs": 555.0127913564893
+  },
+  {
+   "id": "Chopin__Scherzos__39__Arciglione13M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 1939,
+   "gtBeats": 1945,
+   "confidence": 0.8189964853685995,
+   "repeatMode": "unfold",
+   "pathCost": 0.8098664879798889,
+   "medianMs": 11.642446712016863
+  },
+  {
+   "id": "Chopin__Sonata_2__4th__KaszoS16M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 307,
+   "gtBeats": 307,
+   "confidence": 1.1021195138171868e-05,
+   "repeatMode": "unfold",
+   "pathCost": 1.5380092859268188,
+   "medianMs": 22.92019700726655
+  },
+  {
+   "id": "Chopin__Sonata_3__4th__KimSY23M",
+   "split": "test",
+   "composer": "Chopin",
+   "matched": 571,
+   "gtBeats": 571,
+   "confidence": 0.7789536036444396,
+   "repeatMode": "unfold",
+   "pathCost": 0.8797637224197388,
+   "medianMs": 10.587647955674129
+  },
+  {
+   "id": "Debussy__Images_Book_1__1_Reflets_dans_lEau__ParkJH13M",
+   "split": "test",
+   "composer": "Debussy",
+   "matched": 95,
+   "gtBeats": 373,
+   "confidence": 0.8803259352672589,
+   "repeatMode": "unfold",
+   "pathCost": 0.804271936416626,
+   "medianMs": 8.71509400879944
+  },
+  {
+   "id": "Debussy__Pour_le_Piano__1__MunA12M",
+   "split": "test",
+   "composer": "Debussy",
+   "matched": 148,
+   "gtBeats": 487,
+   "confidence": 0.7185877501642562,
+   "repeatMode": "unfold",
+   "pathCost": 0.8949705362319946,
+   "medianMs": 7.2118504277813855
+  },
+  {
+   "id": "Glinka__The_Lark__Kleisen07M",
+   "split": "test",
+   "composer": "Glinka",
+   "matched": 297,
+   "gtBeats": 311,
+   "confidence": 0.9151171578074199,
+   "repeatMode": "unfold",
+   "pathCost": 0.7876920700073242,
+   "medianMs": 17.03812977251573
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__31-1__Song05M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 259,
+   "gtBeats": 259,
+   "confidence": 0.9558479851738572,
+   "repeatMode": "unfold",
+   "pathCost": 0.8262519836425781,
+   "medianMs": 6.9224126299971545
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__39-1__Yarden07M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 310,
+   "gtBeats": 310,
+   "confidence": 0.9079952750778021,
+   "repeatMode": "unfold",
+   "pathCost": 0.7734389901161194,
+   "medianMs": 6.7910312345773605
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__39-3__Yarden07M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 483,
+   "gtBeats": 483,
+   "confidence": 0.9315972097102834,
+   "repeatMode": "unfold",
+   "pathCost": 0.8429731130599976,
+   "medianMs": 5.370112956882167
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__46-1__YuP03M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 446,
+   "gtBeats": 447,
+   "confidence": 0.9546702606193711,
+   "repeatMode": "unfold",
+   "pathCost": 0.7827772498130798,
+   "medianMs": 5.627762069025266
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__48-1__GarritsonL02M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 479,
+   "gtBeats": 481,
+   "confidence": 0.9895745380107723,
+   "repeatMode": "unfold",
+   "pathCost": 0.6724576950073242,
+   "medianMs": 17.232505668914655
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__48-2__PrjevalskayaM03M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 586,
+   "gtBeats": 586,
+   "confidence": 0.8028066419301748,
+   "repeatMode": "unfold",
+   "pathCost": 0.8831173777580261,
+   "medianMs": 12.074693344530374
+  },
+  {
+   "id": "Haydn__Keyboard_Sonatas__50-1_no_repeat__GalantM02M",
+   "split": "test",
+   "composer": "Haydn",
+   "matched": 598,
+   "gtBeats": 599,
+   "confidence": 0.947561240507713,
+   "repeatMode": "unfold",
+   "pathCost": 0.7846581935882568,
+   "medianMs": 6.002522970867119
+  },
+  {
+   "id": "Liszt__Annees_de_pelerinage_2__1_Gondoliera__LeungM12M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 234,
+   "gtBeats": 240,
+   "confidence": 0.7075155622090934,
+   "repeatMode": "unfold",
+   "pathCost": 0.8299855589866638,
+   "medianMs": 37.3709702564895
+  },
+  {
+   "id": "Liszt__Concert_Etude_S145__1__Kleisen06M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 384,
+   "gtBeats": 384,
+   "confidence": 0.30263244944583306,
+   "repeatMode": "unfold",
+   "pathCost": 1.0143516063690186,
+   "medianMs": 11.343491654745463
+  },
+  {
+   "id": "Liszt__Gran_Etudes_de_Paganini__2_La_campanella__LiuC05M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 247,
+   "gtBeats": 284,
+   "confidence": 0.9032761271093187,
+   "repeatMode": "unfold",
+   "pathCost": 0.7848003506660461,
+   "medianMs": 7.7571911779728
+  },
+  {
+   "id": "Liszt__Gran_Etudes_de_Paganini__6_Theme_and_Variations__WangA07M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 434,
+   "gtBeats": 440,
+   "confidence": 0.5339270297271106,
+   "repeatMode": "unfold",
+   "pathCost": 0.9448911547660828,
+   "medianMs": 11.580232940644919
+  },
+  {
+   "id": "Liszt__Hungarian_Rhapsodies__6__LiA09M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 240,
+   "gtBeats": 563,
+   "confidence": 0.7868064367048855,
+   "repeatMode": "unfold",
+   "pathCost": 0.7384383082389832,
+   "medianMs": 12.495928577408222
+  },
+  {
+   "id": "Liszt__Mephisto_Waltz__Tysman07M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 591,
+   "gtBeats": 2602,
+   "confidence": 0.6001873880865726,
+   "repeatMode": "unfold",
+   "pathCost": 0.8543001413345337,
+   "medianMs": 14.806180318444717
+  },
+  {
+   "id": "Liszt__Transcendental_Etudes__10__CaoJ03M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 360,
+   "gtBeats": 366,
+   "confidence": 0.7879641619768704,
+   "repeatMode": "unfold",
+   "pathCost": 0.8637039065361023,
+   "medianMs": 8.044307690134644
+  },
+  {
+   "id": "Liszt__Transcendental_Etudes__1__Huang13M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 80,
+   "gtBeats": 92,
+   "confidence": 0.7018348680000679,
+   "repeatMode": "unfold",
+   "pathCost": 0.8586441874504089,
+   "medianMs": 11.179164187232082
+  },
+  {
+   "id": "Liszt__Transcendental_Etudes__3__Huang14M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 193,
+   "gtBeats": 194,
+   "confidence": 0.8743939163297227,
+   "repeatMode": "unfold",
+   "pathCost": 0.7443923950195312,
+   "medianMs": 12.45540370580045
+  },
+  {
+   "id": "Liszt__Transcendental_Etudes__5__Huang16M",
+   "split": "test",
+   "composer": "Liszt",
+   "matched": 263,
+   "gtBeats": 264,
+   "confidence": 0.8659467080727373,
+   "repeatMode": "unfold",
+   "pathCost": 0.857036292552948,
+   "medianMs": 9.795633350549338
+  },
+  {
+   "id": "Mozart__Fantasie_475__Huangci05M",
+   "split": "test",
+   "composer": "Mozart",
+   "matched": 148,
+   "gtBeats": 682,
+   "confidence": 0.7946862883671185,
+   "repeatMode": "unfold",
+   "pathCost": 0.706570565700531,
+   "medianMs": 17.79249003491401
+  },
+  {
+   "id": "Mozart__Piano_Sonatas__12-1__WuuE02M",
+   "split": "test",
+   "composer": "Mozart",
+   "matched": 686,
+   "gtBeats": 686,
+   "confidence": 0.9936073633878705,
+   "repeatMode": "unfold",
+   "pathCost": 0.6060964465141296,
+   "medianMs": 5.878918525475285
+  },
+  {
+   "id": "Mozart__Piano_Sonatas__12-3__WuuE04M",
+   "split": "test",
+   "composer": "Mozart",
+   "matched": 490,
+   "gtBeats": 490,
+   "confidence": 0.9957319717094186,
+   "repeatMode": "unfold",
+   "pathCost": 0.7073836922645569,
+   "medianMs": 4.248597736037141
+  },
+  {
+   "id": "Rachmaninoff__Preludes_op_23__6__Nikiforov14M",
+   "split": "test",
+   "composer": "Rachmaninoff",
+   "matched": 169,
+   "gtBeats": 169,
+   "confidence": 0.8852044685314152,
+   "repeatMode": "unfold",
+   "pathCost": 0.8360623121261597,
+   "medianMs": 13.03545201454881
+  },
+  {
+   "id": "Rachmaninoff__Preludes_op_32__5__Namirovsky06M",
+   "split": "test",
+   "composer": "Rachmaninoff",
+   "matched": 159,
+   "gtBeats": 161,
+   "confidence": 0.9342122879547651,
+   "repeatMode": "unfold",
+   "pathCost": 0.8100743293762207,
+   "medianMs": 28.80199999998112
+  },
+  {
+   "id": "Schubert__Impromptu_op.90_D.899__1__Teo06M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 715,
+   "gtBeats": 813,
+   "confidence": 0.9245242344325756,
+   "repeatMode": "unfold",
+   "pathCost": 0.7215884327888489,
+   "medianMs": 9.448850340163517
+  },
+  {
+   "id": "Schubert__Impromptu_op.90_D.899__2__Levitsky09M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 848,
+   "gtBeats": 848,
+   "confidence": 0.8706026373728055,
+   "repeatMode": "unfold",
+   "pathCost": 0.84395432472229,
+   "medianMs": 11.963125185157963
+  },
+  {
+   "id": "Schubert__Impromptu_op.90_D.899__3__LeeSH08M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 341,
+   "gtBeats": 341,
+   "confidence": 0.9195129460381769,
+   "repeatMode": "unfold",
+   "pathCost": 0.8503366112709045,
+   "medianMs": 14.155522352069738
+  },
+  {
+   "id": "Schubert__Impromptu_op.90_D.899__4_no_repeat__Huang10M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 823,
+   "gtBeats": 823,
+   "confidence": 0.9749898576093182,
+   "repeatMode": "unfold",
+   "pathCost": 0.7213130593299866,
+   "medianMs": 12.587249751049967
+  },
+  {
+   "id": "Schubert__Impromptu_op142__3__WangH06M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 231,
+   "gtBeats": 431,
+   "confidence": 0.948197424134117,
+   "repeatMode": "unfold",
+   "pathCost": 0.7244670391082764,
+   "medianMs": 13.858574447567662
+  },
+  {
+   "id": "Schubert__Moment_Musical_no_1__MunA10M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 457,
+   "gtBeats": 457,
+   "confidence": 0.9471276857380165,
+   "repeatMode": "unfold",
+   "pathCost": 0.6378806829452515,
+   "medianMs": 12.076068177094612
+  },
+  {
+   "id": "Schubert__Moment_musical_no_3__Tetzloff09M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 155,
+   "gtBeats": 155,
+   "confidence": 0.9287018554477615,
+   "repeatMode": "unfold",
+   "pathCost": 0.7312681674957275,
+   "medianMs": 7.41074569359057
+  },
+  {
+   "id": "Schubert__Piano_Sonatas__664-1__Mo10M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 532,
+   "gtBeats": 532,
+   "confidence": 0.9834321352225187,
+   "repeatMode": "unfold",
+   "pathCost": 0.6567198038101196,
+   "medianMs": 8.890495044877156
+  },
+  {
+   "id": "Schubert__Piano_Sonatas__664-3__KabuliL12M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 432,
+   "gtBeats": 432,
+   "confidence": 0.9948392941346079,
+   "repeatMode": "unfold",
+   "pathCost": 0.7169246077537537,
+   "medianMs": 5.047821621630533
+  },
+  {
+   "id": "Schubert__Piano_Sonatas__894-2__Yeletskiy08M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 602,
+   "gtBeats": 605,
+   "confidence": 0.9276512523810333,
+   "repeatMode": "unfold",
+   "pathCost": 0.7279902100563049,
+   "medianMs": 17.774257716538955
+  },
+  {
+   "id": "Schubert__Piano_Sonatas__894-2_no_repeat__SINKEV12M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 539,
+   "gtBeats": 539,
+   "confidence": 0.9876939056514813,
+   "repeatMode": "unfold",
+   "pathCost": 0.7146797180175781,
+   "medianMs": 22.540781148677524
+  },
+  {
+   "id": "Schubert__Wanderer_fantasie__SunY10M",
+   "split": "test",
+   "composer": "Schubert",
+   "matched": 2407,
+   "gtBeats": 2407,
+   "confidence": 0.9155091571308461,
+   "repeatMode": "unfold",
+   "pathCost": 0.7434561252593994,
+   "medianMs": 6.9265872388655225
+  },
+  {
+   "id": "Schumann__Arabeske__Min09M",
+   "split": "test",
+   "composer": "Schumann",
+   "matched": 491,
+   "gtBeats": 496,
+   "confidence": 0.9084985552790437,
+   "repeatMode": "unfold",
+   "pathCost": 0.6482808589935303,
+   "medianMs": 13.518483077703536
+  },
+  {
+   "id": "Schumann__Kreisleriana__1__ParkJH04M",
+   "split": "test",
+   "composer": "Schumann",
+   "matched": 111,
+   "gtBeats": 240,
+   "confidence": 0.2955813026217849,
+   "repeatMode": "unfold",
+   "pathCost": 1.0182338953018188,
+   "medianMs": 16.818549380399617
+  },
+  {
+   "id": "Schumann__Kreisleriana__1_no_first_repeat__JohannsonP02M",
+   "split": "test",
+   "composer": "Schumann",
+   "matched": 56,
+   "gtBeats": 192,
+   "confidence": 0.07551881633784603,
+   "repeatMode": "none",
+   "pathCost": 1.0919246673583984,
+   "medianMs": 24.436583903160614
+  },
+  {
+   "id": "Schumann__Toccata_repeat__WangY07M",
+   "split": "test",
+   "composer": "Schumann",
+   "matched": 759,
+   "gtBeats": 759,
+   "confidence": 0.5129539141434302,
+   "repeatMode": "unfold",
+   "pathCost": 0.9288911819458008,
+   "medianMs": 17.557915586621675
+  },
+  {
+   "id": "Scriabin__Sonatas__5__GarritsonL06M",
+   "split": "test",
+   "composer": "Scriabin",
+   "matched": 1003,
+   "gtBeats": 1003,
+   "confidence": 0.48220485430974197,
+   "repeatMode": "unfold",
+   "pathCost": 0.8257596492767334,
+   "medianMs": 29.280958292845938
+  }
+ ]
+}

@@ -1,0 +1,2052 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ · %lld BPM": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld BPM"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、%2$@"
+          }
+        }
+      }
+    },
+    "%lld curves withdrawn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件の曲線を取り下げました。"
+          }
+        }
+      }
+    },
+    "%lld recorded": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件の演奏"
+          }
+        }
+      }
+    },
+    "3 students": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生徒 3 人"
+          }
+        }
+      }
+    },
+    "9:41": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "9:41"
+          }
+        }
+      }
+    },
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリについて"
+          }
+        }
+      }
+    },
+    "Add to the distribution": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分布に加える"
+          }
+        }
+      }
+    },
+    "Agogik": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agogik"
+          }
+        }
+      }
+    },
+    "Allow microphone access in Settings to record.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音するには、設定でマイクへのアクセスを許可してください。"
+          }
+        }
+      }
+    },
+    "Among %lld pianists": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 人の演奏の中で"
+          }
+        }
+      }
+    },
+    "Another pianist": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかの演奏者の録音"
+          }
+        }
+      }
+    },
+    "As %@ · code %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ として参加 · コード %2$@"
+          }
+        }
+      }
+    },
+    "Beat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        }
+      }
+    },
+    "Choose a performance to compare with. Agogik shows where this performance moves ahead or takes time, relative to each one's own pace.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比べる演奏を選びます。それぞれの平均テンポを基準に、どこで前に進み、どこで時間をかけたかを示します。"
+          }
+        }
+      }
+    },
+    "Class": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラス"
+          }
+        }
+      }
+    },
+    "Class code": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラスコード"
+          }
+        }
+      }
+    },
+    "Class name": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラス名"
+          }
+        }
+      }
+    },
+    "Class name (e.g. Thursday lessons)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラス名（例: 木曜レッスン）"
+          }
+        }
+      }
+    },
+    "Code %@ · %lld students": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コード %1$@ · 生徒 %2$lld 人"
+          }
+        }
+      }
+    },
+    "Compare with": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比べる相手"
+          }
+        }
+      }
+    },
+    "Compare with this": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この演奏と比べる"
+          }
+        }
+      }
+    },
+    "Compositions and recordings included in the app are in the public domain. Score encodings are public domain or CC0. Historical transfers: Internet Archive, Great 78 Project.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリに収録した曲と録音は、著作権・著作隣接権の切れたものです。楽譜データはパブリックドメインまたは CC0 です。録音の復刻: Internet Archive、Great 78 Project。"
+          }
+        }
+      }
+    },
+    "Could not complete": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了できませんでした"
+          }
+        }
+      }
+    },
+    "Could not open the score": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楽譜を開けませんでした"
+          }
+        }
+      }
+    },
+    "Could not record": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音できませんでした"
+          }
+        }
+      }
+    },
+    "Create": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作成"
+          }
+        }
+      }
+    },
+    "Create a class": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラスを作成"
+          }
+        }
+      }
+    },
+    "Curves arrive as files": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲線がファイルで届く"
+          }
+        }
+      }
+    },
+    "Curves that look like failed matches are marked and left out (%lld). Tempo variation is the median beat-to-beat departure from each performance's own pace.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照合の失敗と見られる曲線は印を付けて除いています（%lld 件）。テンポのゆらぎは、各演奏の平均テンポからの拍ごとのずれの中央値です。"
+          }
+        }
+      }
+    },
+    "Data format": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データの形"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        }
+      }
+    },
+    "Dynamic range": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強弱の幅"
+          }
+        }
+      }
+    },
+    "Dynamics": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強弱"
+          }
+        }
+      }
+    },
+    "Engine": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析エンジン"
+          }
+        }
+      }
+    },
+    "Export CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV を書き出す"
+          }
+        }
+      }
+    },
+    "Export MusicXML (.musicxml or .mxl) from MuseScore, Finale, Sibelius or Dorico. The score gives Agogik every beat's position, so it does not have to guess the beat from the sound.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MuseScore・Finale・Sibelius・Dorico から MusicXML（.musicxml / .mxl）を書き出して読み込みます。楽譜から拍の位置を取るため、音から拍を推測しません。"
+          }
+        }
+      }
+    },
+    "Export all curves (CSV)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての曲線を書き出す（CSV）"
+          }
+        }
+      }
+    },
+    "For conservatories and music schools": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音大・音楽教室の方へ"
+          }
+        }
+      }
+    },
+    "Freer than %lld%%": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゆらぎは上位 %lld%%"
+          }
+        }
+      }
+    },
+    "From": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
+        }
+      }
+    },
+    "From measure": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始小節"
+          }
+        }
+      }
+    },
+    "From students": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生徒の演奏"
+          }
+        }
+      }
+    },
+    "Full-screen comparison": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全画面で見比べる"
+          }
+        }
+      }
+    },
+    "Held back": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "溜め"
+          }
+        }
+      }
+    },
+    "Help and contact": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルプとお問い合わせ"
+          }
+        }
+      }
+    },
+    "High": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上限"
+          }
+        }
+      }
+    },
+    "Historical recordings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名演奏"
+          }
+        }
+      }
+    },
+    "Image and short video for social media. CSV for research.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SNS 用の画像と短い動画。研究用には CSV。"
+          }
+        }
+      }
+    },
+    "Image or video for social media": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SNS 用の画像・動画"
+          }
+        }
+      }
+    },
+    "Import a MusicXML score": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MusicXML の楽譜を読み込む"
+          }
+        }
+      }
+    },
+    "Import a recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音を読み込む"
+          }
+        }
+      }
+    },
+    "Interpretations of this piece": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この曲の解釈"
+          }
+        }
+      }
+    },
+    "Invite a class for free. Students send curves, not recordings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラスへの招待は無料。届くのは録音ではなく曲線。"
+          }
+        }
+      }
+    },
+    "Jitter": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置"
+          }
+        }
+      }
+    },
+    "Join": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加"
+          }
+        }
+      }
+    },
+    "Join %@ on Agogik. Code: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agogik のクラス「%1$@」に参加してください。コード: %2$@"
+          }
+        }
+      }
+    },
+    "Join a class": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クラスに参加"
+          }
+        }
+      }
+    },
+    "Join with a code": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードで参加"
+          }
+        }
+      }
+    },
+    "Learning": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "習う"
+          }
+        }
+      }
+    },
+    "Leave": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "Lesson use, course material and research data. Contact details are on the page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レッスンでの利用、授業の教材、研究用のデータ。相談先はページに載せています。"
+          }
+        }
+      }
+    },
+    "Louder": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強め"
+          }
+        }
+      }
+    },
+    "Low": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下限"
+          }
+        }
+      }
+    },
+    "Make a 20-second video": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20秒の動画を作成"
+          }
+        }
+      }
+    },
+    "Making the video…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画を作成しています…"
+          }
+        }
+      }
+    },
+    "Matching the recording with the score…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音を楽譜と照らし合わせています…"
+          }
+        }
+      }
+    },
+    "Measure": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測る"
+          }
+        }
+      }
+    },
+    "Measure this one": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この演奏を中心に見る"
+          }
+        }
+      }
+    },
+    "Measured on this device": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末で測った演奏"
+          }
+        }
+      }
+    },
+    "Measured: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象: %@"
+          }
+        }
+      }
+    },
+    "Median": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中央値"
+          }
+        }
+      }
+    },
+    "Median of pianists": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演奏の中央値"
+          }
+        }
+      }
+    },
+    "Method and accuracy": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手法と精度"
+          }
+        }
+      }
+    },
+    "Metric": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指標"
+          }
+        }
+      }
+    },
+    "Microphone access is off": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マイクへのアクセスがオフです"
+          }
+        }
+      }
+    },
+    "Middle 50% of pianists": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中央の50%の演奏"
+          }
+        }
+      }
+    },
+    "More %@ than %lld%% of pianists": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld%% の人より%1$@"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
+        }
+      }
+    },
+    "Name shown to the teacher": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先生に表示される名前"
+          }
+        }
+      }
+    },
+    "New class": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいクラス"
+          }
+        }
+      }
+    },
+    "No clear differences at this threshold (8% tempo, 3 dB).": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この基準（テンポ 8%、強弱 3 dB）では、はっきりした違いはありません。"
+          }
+        }
+      }
+    },
+    "No performances yet. When a student sends a curve, open the file with Agogik and it appears here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ演奏はありません。生徒から届いたファイルを Agogik で開くと、ここに表示されます。"
+          }
+        }
+      }
+    },
+    "No shared performances of this edition yet. Shared curves build the distribution over time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この楽譜の共有された演奏はまだありません。共有された曲線が集まるほど分布ができていきます。"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はしない"
+          }
+        }
+      }
+    },
+    "Not sent: the recording, your name, contacts, location or any device identifier.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送らないもの: 録音、名前、連絡先、位置情報、端末の識別子。"
+          }
+        }
+      }
+    },
+    "Now": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生位置"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Off unless you turn it on. Only the tempo and dynamics curves and the piece title are sent, never the recording. Shared curves build each piece's distribution and the open dataset (CC BY 4.0).": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初期設定はオフです。送られるのはテンポと強弱の曲線と曲名だけで、録音は送られません。共有された曲線は、曲ごとの分布と公開データセット（CC BY 4.0）になります。"
+          }
+        }
+      }
+    },
+    "On this device only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末の中だけで処理"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定を開く"
+          }
+        }
+      }
+    },
+    "Open dataset": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公開データセット"
+          }
+        }
+      }
+    },
+    "Overall tempo": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全体のテンポ"
+          }
+        }
+      }
+    },
+    "Own performance": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分の演奏"
+          }
+        }
+      }
+    },
+    "Own performances can be added to the distribution if sharing is turned on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分の演奏は、共有をオンにすると分布に加えられます。"
+          }
+        }
+      }
+    },
+    "Performances per piece": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲ごとの演奏数"
+          }
+        }
+      }
+    },
+    "Pianist and year (e.g. Horowitz 1965)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演奏者と年（例: Horowitz 1965）"
+          }
+        }
+      }
+    },
+    "Pieces": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲"
+          }
+        }
+      }
+    },
+    "Place the device near the piano, then tap to start": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末をピアノの近くに置き、タップして開始"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーポリシー"
+          }
+        }
+      }
+    },
+    "Public-domain scores. Pieces with a historical recording can be compared with it right away.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "権利の切れた楽譜です。名演奏の録音がある曲は、すぐに重ねて比べられます。"
+          }
+        }
+      }
+    },
+    "Rachmaninoff, Cortot. Public-domain recordings included.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラフマニノフ、コルトー。権利の切れた名演奏を収録。"
+          }
+        }
+      }
+    },
+    "Received %@'s performance of %@ (%@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ さんの演奏が届きました: %2$@（%3$@）"
+          }
+        }
+      }
+    },
+    "Record": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音"
+          }
+        }
+      }
+    },
+    "Record or import a performance to see its tempo and dynamics, beat by beat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演奏を録音するか読み込むと、拍ごとのテンポと強弱が表示されます。"
+          }
+        }
+      }
+    },
+    "Recordings by other pianists are measured on this device only and are never shared.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかの演奏者の録音は端末の中だけで測り、共有されません。"
+          }
+        }
+      }
+    },
+    "Recordings released in 1925 or earlier, in the public domain. Measured with the same engine.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1925年以前に発売された、権利の切れた録音です。同じ解析エンジンで測っています。"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を変更"
+          }
+        }
+      }
+    },
+    "Research": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "研究"
+          }
+        }
+      }
+    },
+    "Rushed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走り"
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "Score": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楽譜"
+          }
+        }
+      }
+    },
+    "Scores and recordings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楽譜と録音の出典"
+          }
+        }
+      }
+    },
+    "Selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択位置"
+          }
+        }
+      }
+    },
+    "Send the invitation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待を送る"
+          }
+        }
+      }
+    },
+    "Send the invitation link to students. Their curves reach you as files through the app you already use with them, such as Messages, LINE or Mail, and open here next to the historical recordings. Free of charge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生徒に招待リンクを送ります。生徒の曲線は、メッセージ・LINE・メールなど普段の連絡手段でファイルとして届き、ここで名演奏と並べて見られます。無料で使えます。"
+          }
+        }
+      }
+    },
+    "Send to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ に送る"
+          }
+        }
+      }
+    },
+    "Sent: tempo and dynamics per beat, the piece title, and how confident the match was.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送るもの: 拍ごとのテンポと強弱、曲名、照合の確度。"
+          }
+        }
+      }
+    },
+    "Series": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系列"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
+        }
+      }
+    },
+    "Share": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有"
+          }
+        }
+      }
+    },
+    "Share image": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像を共有"
+          }
+        }
+      }
+    },
+    "Share new performances": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい演奏を共有する"
+          }
+        }
+      }
+    },
+    "Share the curve, not just the sound.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曲線ごと、シェアする。"
+          }
+        }
+      }
+    },
+    "Share video": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画を共有"
+          }
+        }
+      }
+    },
+    "Shared": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有済み"
+          }
+        }
+      }
+    },
+    "Shared curves are anonymous. They form the distribution of interpretations for each piece and are published as an open research dataset under CC BY 4.0 (attribution: Agogik contributors).": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有された曲線は匿名です。曲ごとの解釈の分布になり、研究用の公開データセットとして CC BY 4.0（表示: Agogik contributors）で公開されます。"
+          }
+        }
+      }
+    },
+    "Shared curves form each piece's distribution of interpretations.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有された曲線が、曲ごとの解釈の分布になる。"
+          }
+        }
+      }
+    },
+    "Sharing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有"
+          }
+        }
+      }
+    },
+    "Sharing is not available right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在、共有は使えません。"
+          }
+        }
+      }
+    },
+    "Show distribution": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分布を表示"
+          }
+        }
+      }
+    },
+    "Side by side with the masters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名演奏と重ねて、走り・溜めが一目で。"
+          }
+        }
+      }
+    },
+    "Smooth": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なめらかに"
+          }
+        }
+      }
+    },
+    "Smooth (3 beats)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なめらかに（3拍）"
+          }
+        }
+      }
+    },
+    "Softer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "弱め"
+          }
+        }
+      }
+    },
+    "Start recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音を開始"
+          }
+        }
+      }
+    },
+    "Stop and measure": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "止めて測る"
+          }
+        }
+      }
+    },
+    "Stopping early is fine: Agogik finds where the recording ends. Repeats are detected automatically.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "途中で止めても、どこまで弾いたかを自動で見つけます。繰り返しの有無も自動で判断します。"
+          }
+        }
+      }
+    },
+    "Tap to stop and measure": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップで止めて測る"
+          }
+        }
+      }
+    },
+    "Teacher and students, on one screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先生と生徒で、同じ画面を見比べる。"
+          }
+        }
+      }
+    },
+    "Teaching": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "教える"
+          }
+        }
+      }
+    },
+    "Tempo": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンポ"
+          }
+        }
+      }
+    },
+    "Tempo variation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンポのゆらぎ"
+          }
+        }
+      }
+    },
+    "Tempo, beat by beat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍ごとのテンポ"
+          }
+        }
+      }
+    },
+    "The audio file could not be read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音声ファイルを読み込めませんでした。"
+          }
+        }
+      }
+    },
+    "The name is written only into the files you choose to send to this class.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前は、このクラスに送るファイルにだけ書き込まれます。"
+          }
+        }
+      }
+    },
+    "The recording did not match the score well. Check that the right score is selected and that the recording contains only this piece. The curve was kept but is marked as uncertain.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音が楽譜とうまく合いませんでした。曲が合っているか、録音にこの曲だけが入っているかを確かめてください。曲線は残し、確度が低い印を付けています。"
+          }
+        }
+      }
+    },
+    "The recording stays on this device. Measurement mode turns off the automatic level control so that dynamics are kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音は端末の外に出ません。計測モードで録音し、自動の音量調整を止めて強弱をそのまま残します。"
+          }
+        }
+      }
+    },
+    "The score sets every beat. Tempo and dynamics, measured on the device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楽譜で拍を取り、テンポと強弱を端末の中で測る。"
+          }
+        }
+      }
+    },
+    "The server could not be reached. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーに接続できませんでした。時間をおいて試してください。"
+          }
+        }
+      }
+    },
+    "The video plays this performance's own recording. Share only recordings you have the right to post.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画にはこの演奏の録音が入ります。投稿してよい録音だけを共有してください。"
+          }
+        }
+      }
+    },
+    "This": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この演奏"
+          }
+        }
+      }
+    },
+    "This curve was not shared because the match with the score is uncertain.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楽譜との照合の確度が低いため、この曲線は共有しませんでした。"
+          }
+        }
+      }
+    },
+    "This file could not be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルは開けませんでした。"
+          }
+        }
+      }
+    },
+    "This piece came with a student's curve. Import the same MusicXML score to record it here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生徒の曲線から追加された曲です。同じ MusicXML の楽譜を読み込むと、ここで録音できます。"
+          }
+        }
+      }
+    },
+    "Thursday lessons": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "木曜レッスン"
+          }
+        }
+      }
+    },
+    "To": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了"
+          }
+        }
+      }
+    },
+    "To measure": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了小節"
+          }
+        }
+      }
+    },
+    "To send a performance, touch and hold it on the piece's screen and send it to the class. Only the tempo and dynamics curves are sent, never the recording.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演奏を送るには、曲の画面で演奏を長押しし、クラスへの送信を選びます。送られるのはテンポと強弱の曲線だけで、録音は送られません。"
+          }
+        }
+      }
+    },
+    "Try with the historical recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名演奏の録音で試す"
+          }
+        }
+      }
+    },
+    "Uncertain match": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照合の確度が低い"
+          }
+        }
+      }
+    },
+    "Untitled score": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無題の楽譜"
+          }
+        }
+      }
+    },
+    "Value": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "値"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
+          }
+        }
+      }
+    },
+    "Where it rushed or held back": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走ったところ・溜めたところ"
+          }
+        }
+      }
+    },
+    "Where it was louder or softer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強かったところ・弱かったところ"
+          }
+        }
+      }
+    },
+    "Where you stand among pianists.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "弾いた人たちの中の、自分の位置。"
+          }
+        }
+      }
+    },
+    "Who is playing?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演奏者"
+          }
+        }
+      }
+    },
+    "Whole piece": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全曲"
+          }
+        }
+      }
+    },
+    "Withdraw all shared curves": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有した曲線をすべて取り下げる"
+          }
+        }
+      }
+    },
+    "Withdraw from the distribution": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分布から取り下げる"
+          }
+        }
+      }
+    },
+    "You can withdraw a shared curve at any time. Withdrawn curves are removed from the server and from later dataset releases.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有した曲線はいつでも取り下げられます。取り下げた曲線はサーバーから消え、以後のデータセットの版にも含まれません。"
+          }
+        }
+      }
+    },
+    "Your performance": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分の演奏"
+          }
+        }
+      }
+    },
+    "Your performances": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分の演奏"
+          }
+        }
+      }
+    },
+    "Your rubato, measured beat by beat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演奏のゆらぎを、拍ごとに測る。"
+          }
+        }
+      }
+    },
+    "Your scores": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ楽譜"
+          }
+        }
+      }
+    },
+    "faster": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速い"
+          }
+        }
+      }
+    },
+    "freer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゆらぎが大きい"
+          }
+        }
+      }
+    },
+    "m. %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 小節"
+          }
+        }
+      }
+    },
+    "m. %@–%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@–%2$@ 小節"
+          }
+        }
+      }
+    },
+    "of %lld pianists": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 人の演奏のうち"
+          }
+        }
+      }
+    },
+    "wider": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "幅が広い"
+          }
+        }
+      }
+    },
+    "·": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        }
+      }
+    },
+    "—": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

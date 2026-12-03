@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Agogik or its dataset, please cite it as below."
+title: "Agogik: score-informed measurement of beat-level tempo and dynamics in piano performance, and an open dataset of interpretations"
+authors:
+  - name: "Sazame Works"
+type: software
+license: MIT
+repository-code: "https://github.com/dokkoi-app/agogik"
+keywords:
+  - music information retrieval
+  - expressive performance
+  - audio-to-score alignment
+  - tempo
+  - dynamics
+  - piano
+version: "1.0.0"
+date-released: "2026-12-03"

@@ -1,0 +1,157 @@
+import SwiftUI
+import AgogikCore
+
+struct RecordSheet: View {
+    let piece: Piece
+    var onFinish: (String, AgogikCore.AlignmentOptions) -> Void
+    @EnvironmentObject var library: Library
+    @StateObject private var recorder = Recorder()
+    @Environment(\.dismiss) private var dismiss
+    @State private var wholePiece = true
+    @State private var fromMeasure = 1
+    @State private var toMeasure = 1
+    @State private var measures: [ScoreMeasure] = []
+    @State private var beats: [ScoreBeat] = []
+    @State private var errorMessage: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle("Whole piece", isOn: $wholePiece)
+                    if !wholePiece, !measures.isEmpty {
+                        Stepper(value: $fromMeasure, in: 1...max(1, measures.count)) {
+                            LabeledContent("From measure", value: measures[fromMeasure - 1].number)
+                        }
+                        Stepper(value: $toMeasure, in: fromMeasure...max(fromMeasure, measures.count)) {
+                            LabeledContent("To measure", value: measures[toMeasure - 1].number)
+                        }
+                    }
+                } footer: {
+                    Text("Stopping early is fine: Agogik finds where the recording ends. Repeats are detected automatically.")
+                }
+                Section {
+                    VStack(spacing: 18) {
+                        Text(Duration.seconds(recorder.elapsed).formatted(.time(pattern: .minuteSecond)))
+                            .font(.system(size: 44, weight: .light, design: .rounded).monospacedDigit())
+                        LevelMeter(level: recorder.level)
+                            .frame(height: 6)
+                        Button {
+                            recorder.isRecording ? finish() : start()
+                        } label: {
+                            ZStack {
+                                Circle().stroke(Color.secondary.opacity(0.4), lineWidth: 3).frame(width: 78, height: 78)
+                                if recorder.isRecording {
+                                    RoundedRectangle(cornerRadius: 6).fill(Color.red).frame(width: 30, height: 30)
+                                } else {
+                                    Circle().fill(Color.red).frame(width: 62, height: 62)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(recorder.isRecording ? Text("Stop and measure") : Text("Start recording"))
+                        Text(recorder.isRecording ? "Tap to stop and measure" : "Place the device near the piano, then tap to start")
+                            .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                } footer: {
+                    Text("The recording stays on this device. Measurement mode turns off the automatic level control so that dynamics are kept.")
+                }
+            }
+            .navigationTitle(piece.displayTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        recorder.discard()
+                        dismiss()
+                    }
+                }
+            }
+            .alert("Microphone access is off", isPresented: $recorder.permissionDenied) {
+                Button("Open Settings") {
+                    if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Allow microphone access in Settings to record.")
+            }
+            .alert("Could not record", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(errorMessage ?? "") }
+            .onAppear(perform: loadScore)
+            .onChange(of: fromMeasure) { _, v in if toMeasure < v { toMeasure = v } }
+            .interactiveDismissDisabled(recorder.isRecording)
+        }
+    }
+
+    func loadScore() {
+        guard let w = try? library.writtenScore(for: piece) else { return }
+        let s = w.performanceScore(.unfold)
+        measures = s.measures
+        beats = s.beats
+        toMeasure = max(1, measures.count)
+    }
+
+    func start() {
+        Task {
+            guard await recorder.requestPermission() else { return }
+            do { try recorder.start() } catch { errorMessage = error.localizedDescription }
+        }
+    }
+
+    func finish() {
+        guard let file = recorder.stop() else { return }
+        var options = AgogikCore.AlignmentOptions()
+        if !wholePiece, !beats.isEmpty {
+            let a = fromMeasure - 1, b = toMeasure - 1
+            options.fromBeat = beats.firstIndex { $0.measure >= a }
+            options.toBeat = beats.lastIndex { $0.measure <= b }
+            options.repeats = .unfold
+        }
+        dismiss()
+        onFinish(file, options)
+    }
+}
+
+struct LevelMeter: View {
+    var level: Float
+    var body: some View {
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.secondary.opacity(0.2))
+                Capsule().fill(level > 0.92 ? Color.orange : Color.accentColor)
+                    .frame(width: g.size.width * CGFloat(level))
+                    .animation(.linear(duration: 0.05), value: level)
+            }
+        }
+    }
+}
+
+/// Explains exactly what is shared before the first upload.
+struct ConsentSheet: View {
+    var onAgree: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Add to the distribution").font(.title2.weight(.semibold))
+                    Label("Sent: tempo and dynamics per beat, the piece title, and how confident the match was.", systemImage: "checkmark.circle")
+                    Label("Not sent: the recording, your name, contacts, location or any device identifier.", systemImage: "xmark.circle")
+                    Label("Shared curves are anonymous. They form the distribution of interpretations for each piece and are published as an open research dataset under CC BY 4.0 (attribution: Agogik contributors).", systemImage: "chart.bar.doc.horizontal")
+                    Label("You can withdraw a shared curve at any time. Withdrawn curves are removed from the server and from later dataset releases.", systemImage: "arrow.uturn.backward.circle")
+                    Link("Privacy policy", destination: Links.privacy)
+                }
+                .padding()
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Not now") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Share") { onAgree() } }
+            }
+        }
+        .presentationDetents([.large])
+    }
+}

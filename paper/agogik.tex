@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\title{Agogik: On-Device Score-Informed Measurement of Piano Tempo and Dynamics, and an Open Dataset of Interpretations}
+\author{Sazame Works\\\small\url{https://github.com/dokkoi-app/agogik}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe Agogik, a system that measures the expressive timing and dynamics of a piano performance from an audio
+recording and its score, entirely on a mobile device. A MusicXML score is aligned to the recording with multiscale
+dynamic time warping over chroma, chroma-onset and register-aware pitch features, and the beat times are then refined
+with a note-specific onset search. The result is a beat-level curve of tempo and loudness indexed by score position,
+so that performances of the same piece by students, teachers and historical pianists can be overlaid and compared beat by beat.
+On 115 test performances from the ASAP and MAESTRO datasets (46{,}034 beats, 7.7 hours), the median absolute
+error of the measured beat times is 8.3\,ms, with 78.8\,\% of beats within 25\,ms and 87.4\,\% within 50\,ms; a
+chroma-only DTW baseline reaches 31.5\,ms and 65.7\,\%. Accuracy degrades only slightly for simulated phone recordings in a
+reverberant room. A confidence score separates correct from wrong score--recording pairs with an AUC of 0.992 and is used to
+keep failed alignments out of shared data. Users may share curves (never audio) to an open dataset of interpretations;
+per-beat distributions of tempo and loudness are published under CC~BY~4.0 in versioned releases. We describe the method,
+the evaluation, the data format and the design choices that keep audio on the device.
+\end{abstract}
+
+\section{Introduction}
+
+The German word \emph{Agogik} names the small, deliberate deviations from strict tempo through which performers shape
+music. Its measurement has a long history in performance research: inter-onset intervals measured by hand from
+recordings~\citep{repp1992}, collections of beat-tracked recordings of the same works~\citep{cook2007,sapp2007}, and
+large score-aligned datasets of beat and loudness curves~\citep{kosta2018}. These studies show that interpretations of one
+piece share a common shape and vary in instructive ways around it~\citep{repp1992}.
+
+For a piano student or teacher, the same comparison is useful in a much more immediate way: where did I rush, where did I
+hold back, and how does that compare to other pianists and to the great recordings? The tools of performance research
+---desktop software for annotation and analysis~\citep{cannam2010} and alignment toolkits~\citep{dixon2005}---require
+expertise and time. Agogik brings the measurement to a phone: the student records a passage, and within seconds sees a
+beat-level tempo and dynamics curve over the score, overlaid on other performances.
+
+Three requirements follow from this setting. First, positions must come from the score, not from beat tracking: rubato
+is the object of study, and a beat tracker would smooth it away or lose its place. Second, the analysis must run on the
+device, because recordings of students are personal data and many practise rooms have no reliable connection. Third, the
+measurement must say when it has failed, because a wrong curve presented with confidence is worse than none.
+
+The contributions of this report are (i) an alignment pipeline in portable Swift that meets these requirements, (ii) an
+evaluation of its beat-time accuracy on real piano recordings with ablations and a simulated phone condition, (iii) a
+confidence measure calibrated to reject wrong score--recording pairs, and (iv) the design of an open dataset of
+interpretations to which users contribute curves, never audio, with a documented format and versioned releases.
+
+\section{Related work}
+
+Audio-to-score alignment by dynamic time warping (DTW)~\citep{sakoe1978} over chroma features is well
+established~\citep{muller2015}. Multiscale DTW makes long alignments tractable~\citep{muller2006}, and chroma-onset
+features improve temporal precision~\citep{ewert2009}. Online and offline alignment have been combined in tools for
+performance analysis~\citep{dixon2005}. Onset detection by spectral flux is surveyed in~\citep{bello2005}. Note-level
+alignments of the ASAP performances, which are MIDI rather than audio, are studied in~\citep{peter2023}.
+
+Datasets used here are ASAP~\citep{foscarin2020}, which provides MusicXML scores aligned with beat annotations to the
+performances of MAESTRO~\citep{hawthorne2019}, whose audio was recorded together with Disklavier MIDI; and
+PDMX~\citep{long2025pdmx}, a collection of public-domain MusicXML scores from which the scores bundled with the app are
+taken. Historical reference recordings come from the Internet Archive's Great 78 Project~\citep{great78}.
+
+\section{Method}
+
+\subsection{Score}
+MusicXML (or compressed MXL) is parsed into written measures with time signatures, repeats, voltas and tempo marks.
+Two readings are derived: with repeats played as written (\emph{unfold}) and without repeats (\emph{none}); the aligner
+chooses between them (Sec.~\ref{sec:selection}). The beat grid follows the time signature, with compound meters grouped
+into dotted beats. Pickup measures, ties, grace notes, tremolo marks and trills are handled; incomplete or inconsistent
+voice timing (backups and forwards beyond the measure) is ignored rather than allowed to corrupt the grid. A fingerprint
+of the musical content identifies the piece independently of its title, so that curves of different users meet on the same
+grid.
+
+\subsection{Features}
+Audio is resampled to 22.05\,kHz. At 50 frames per second (window 4096, hop 441) we compute a 12-bin chroma vector and an
+88-bin log-frequency pitch spectrum; at 200 frames per second (window 1024, hop 110) we compute energies in semitone bands,
+from which a decaying, locally normalised chroma-onset feature is derived~\citep{ewert2009}. Tuning is estimated from the
+spectrum and the bands are shifted accordingly. An A-weighted level is computed for dynamics.
+
+On the score side, each note contributes its fundamental and five harmonics with fixed weights to a chroma and a pitch
+template while it sounds, and its onset to an onset-chroma template. Score time is mapped to frames by a \emph{score clock}
+that follows the tempo marks of the score, scaled to the duration of the recording, so that a slow introduction is not
+compressed to the speed of the following Allegro.
+
+\subsection{Alignment}
+The local cost between score frame $i$ and audio frame $j$ is
+\begin{equation}
+c(i,j) = \bigl(1 - \langle \mathbf{s}^{\mathrm{chr}}_i, \mathbf{a}^{\mathrm{chr}}_j \rangle\bigr)
+ + \lambda_o \bigl\lVert \mathbf{s}^{\mathrm{on}}_i - \mathbf{a}^{\mathrm{on}}_j \bigr\rVert
+ + \lambda_p \bigl(1 - \langle \mathbf{s}^{\mathrm{pit}}_i, \mathbf{a}^{\mathrm{pit}}_j \rangle\bigr)
+\end{equation}
+with normalised vectors, $\lambda_o = 1$ and $\lambda_p = 0.5$. The pitch term distinguishes chords that share pitch classes
+but differ in register. Horizontal and vertical steps (stalls) are penalised. DTW runs first on a coarse grid of at most
+1000 frames and then in a band around the projected coarse path~\citep{muller2006}. The first and last three seconds of the
+recording may be skipped (silence, applause, disc noise). If the recording covers only part of the score, an open-end
+alignment at the notated tempo detects where it stops and the played part is aligned again.
+
+\paragraph{Repeat reading and transposition.}\label{sec:selection}
+Both readings are aligned, and the one with the lower selection score is kept: mean path cost plus $0.01$ per frame by which
+the longest stall exceeds four seconds. A long stall is the signature of a section that the score contains and the
+performance does not. Before alignment, a global chroma correlation proposes a transposition, which is accepted only if a
+coarse alignment confirms it; this matters for historical discs transferred at the wrong speed.
+
+\subsection{Onset refinement}
+DTW frames are 20\,ms long and the path is only as precise as the features. For every onset group of the score, we search
+$\pm 120$\,ms around the DTW time in the 200-frame-per-second semitone bands that contain the partials of the group's own
+notes, computing a positive spectral flux weighted by the partial strength. The flux is multiplied by a Gaussian prior
+($\sigma = 50$\,ms) centred on the DTW time. The peak is accepted if it exceeds three times the median flux in the window;
+its position is interpolated parabolically, and a constant offset of $-7$\,ms calibrated on the development split is
+applied. Beats without a note onset are interpolated by score position between neighbouring onsets.
+
+\subsection{Curves and confidence}
+For each beat, the curve stores its time, the local tempo to the next beat (in beats and in quarter notes per minute),
+the A-weighted attack level and the level relative to the performance's median. A tempo that differs from the median of
+the neighbouring $\pm 4$ beats by more than a factor of 2.2 is treated as an alignment glitch and left empty.
+
+The confidence is
+\begin{equation}
+C = \sigma\!\left(\frac{0.98 - \bar c}{0.05}\right)\,\bigl(0.6 + 0.4\,e\bigr)\,\max(0, 1 - 4o)\,\bigl(1 - 0.5\,s\bigr),
+\end{equation}
+where $\bar c$ is the mean path cost, $e$ the fraction of onsets confirmed by refinement (mapped linearly from $[0.5, 0.9]$
+to $[0,1]$), $o$ the fraction of tempo outliers and $s$ the longest stall mapped linearly from $[6, 20]$\,s to $[0, 1]$.
+The constants were set on the development split, where correct pairs had a mean path cost of 0.5--0.9 and recordings
+aligned to another piece's score 1.1--1.4. Curves with $C < 0.5$ are marked and are neither shared nor counted in
+distributions.
+
+\section{Evaluation}
+
+\subsection{Data and protocol}
+We use the 174 ASAP pieces with MAESTRO audio, one performance each (fixed seed). Twenty pieces form a development split
+used for all design decisions and constants; 154 form a test split, analysed once with the final engine. Ground-truth beat
+times come from ASAP's performance annotations, which are derived from the Disklavier MIDI recorded with the audio. Estimated
+and true beats are paired by score position. Four test performances are excluded because ASAP's score and performance
+annotations differ in beat count, and 35 because ASAP's beat grid differs from ours (different repeat or meter conventions)
+so that fewer than 95\,\% of beats can be paired; these are failures of the comparison rather than of the alignment. The
+remaining 115 performances (7.7\,h) are scored. Agogik itself ran on all test performances without parameters per piece.
+
+\subsection{Results}
+Table~\ref{tab:accuracy} and Fig.~\ref{fig:cdf} summarise the absolute beat-time errors. On all 115 performances the
+median error is 8.3\,ms, 78.8\,\% of beats are within 25\,ms, 87.4\,\% within 50\,ms and 91.6\,\% within 100\,ms
+(mean 64.6\,ms, 90th percentile 72.7\,ms). Local tempo between consecutive beats is within 5\,\% of the truth for
+69.7\,\% of intervals, and the measured beat level correlates with the Disklavier key velocity at that beat with a median
+Spearman coefficient of 0.81 per performance. Fig.~\ref{fig:example} shows a typical case.
+
+\begin{table}[t]
+\centering\small
+\input{table_accuracy}
+\caption{Beat-time error on the test split (the 114 performances covered by every configuration; median and mean in ms,
+other columns in \%). The last row adds room reverberation (RT60 0.6\,s), a 150\,Hz--7\,kHz band limit and pink noise at
+25\,dB SNR to the audio.}
+\label{tab:accuracy}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/error_cdf.pdf}
+\caption{Cumulative distribution of absolute beat-time errors on the test split.}
+\label{fig:cdf}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/tempo_example.pdf}
+\caption{Tempo from ground-truth beats (grey) and from Agogik (blue) for a test performance with a median error close to
+the overall median.}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Ablations.} Onset refinement reduces the median error from 13.8 to 8.4\,ms and raises the share of beats within
+25\,ms from 69.9 to 78.7\,\%. The pitch term leaves the median unchanged but reduces the mean from 72.5 to 64.8\,ms by
+fixing gross errors in pieces where chords share pitch classes. The chroma-only baseline, without onset features, pitch
+term or refinement, reaches a median of 31.5\,ms.
+
+\paragraph{Phone condition.} With simulated room and microphone degradation the median rises to 9.3\,ms and the share within
+50\,ms falls from 87.4 to 85.3\,\%. Real phone recordings may differ (compression, automatic gain); the app records with the
+measurement mode of the audio session to avoid automatic processing.
+
+\paragraph{By composer.} The test split is dominated by Bach (47 performances), whose clear onsets are the easiest case
+(Table~\ref{tab:composers}). Averaged over composers rather than beats, 84.9\,\% of beats are within 50\,ms. Chopin, with
+rubato, sustain pedal and dense accompaniment figures, is the hardest well-represented composer (median 13.8\,ms, 71.6\,\%
+within 50\,ms). Errors above 100\,ms concentrate in a few performances with dense ornamentation, very free tempo or long
+rests, where the alignment can lag one chord behind before recovering; this is why the mean is much larger than the
+median.
+
+\begin{table}[t]
+\centering\small
+\input{table_composers}
+\caption{Beat-time error by composer (full engine, all 115 covered test performances).}
+\label{tab:composers}
+\end{table}
+
+\paragraph{Confidence.} Every test recording was also aligned with a randomly chosen wrong score. Confidence separates
+correct from wrong pairs with an AUC of 0.992; all wrong pairs fall below the 0.5 threshold and 95.3\,\% of correct pairs are
+above it. Among the 115 scored performances, 4 have a confidence below 0.5; their beats are within 100\,ms in 86.3\,\% of cases
+against 91.8\,\% for the rest, so confidence flags wrong pieces reliably but is only a weak indicator of local errors in a
+correct piece.
+
+\paragraph{Speed.} The pure-Swift engine analyses audio about 126 times faster than real time on one desktop CPU core; on the
+phone the same code runs unchanged, and analysis time is dominated by feature extraction.
+
+\section{System and data}
+
+\subsection{On-device analysis and sharing}
+The app bundles scores from PDMX that are in the public domain or dedicated to it, together with historical recordings
+released before 1926 from the Great 78 Project, so that every user can compare their playing with, for example,
+Rachmaninoff's 1923 recording of Chopin's Waltz Op.~69 No.~2 (Fig.~\ref{fig:references}). Other scores (MusicXML) and recordings
+can be imported by the user and stay on the device. For historical discs, the measured pitch offset is used to correct the
+transfer speed (assuming A4\,=\,440\,Hz); the correction is recorded in the curve.
+
+The comparison view highlights spans where the performer is faster or slower than a reference by more than 8\,\% of
+relative tempo (each performance normalised to its own median pace), or louder or softer by more than 3\,dB.
+
+Sharing is opt-in and off by default. When the user shares a curve, the device sends the piece fingerprint, title, beat grid
+size, engine version, confidence and the per-beat tempo and relative level; no audio, no account and no device identifier.
+A deletion token stays on the device. The server (Cloudflare Workers with a D1 database) flags curves with low
+confidence, implausible tempo or values far outside the existing distribution and excludes them from statistics. For each
+piece it publishes per-beat quantiles of $\log_2$ tempo relative to each performance's own pace and of relative level, which
+the app shows as a band with the user's curve and the historical references in the same view.
+
+For teaching, a teacher creates a class and sends an invitation link; students send their curves to the teacher as small
+files through any channel they already use, and the teacher compares them on one screen and exports beat-level CSV.
+The server does not relay these files.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/references.pdf}
+\caption{Tempo curves (BPM, smoothed over three beats) of two bundled historical recordings. Cortot's faster \emph{più mosso}
+sections of Op.~64 No.~2 are clearly visible.}
+\label{fig:references}
+\end{figure}
+
+\subsection{Open dataset}
+The shared curves form a dataset of interpretations: one row per beat with piece, source (self-recorded or historical
+reference), engine version and confidence. The format (\texttt{agogik.performance/1}) and the export schemas are documented
+in the repository. Releases are versioned snapshots under CC~BY~4.0, archived on Zenodo with a DOI each, and a public page
+shows how the number of performances per piece grows. The engine version is part of every curve so that analyses can
+be restricted to comparable measurements.
+
+\section{Limitations}
+The evaluation uses concert-grand recordings of competition performances; student playing contains wrong notes, stops and
+restarts that the global alignment does not model, although partial recordings and passages selected by measure are
+supported. The phone condition is simulated. The beat grid follows the notated meter, which is not always the felt beat.
+Confidence is global; per-beat uncertainty is future work. The dataset reflects the pianists who choose to share and is not
+a representative sample.
+
+\section{Conclusion}
+Score-informed alignment with onset refinement measures the beat times of real piano recordings with a median error of
+8\,ms while running fast enough for a phone, which is precise enough to show where a performer rushes or holds back. Combined with
+opt-in sharing of curves without audio, it allows an open, growing record of how pieces are played.
+
+\paragraph{Availability.} Code (MIT), evaluation scripts and the data format are available at
+\url{https://github.com/dokkoi-app/agogik}; datasets are released under CC~BY~4.0.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

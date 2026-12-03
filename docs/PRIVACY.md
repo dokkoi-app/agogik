@@ -1,0 +1,72 @@
+# プライバシーポリシー / Privacy Policy
+
+Agogik（アゴーギク） · Sazame Works
+制定日: 2026年12月3日 / Effective: December 3, 2026
+
+---
+
+## 日本語
+
+### 1. 端末の中だけで扱うもの
+- **録音**: 演奏の録音と読み込んだ音声ファイルは、端末の中に保存され、外部に送信されません。解析（楽譜との照合、テンポと強弱の計測）もすべて端末の中で行います。
+- **楽譜**: 読み込んだ MusicXML は端末の中に保存されます。
+- **マイク**: 録音ボタンを押している間だけ使います。
+
+### 2. 共有を選んだときに送るもの
+共有の初期設定はオフです。利用者が共有を選んだ演奏についてだけ、次の情報を当方のサーバー（Cloudflare Workers / D1）に送ります。
+
+- 拍ごとのテンポ（BPM）と相対的な強弱（dB）の数列
+- 曲名・作曲者名と、楽譜を識別する値（楽譜の内容から計算したハッシュ）
+- 解析エンジンの版、繰り返しの扱い、照合の確度
+- 共有した日（日付のみ）
+
+**送らないもの**: 録音、氏名、メールアドレス、連絡先、位置情報、端末の識別子、広告識別子。アカウントはありません。
+
+共有された曲線は匿名のまま、曲ごとの「解釈の分布」の表示と、研究用の公開データセット（CC BY 4.0、表示: Agogik contributors）に使います。データセットは版ごとに Zenodo で公開します。
+
+**取り下げ**: 共有した曲線は、アプリからいつでも取り下げられます（端末に保存された取り下げ用の値で本人の曲線だけを消せます）。取り下げた曲線はサーバーから削除され、以後に公開するデータセットの版には含まれません。すでに公開された版をダウンロードした第三者の手元の複製までは消せないことをご了承ください。
+
+### 3. クラス（先生と生徒）
+生徒が先生に送る曲線は、メッセージ・LINE・メールなど利用者自身が選んだ手段でファイルとして渡ります。当方のサーバーは中継しません。ファイルには、生徒が入力した表示名と曲線が含まれます。
+
+### 4. 第三者への提供・解析ツール
+広告、トラッキング、アクセス解析のツールは使っていません。上記の公開データセットを除き、第三者に情報を提供しません。サーバーへの通信は Cloudflare を経由し、配信のために IP アドレスなどが Cloudflare で処理されますが、当方は IP アドレスを保存しません。
+
+### 5. お問い合わせ
+下記のメールアドレスまでご連絡ください。
+
+![contact](images/contact-white.png)
+
+---
+
+## English
+
+### 1. Kept on your device
+- **Recordings** of your playing and imported audio files are stored on the device and never uploaded. All analysis (matching with the score, measuring tempo and dynamics) runs on the device.
+- **Scores** you import (MusicXML) stay on the device.
+- **Microphone** is used only while recording.
+
+### 2. Sent only when you choose to share
+Sharing is off by default. Only for performances you choose to share, the following is sent to our server (Cloudflare Workers / D1):
+
+- tempo (BPM) and relative level (dB) per beat
+- piece title, composer and a key that identifies the score (a hash of its musical content)
+- engine version, repeat handling and match confidence
+- the sharing date (day only)
+
+**Never sent:** recordings, names, email addresses, contacts, location, device or advertising identifiers. There are no accounts.
+
+Shared curves are anonymous. They are used for each piece's distribution of interpretations and published as an open research dataset (CC BY 4.0, attribution: Agogik contributors), archived per release on Zenodo.
+
+**Withdrawal:** you can withdraw a shared curve at any time in the app (a token stored on your device lets only you delete it). Withdrawn curves are deleted from the server and excluded from later dataset releases. Copies already downloaded by others from earlier releases cannot be recalled.
+
+### 3. Classes (teachers and students)
+Curves a student sends to a teacher travel as files through the channel the user chooses (Messages, LINE, Mail, AirDrop). Our server does not relay them. A file contains the display name the student entered and the curve.
+
+### 4. Third parties and analytics
+No advertising, tracking or analytics tools are used. Apart from the open dataset above, no information is provided to third parties. Requests pass through Cloudflare, which processes IP addresses to deliver them; we do not store IP addresses.
+
+### 5. Contact
+Please write to the address below.
+
+![contact](images/contact-white.png)

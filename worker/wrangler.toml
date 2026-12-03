@@ -1,0 +1,13 @@
+name = "agogik"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agogik"
+database_id = "REPLACE_WITH_D1_ID"
+
+[vars]
+APP_STORE_URL = "https://apps.apple.com/app/agogik"

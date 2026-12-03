@@ -1,0 +1,23 @@
+{
+ "version": "1.0",
+ "privacyPolicyUrl": "https://github.com/dokkoi-app/agogik/blob/main/docs/PRIVACY.md",
+ "supportUrl": "https://github.com/dokkoi-app/agogik/blob/main/docs/SUPPORT.md",
+ "localizations": {
+  "ja": {
+   "name": "Agogik",
+   "subtitle": "ピアノ演奏のゆらぎを測る",
+   "promotionalText": "楽譜と録音を照らし合わせ、拍ごとのテンポと強弱を測ります。ラフマニノフやコルトーの名演奏と重ねて、どこで走り、どこで溜めたかが一目で分かります。解析は端末の中だけ。",
+   "description": "Agogik は、ピアノ演奏の「ゆらぎ」を測るアプリです。\n\n演奏を録音するか録音ファイルを読み込むと、楽譜と照らし合わせて拍の位置を取り、拍ごとのテンポと強弱を曲線にします。音から拍を推測するのではなく楽譜から拍の位置を取るので、大きなルバートでも拍を見失いません。\n\n名演奏と重ねる\n著作権と著作隣接権の切れたラフマニノフとコルトーの録音を収録し、同じ方法で測っています。自分の曲線を重ねると、どこで走り、どこで溜めたかが一目で分かります。\n\n弾いた人たちの中の自分の位置\n共有を選んだ演奏だけ、テンポと強弱の曲線と曲名を送ります。録音は送りません。共有された曲線は曲ごとの解釈の分布になり、その中で自分の演奏がどこにいるかが分かります。\n\nレッスンと授業に\n先生は無料で生徒をクラスに招待できます。生徒が練習の曲線を送ると、先生は名演奏と同じ画面で見比べられます。授業では名演奏どうしの解釈の違いを曲線で見せられます。\n\n研究に\n拍ごとのテンポと強弱を CSV で書き出せます。手法、ミリ秒単位で測った照合の精度、データの形を公開しており、共有された曲線は CC BY 4.0 の公開データセットになります。\n\n収録曲\nショパン ワルツ 作品64の1と2、作品69の2、練習曲 作品10の5、前奏曲 作品28の4、夜想曲 作品9の2。ドビュッシー 亜麻色の髪の乙女、グラドゥス・アド・パルナッスム博士。バッハ 前奏曲 ハ長調 BWV 846。ベートーヴェン エリーゼのために。サティ ジムノペディ第1番。シューマン トロイメライ。MuseScore、Finale、Sibelius、Dorico から書き出した MusicXML を読み込めば、ほかの曲も測れます。\n\nプライバシー\n録音は端末の外に出ません。共有は自分で選んだときだけです。\n\n音楽大学と音楽教室の方へ\nレッスンでの利用、授業の教材、研究用のデータについては、アプリの設定から開ける音大・音楽教室向けのページに団体向けの相談先を載せています。",
+   "keywords": "ピアノ,テンポ,強弱,ゆらぎ,ルバート,クラシック,練習,録音,楽譜,レッスン,先生,音大,分析,ショパン",
+   "whatsNew": null
+  },
+  "en-US": {
+   "name": "Agogik",
+   "subtitle": "Measure your piano rubato",
+   "promotionalText": "Match your recording with the score and see tempo and dynamics beat by beat, side by side with Rachmaninoff and Cortot. Analysis stays on your iPhone.",
+   "description": "Agogik measures the breath of a piano performance.\n\nRecord yourself or import a recording, and Agogik matches it with the score to find every beat. It does not guess the beat from the sound: the score tells it where each beat is, so it keeps its place even through free rubato. You get tempo and dynamics, beat by beat, as curves.\n\nCompare with the masters\nPublic-domain recordings by Rachmaninoff and Cortot are included and measured the same way. Lay your curve over theirs and see at a glance where you rushed and where you took time.\n\nWhere you stand among pianists\nIf you choose to share, only the tempo and dynamics curves and the piece title are sent, never the recording. Shared curves form a distribution of interpretations for each piece, and you can see where your performance lies within it.\n\nFor lessons and classes\nA teacher can invite students for free. Students send the curves of their practice, and the teacher sees them on the same screen as the historical recordings. In class, compare great performances side by side.\n\nFor research\nExport beat-level tempo and dynamics as CSV. The method, its accuracy measured in milliseconds and the data format are published, and shared curves are released as an open dataset under CC BY 4.0.\n\nPieces included\nChopin Waltzes Op. 64 No. 1 and No. 2 and Op. 69 No. 2, Etude Op. 10 No. 5, Prelude Op. 28 No. 4, Nocturne Op. 9 No. 2. Debussy La fille aux cheveux de lin and Doctor Gradus ad Parnassum. Bach Prelude in C major BWV 846. Beethoven Fur Elise. Satie Gymnopedie No. 1. Schumann Traumerei. Import any MusicXML score exported from MuseScore, Finale, Sibelius or Dorico to measure other pieces.\n\nPrivacy\nRecordings never leave your device. Sharing is off unless you turn it on.\n\nFor conservatories and music schools\nFor lesson use, course material and research data, contact details for institutions are on our page for conservatories and music schools, linked from the app settings.",
+   "keywords": "piano,rubato,tempo,dynamics,classical,practice,score,musicxml,teacher,lesson,conservatory,chopin",
+   "whatsNew": null
+  }
+ }
+}

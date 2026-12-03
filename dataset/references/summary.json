@@ -1,0 +1,74 @@
+[
+ {
+  "piece": "chopin-op64-1",
+  "reference": "rachmaninoff-1921-op64-1",
+  "confidence": 0.891,
+  "pathCost": 0.798,
+  "pitchOffsetCents": 25.8,
+  "tempoFactor": 0.9852,
+  "medianBPM": 292.792,
+  "beats": 420,
+  "repeatMode": "unfold",
+  "source": "https://archive.org/details/78_valse-in-d-flat-major_sergei-rachmaninoff-chopin_gbia0012582a"
+ },
+ {
+  "piece": "chopin-op64-2",
+  "reference": "cortot-1925-op64-2",
+  "confidence": 0.796,
+  "pathCost": 0.769,
+  "pitchOffsetCents": 75.3,
+  "tempoFactor": 0.9575,
+  "medianBPM": 246.973,
+  "beats": 577,
+  "repeatMode": "unfold",
+  "source": "https://archive.org/details/78_waltz-in-c-sharp-minor_alfred-cortot-chopin_gbia0189037a"
+ },
+ {
+  "piece": "chopin-op69-2",
+  "reference": "rachmaninoff-1923-op69-2",
+  "confidence": 0.949,
+  "pathCost": 0.714,
+  "pitchOffsetCents": 47.4,
+  "tempoFactor": 0.973,
+  "medianBPM": 167.181,
+  "beats": 433,
+  "repeatMode": "none",
+  "source": "https://archive.org/details/78_waltz-in-b-minor_sergei-rachmaninoff-chopin_gbia0189014b"
+ },
+ {
+  "piece": "chopin-op10-5",
+  "reference": "cortot-1923-op10-5",
+  "confidence": 0.954,
+  "pathCost": 0.821,
+  "pitchOffsetCents": 33.7,
+  "tempoFactor": 0.9807,
+  "medianBPM": 122.414,
+  "beats": 170,
+  "repeatMode": "unfold",
+  "source": "https://archive.org/details/78_etude-in-g-flat-major-black-keys-etude-in-g-flat-major-the-butterfly_alfred-co_gbia0188974b"
+ },
+ {
+  "piece": "debussy-fille",
+  "reference": "cortot-1919-fille",
+  "confidence": 0.907,
+  "pathCost": 0.839,
+  "pitchOffsetCents": 20.7,
+  "tempoFactor": 0.9881,
+  "medianBPM": 74.294,
+  "beats": 117,
+  "repeatMode": "unfold",
+  "source": "https://archive.org/details/78_a-la-fille-aux-cheveux-de-lin-the-maiden-with-flaxen-hair-b-mnestrels-mins_gbia0519434a"
+ },
+ {
+  "piece": "debussy-gradus",
+  "reference": "rachmaninoff-1921-gradus",
+  "confidence": 0.68,
+  "pathCost": 0.889,
+  "pitchOffsetCents": 29.4,
+  "tempoFactor": 0.9832,
+  "medianBPM": 170.465,
+  "beats": 304,
+  "repeatMode": "unfold",
+  "source": "https://archive.org/details/78_doctor-gradus-ad-parnassum_sergei-rachmaninoff-claude-a-debussy_gbia3032358a"
+ }
+]

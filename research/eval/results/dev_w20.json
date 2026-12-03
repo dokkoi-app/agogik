@@ -1,0 +1,252 @@
+{
+ "config": "dev_w20",
+ "args": [
+  "--stall-weight",
+  "2"
+ ],
+ "audio": "audio.wav",
+ "split": "dev",
+ "performances": 17,
+ "excluded": [
+  "Beethoven__Piano_Sonatas__24-2__Lisiecki05M",
+  "Chopin__Etudes_op_10__1__LuM02M",
+  "Schubert__Impromptu_op142__1__Lisiecki10M"
+ ],
+ "analysed": 17,
+ "covered": 15,
+ "errors": [],
+ "uncovered": [
+  [
+   "Beethoven__Piano_Sonatas__32-1__Jussow06M",
+   508,
+   833,
+   "unfold"
+  ],
+  [
+   "Liszt__Ballade_2__Jin07M",
+   1054,
+   1131,
+   "unfold"
+  ]
+ ],
+ "allBeats": {
+  "n": 6788,
+  "meanMs": 44.329709298254805,
+  "medianMs": 7.587642556586616,
+  "p90Ms": 56.31004576793653,
+  "within25": 0.8292575132586918,
+  "within50": 0.8936358279316441,
+  "within100": 0.9320860341779611
+ },
+ "onsetBeats": {
+  "n": 6428,
+  "meanMs": 42.04364567413565,
+  "medianMs": 7.500014072178374,
+  "p90Ms": 50.71460883688419,
+  "within25": 0.8352520224019913,
+  "within50": 0.8985687616677038,
+  "within100": 0.9365276913503423
+ },
+ "pieceMedianOfMediansMs": 7.295709101214243,
+ "tempoAbsLog2Err": {
+  "median": 0.03654945635233907,
+  "within5pct": 0.6977259303012404
+ },
+ "levelVelocitySpearman": {
+  "median": 0.8187360873788596,
+  "mean": 0.8058529587519268,
+  "n": 15
+ },
+ "realTimeFactor": {
+  "median": 0.015475362135264462
+ },
+ "perPiece": [
+  {
+   "id": "Bach__Fugue__bwv_867__Sham01M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 149,
+   "gtBeats": 149,
+   "confidence": 0.8827019170511985,
+   "repeatMode": "unfold",
+   "pathCost": 0.5885384678840637,
+   "medianMs": 6.406567064090041
+  },
+  {
+   "id": "Bach__Fugue__bwv_885__Guo01M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 249,
+   "gtBeats": 249,
+   "confidence": 0.6360619346872509,
+   "repeatMode": "unfold",
+   "pathCost": 0.7053350210189819,
+   "medianMs": 5.436145228415512
+  },
+  {
+   "id": "Bach__Fugue__bwv_888__ZhaoK01M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 114,
+   "gtBeats": 114,
+   "confidence": 0.41964505561902776,
+   "repeatMode": "unfold",
+   "pathCost": 0.7759384512901306,
+   "medianMs": 4.311182563892402
+  },
+  {
+   "id": "Bach__Prelude__bwv_857__WangA01M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 85,
+   "gtBeats": 85,
+   "confidence": 0.9256498332618792,
+   "repeatMode": "unfold",
+   "pathCost": 0.5482631921768188,
+   "medianMs": 5.831926678325772
+  },
+  {
+   "id": "Bach__Prelude__bwv_858__Zhang01M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 120,
+   "gtBeats": 120,
+   "confidence": 0.6086165223341107,
+   "repeatMode": "unfold",
+   "pathCost": 0.7146799564361572,
+   "medianMs": 3.892348430641235
+  },
+  {
+   "id": "Bach__Prelude__bwv_865__Teo01M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 82,
+   "gtBeats": 82,
+   "confidence": 0.2656389222773279,
+   "repeatMode": "unfold",
+   "pathCost": 0.825850248336792,
+   "medianMs": 4.4260214082196825
+  },
+  {
+   "id": "Bach__Prelude__bwv_875__HONG04M",
+   "split": "dev",
+   "composer": "Bach",
+   "matched": 181,
+   "gtBeats": 181,
+   "confidence": 0.11253691552696951,
+   "repeatMode": "unfold",
+   "pathCost": 0.9152068495750427,
+   "medianMs": 7.455782312923986
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__21-1__KaiRuiR02M",
+   "split": "dev",
+   "composer": "Beethoven",
+   "matched": 1536,
+   "gtBeats": 1545,
+   "confidence": 0.24475576320430578,
+   "repeatMode": "unfold",
+   "pathCost": 0.8401424288749695,
+   "medianMs": 6.525270885250123
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__21-1_no_repeat__Sladek02M",
+   "split": "dev",
+   "composer": "Beethoven",
+   "matched": 1205,
+   "gtBeats": 1205,
+   "confidence": 0.17079629287372275,
+   "repeatMode": "unfold",
+   "pathCost": 0.8757575154304504,
+   "medianMs": 8.153372429546835
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__26-1__Sham03M",
+   "split": "dev",
+   "composer": "Beethoven",
+   "matched": 1197,
+   "gtBeats": 1197,
+   "confidence": 0.40310170351785835,
+   "repeatMode": "unfold",
+   "pathCost": 0.7786758542060852,
+   "medianMs": 7.58366666666177
+  },
+  {
+   "id": "Beethoven__Piano_Sonatas__32-1__Jussow06M",
+   "split": "dev",
+   "composer": "Beethoven",
+   "matched": 508,
+   "gtBeats": 833,
+   "confidence": 0.05258664225461237,
+   "repeatMode": "unfold",
+   "pathCost": 0.9800790548324585,
+   "medianMs": 22.681312293087785
+  },
+  {
+   "id": "Chopin__Etudes_op_10__4__Kurz03M",
+   "split": "dev",
+   "composer": "Chopin",
+   "matched": 326,
+   "gtBeats": 326,
+   "confidence": 0.1639561412730544,
+   "repeatMode": "unfold",
+   "pathCost": 0.8803265690803528,
+   "medianMs": 7.295709101214243
+  },
+  {
+   "id": "Liszt__Ballade_2__Jin07M",
+   "split": "dev",
+   "composer": "Liszt",
+   "matched": 1054,
+   "gtBeats": 1131,
+   "confidence": 0.001499653420764236,
+   "repeatMode": "unfold",
+   "pathCost": 1.2553924322128296,
+   "medianMs": 62527.005745091185
+  },
+  {
+   "id": "Liszt__Concert_Etude_S145__2__Tario06M",
+   "split": "dev",
+   "composer": "Liszt",
+   "matched": 377,
+   "gtBeats": 377,
+   "confidence": 0.0033637998740087983,
+   "repeatMode": "unfold",
+   "pathCost": 1.2009292840957642,
+   "medianMs": 17.50322657403558
+  },
+  {
+   "id": "Liszt__Gran_Etudes_de_Paganini__6_Theme_and_Variations_repeat__KanM09M",
+   "split": "dev",
+   "composer": "Liszt",
+   "matched": 442,
+   "gtBeats": 448,
+   "confidence": 0.04734145956632352,
+   "repeatMode": "unfold",
+   "pathCost": 0.987078845500946,
+   "medianMs": 13.848314599105294
+  },
+  {
+   "id": "Schumann__Toccata__DupreeF13M",
+   "split": "dev",
+   "composer": "Schumann",
+   "matched": 565,
+   "gtBeats": 565,
+   "confidence": 0.1687182641390581,
+   "repeatMode": "unfold",
+   "pathCost": 0.8755085468292236,
+   "medianMs": 7.683142651260688
+  },
+  {
+   "id": "Scriabin__Etudes_op_8__11__Shi08M",
+   "split": "dev",
+   "composer": "Scriabin",
+   "matched": 160,
+   "gtBeats": 160,
+   "confidence": 0.3958370548747457,
+   "repeatMode": "unfold",
+   "pathCost": 0.7694502472877502,
+   "medianMs": 26.978519262534917
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+Copyright (c) 2026 Sazame Works
+
+The source code in AgogikCore/ and research/ is licensed under the MIT License (see AgogikCore/LICENSE).
+The documentation in docs/ and paper/ and the data in dataset/ are licensed under CC BY 4.0 (see LICENSE-DATA).
+The iOS app (Agogik/) and the server (worker/) are published for transparency and review; all rights reserved.
+Bundled scores are public domain or CC0 (PDMX); bundled recordings are public domain (released 1919-1925).
