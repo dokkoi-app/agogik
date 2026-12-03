@@ -48,6 +48,10 @@ struct MarketingView: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .lineLimit(3)
+                    // the screens use illustrative performances and an illustrative distribution, never presented as real usage
+                    Text("Screens show sample data.")
+                        .font(.system(size: isPad ? 15 : 11))
+                        .foregroundStyle(.tertiary)
                 }
                 .padding(.horizontal, w * 0.07)
                 .padding(.top, h * 0.065)
@@ -87,7 +91,7 @@ struct MarketingView: View {
             guard let o = own, let d = MarketingData.distribution else { return nil }
             let pct = Int((Compare.percentile(Interpretation.rubato(o.curve), in: d.rubato) * 100).rounded())
             return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Freer than \(pct)%"),
-                                       detail: String(localized: "of \(d.n) pianists")))
+                                       detail: String(localized: "of \(d.n) shared performances")))
         case 4:
             return AnyView(CalloutCard(color: .green, title: String(localized: "3 students"),
                                        detail: String(localized: "Curves arrive as files")))

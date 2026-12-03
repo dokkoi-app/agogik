@@ -25,8 +25,9 @@ dynamic time warping over chroma, chroma-onset and register-aware pitch features
 with a note-specific onset search. The result is a beat-level curve of tempo and loudness indexed by score position,
 so that performances of the same piece by students, teachers and historical pianists can be overlaid and compared beat by beat.
 On 115 test performances from the ASAP and MAESTRO datasets (46{,}034 beats, 7.7 hours), the median absolute
-error of the measured beat times is 8.3\,ms, with 78.8\,\% of beats within 25\,ms and 87.4\,\% within 50\,ms; a
-chroma-only DTW baseline reaches 31.5\,ms and 65.7\,\%. Accuracy degrades only slightly for simulated phone recordings in a
+error of the measured beat times is 8.3\,ms, with 78.8\,\% of beats within 25\,ms and 87.4\,\% within 50\,ms. On the same
+performances, the reference implementation of chroma--onset synchronization (Sync Toolbox) reaches 16.1\,ms and
+84.7\,\%, and a chroma-only DTW baseline 31.5\,ms and 65.7\,\%. Accuracy degrades only slightly for simulated phone recordings in a
 reverberant room. A confidence score separates correct from wrong score--recording pairs with an AUC of 0.992 and is used to
 keep failed alignments out of shared data. Users may share curves (never audio) to an open dataset of interpretations;
 per-beat distributions of tempo and loudness are published under CC~BY~4.0 in versioned releases. We describe the method,
@@ -62,7 +63,12 @@ interpretations to which users contribute curves, never audio, with a documented
 Audio-to-score alignment by dynamic time warping (DTW)~\citep{sakoe1978} over chroma features is well
 established~\citep{muller2015}. Multiscale DTW makes long alignments tractable~\citep{muller2006}, and chroma-onset
 features improve temporal precision~\citep{ewert2009}. Online and offline alignment have been combined in tools for
-performance analysis~\citep{dixon2005}. Onset detection by spectral flux is surveyed in~\citep{bello2005}. Note-level
+performance analysis~\citep{dixon2005}, and the Sync Toolbox provides a reference implementation of multiscale
+chroma/DLNCO synchronization~\citep{muller2021sync}, which we use as an independent baseline. Score-aligned performance
+analysis is offered to researchers by desktop software built on Sonic Visualiser, such as Piano
+Precision~\citep{jiang2024precision}, and web visualizations of several performances against the score have been
+demonstrated~\citep{jeong2017performscore}. Practice apps that compare playing with a MusicXML score usually require a MIDI
+keyboard; Agogik works from the sound of an acoustic piano recorded by a phone. Onset detection by spectral flux is surveyed in~\citep{bello2005}. Note-level
 alignments of the ASAP performances, which are MIDI rather than audio, are studied in~\citep{peter2023}.
 
 Datasets used here are ASAP~\citep{foscarin2020}, which provides MusicXML scores aligned with beat annotations to the
@@ -181,6 +187,15 @@ the overall median.}
 fixing gross errors in pieces where chords share pitch classes. The chroma-only baseline, without onset features, pitch
 term or refinement, reaches a median of 31.5\,ms.
 
+\paragraph{Independent baseline.} The Sync Toolbox~\citep{muller2021sync}, run as in its audio-to-score tutorial with
+ASAP's score MIDI (whose repeats already match each performance), reaches a median error of 16.1\,ms with 66.9\,\% of
+beats within 25\,ms and 84.7\,\% within 50\,ms. Agogik is about twice as precise at the beat level. The Sync Toolbox has
+fewer gross errors overall (7.2\,\% of beats off by more than 100\,ms against 8.4\,\%), but this difference comes from two
+performances: a Chopin étude (Op.~25 No.~1), which Agogik flags as uncertain, and Chopin's Scherzo No.~2, where Agogik
+lags behind through long rests while reporting high confidence. Without the three performances where the two methods
+differ most, Agogik has 4.7\,\% of beats beyond 100\,ms and the Sync Toolbox 7.0\,\%. We did not tune the engine on these
+test performances.
+
 \paragraph{Phone condition.} With simulated room and microphone degradation the median rises to 9.3\,ms and the share within
 50\,ms falls from 87.4 to 85.3\,\%. Real phone recordings may differ (compression, automatic gain); the app records with the
 measurement mode of the audio session to avoid automatic processing.
@@ -218,11 +233,18 @@ can be imported by the user and stay on the device. For historical discs, the me
 transfer speed (assuming A4\,=\,440\,Hz); the correction is recorded in the curve.
 
 The comparison view highlights spans where the performer is faster or slower than a reference by more than 8\,\% of
-relative tempo (each performance normalised to its own median pace), or louder or softer by more than 3\,dB.
+relative tempo (each performance normalised to its own median pace), or louder or softer by more than 3\,dB. Tempo can be
+shown in BPM or relative to each performance's own pace, so that a slow and a fast performance are compared by their
+rubato alone. Selecting a beat plays any of the overlaid recordings from that point, so that a difference in the curves
+can be heard. Dynamics are the A-weighted level relative to each recording's median: the room, the microphone and the
+transfer change absolute levels, so only the shape of the curves is compared.
 
 Sharing is opt-in and off by default. When the user shares a curve, the device sends the piece fingerprint, title, beat grid
 size, engine version, confidence and the per-beat tempo and relative level; no audio, no account and no device identifier.
-A deletion token stays on the device. The server (Cloudflare Workers with a D1 database) flags curves with low
+A deletion token stays on the device. Because a pianist may record a piece many times, a device keeps only its latest
+shared curve of each piece: sharing a new one withdraws the previous one, so that the distribution counts performers rather
+than takes without any identifier being sent. Contributing to the open dataset is a separate opt-in, also off by default,
+because a published release cannot be recalled. The server (Cloudflare Workers with a D1 database) flags curves with low
 confidence, implausible tempo or values far outside the existing distribution and excludes them from statistics. For each
 piece it publishes per-beat quantiles of $\log_2$ tempo relative to each performance's own pace and of relative level, which
 the app shows as a band with the user's curve and the historical references in the same view.
@@ -240,8 +262,9 @@ sections of Op.~64 No.~2 are clearly visible.}
 \end{figure}
 
 \subsection{Open dataset}
-The shared curves form a dataset of interpretations: one row per beat with piece, source (self-recorded or historical
-reference), engine version and confidence. The format (\texttt{agogik.performance/1}) and the export schemas are documented
+The curves contributed to the open dataset form a dataset of interpretations: one row per beat with piece, source
+(self-recorded or historical reference), engine version and confidence. The distribution describes the Agogik users who
+share, not pianists in general. The format (\texttt{agogik.performance/1}) and the export schemas are documented
 in the repository. Releases are versioned snapshots under CC~BY~4.0, archived on Zenodo with a DOI each, and a public page
 shows how the number of performances per piece grows. The engine version is part of every curve so that analyses can
 be restricted to comparable measurements.

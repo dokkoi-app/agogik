@@ -19,12 +19,12 @@ Agogik は、ピアノ演奏の録音を楽譜と照らし合わせ、拍ごと�
 - 先生の端末では、生徒の曲線を名演奏や他の生徒の曲線と同じ画面で重ねて見比べられます。
 
 **授業**
-- 著作権と著作隣接権の切れた録音（ラフマニノフ 1921・1923年、コルトー 1919〜1925年）を同じ方法で測った曲線を収録しています。名演奏どうしの解釈の違いを、拍ごとの曲線で示せます。
+- 著作権と著作隣接権の切れた録音（ラフマニノフ 1921・1923年、コルトー 1919〜1925年）を同じ方法で測った曲線を収録しています。名演奏どうしの解釈の違いを、拍ごとの曲線で示せます。録音と楽譜ごとの権利の根拠は[権利の一覧](RIGHTS.md)にまとめています。
 - 収録曲のほか、MuseScore・Finale・Sibelius・Dorico から書き出した MusicXML を読み込めば、任意の曲を測れます。授業で扱う録音も、端末に読み込んで測れます。
 
 **研究**
 - 拍ごとの時刻・テンポ・強弱を CSV で書き出せます。
-- 利用者が共有を選んだ曲線は、曲ごとの解釈の分布として集まり、版ごとに CC BY 4.0 の公開データセットになります（[データの形](DATA_FORMAT.md)）。
+- 利用者が共有を選んだ曲線は曲ごとの解釈の分布として集まり、そのうち公開データセットへの提供も選んだ曲線が、版ごとに CC BY 4.0 の公開データセットになります（[データの形](DATA_FORMAT.md)）。
 
 ### 手法と精度
 
@@ -64,14 +64,15 @@ dynamics beat by beat. It shows where a pianist rushes and where they take time,
 
 **Classes**
 - Public-domain recordings (Rachmaninoff 1921 and 1923, Cortot 1919 to 1925) are included and measured the same way, so
-  differences between great interpretations can be shown beat by beat.
+  differences between great interpretations can be shown beat by beat. The legal basis for each recording and score is
+  listed in [RIGHTS.md](RIGHTS.md).
 - Beyond the included pieces, any MusicXML score exported from MuseScore, Finale, Sibelius or Dorico can be measured, as can
   recordings imported into the app.
 
 **Research**
 - Beat times, tempo and dynamics export as CSV.
-- Curves that users choose to share form a distribution of interpretations for each piece and are released as an open
-  dataset under CC BY 4.0, version by version ([data format](DATA_FORMAT.md)).
+- Curves that users choose to share form a distribution of interpretations for each piece. Those whose users also choose
+  to contribute them are released as an open dataset under CC BY 4.0, version by version ([data format](DATA_FORMAT.md)).
 
 ### Method and accuracy
 

@@ -93,8 +93,11 @@ Empty `tempo_bpm`/`tempo_qpm` mean "not defined" (last beat, or a tempo outlier 
 
 ## 4. Open dataset (server)
 
-Shared curves and historical reference curves are published as an open dataset under
-**CC BY 4.0** (attribution: *Agogik contributors*), as CSV and JSON Lines, and archived per release on Zenodo with a DOI.
+Historical reference curves, and shared curves whose users separately chose "Also include in the open dataset"
+(off by default), are published as an open dataset under **CC BY 4.0** (attribution: *Agogik contributors*), as CSV
+and JSON Lines, and archived per release on Zenodo with a DOI. Sharing to a piece's distribution alone does not put a
+curve in the dataset. From one device, only the latest shared curve of each piece is kept: sharing a new one withdraws
+the earlier one, so a pianist who practises a piece often is counted once.
 
 A shared curve contains **only** tempo and relative level per beat, the piece title and key, the engine version,
 the repeat grid, the first beat index and the confidence. No audio, no absolute times, no account, no device identifier.

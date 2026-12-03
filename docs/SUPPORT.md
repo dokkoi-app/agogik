@@ -25,6 +25,9 @@ Agogik（アゴーギク） · Sazame Works
 **録音はどこに送られますか**
 どこにも送られません。解析も端末の中で行います。共有を選んだ演奏だけ、テンポと強弱の曲線と曲名を送ります。
 
+**分布への共有と公開データセットの違い**
+設定には2つの選択があり、どちらも初期設定はオフです。「新しい演奏を共有する」を選ぶと、曲ごとの解釈の分布に数えられます（同じ曲は最後に共有した1件だけ）。「公開データセットにも含める」も選ぶと、研究用の公開データセット（CC BY 4.0）にも入ります。公開された版を第三者が複製した分は回収できません。
+
 **共有を取り下げたい**
 曲の画面で演奏を長押しして「分布から取り下げる」を選ぶか、設定の「共有した曲線をすべて取り下げる」を使います。
 
@@ -63,6 +66,11 @@ Agogik detects whether repeats were played.
 **Where are my recordings sent?**
 Nowhere. The analysis runs on the device too. Only for performances you choose to share, the tempo and dynamics curves and
 the piece title are sent.
+
+**What is the difference between sharing and the open dataset?**
+Settings has two choices, both off by default. "Share new performances" counts your curves in each piece's distribution
+(only your latest performance of each piece). "Also include in the open dataset" also puts them in the open research
+dataset (CC BY 4.0). Copies of a published release made by others cannot be recalled.
 
 **How do I withdraw a shared curve?**
 Touch and hold the performance on the piece's screen and choose "Withdraw from the distribution", or use "Withdraw all shared curves" in Settings.

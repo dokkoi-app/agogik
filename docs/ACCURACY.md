@@ -8,7 +8,7 @@ On **115 test performances** (46,034 beats, 7.72 hours of real piano audio),
 the beat times measured by Agogik differ from the ground truth by a **median of 8.3 ms**;
 **78.8 %** of beats are within 25 ms, **87.4 %** within 50 ms and **91.6 %** within 100 ms.
 The same pipeline without score information beyond chroma (a standard chroma-DTW baseline) reaches a median of 31.5 ms
-and 65.7 % within 50 ms.
+and 65.7 % within 50 ms. The reference implementation of the established chroma + onset synchronization method (Sync Toolbox), run on the same performances, reaches a median of 16.1 ms and 84.7 % within 50 ms.
 
 | | |
 |---|---|
@@ -47,11 +47,15 @@ The test split is dominated by Bach (47 of 115 performances), whose clear onsets
 | without pitch term | 114 | 8.3 | 72.5 | 77.5 | 79.0 | 87.3 | 91.2 | 69.7 |
 | without onset refinement | 114 | 13.8 | 69.4 | 78.3 | 69.9 | 85.1 | 91.6 | 63.5 |
 | chroma-only DTW (baseline) | 114 | 31.5 | 116.7 | 226.1 | 42.2 | 65.7 | 81.8 | 40.5 |
+| Sync Toolbox (independent baseline) | 114 | 16.1 | 51.4 | 73.2 | 66.9 | 84.7 | 92.8 | 53.5 |
 | full, simulated phone recording | 114 | 9.3 | 77.3 | 90.4 | 75.4 | 85.3 | 90.6 | 66.8 |
 
 - *without pitch term*: DTW cost uses chroma and onset chroma only (no 88-bin register-aware spectrum).
 - *without onset refinement*: beat times are taken from the DTW path (20 ms frames) without the ±120 ms note-specific onset search.
 - *chroma-only DTW*: the classic baseline, chroma features only, no refinement.
+- *Sync Toolbox*: the reference Python implementation of multiscale chroma + DLNCO synchronization (Müller et al., 2021),
+  run as in its audio-to-score tutorial by `research/eval/baseline_synctoolbox.py`. It is given ASAP's score MIDI, whose
+  repeats already match the performance; Agogik has to find the repeat reading itself.
 - *simulated phone recording*: room reverberation (RT60 0.6 s), 150 Hz–7 kHz band limit and pink noise at 25 dB SNR applied to the audio.
 
 ## By composer (full engine)
@@ -87,8 +91,13 @@ Among correctly paired test performances, 111 have confidence ≥ 0.5 (91.8 % of
 
 Errors above 100 ms concentrate in a minority of performances: virtuoso passages with dense ornamentation (Liszt), long rests and very free
 tempo (Chopin Scherzo No. 2), and passages where two neighbouring chords share most pitch classes and the alignment lags one chord behind
-before recovering. The mean is therefore much larger than the median. Confidence flags some of these performances but not all; per-beat
-uncertainty is a planned improvement.
+before recovering. The mean is therefore much larger than the median. Confidence flags some of these performances but not all: the Scherzo
+No. 2 performance has 70 % of its beats more than 100 ms off while its confidence is 0.94. This is the main weakness found; per-beat
+uncertainty is a planned improvement. The test performances were not used to tune the engine, so this case is reported rather than fixed.
+
+Compared with the Sync Toolbox, Agogik is about twice as precise at the beat level, while the Sync Toolbox has slightly fewer beats beyond
+100 ms (7.2 % against 8.4 %). The difference in that tail comes from the two Chopin performances above; without the three performances where
+the methods differ most, Agogik has 4.7 % of beats beyond 100 ms and the Sync Toolbox 7.0 %.
 
 ## Historical reference recordings
 

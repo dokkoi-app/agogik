@@ -63,6 +63,8 @@ struct SharedState: Codable, Hashable {
     var deleteToken: String
     var flagged: Bool
     var sharedAt: Date
+    /// Separate consent: also in the open dataset (CC BY 4.0). nil for curves shared before the choice existed.
+    var inDataset: Bool? = nil
 }
 
 /// A measured performance kept on the device.

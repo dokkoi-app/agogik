@@ -35,12 +35,16 @@ struct BandPoint: Identifiable {
 enum CurveBuilder {
     static let palette: [Color] = [.orange, .purple, .teal, .brown, .pink, .indigo, .mint]
 
-    /// Values of a curve per beat index, optionally smoothed over ±1 beat.
-    static func values(_ c: PerformanceCurve, metric: CurveMetric, smooth: Bool) -> [Int: Double] {
+    /// Values of a curve per beat index, optionally smoothed over ±1 beat. With `relative`, tempo is shown as a percentage
+    /// of the performance's own median pace, so that a fast and a slow performance can be compared by their rubato alone.
+    static func values(_ c: PerformanceCurve, metric: CurveMetric, smooth: Bool, relative: Bool = false) -> [Int: Double] {
         var v: [Int: Double] = [:]
         for b in c.beats {
             switch metric {
-            case .tempo: if let x = b.bpm { v[b.index] = x }
+            case .tempo:
+                if let x = b.bpm {
+                    if relative { if c.medianBPM > 0 { v[b.index] = 100 * x / c.medianBPM } } else { v[b.index] = x }
+                }
             case .dynamics: v[b.index] = b.relLevel
             }
         }
@@ -52,8 +56,8 @@ enum CurveBuilder {
     }
 
     /// Distribution band (p25-p75) and median, in BPM around the distribution's typical tempo, or in dB.
-    static func band(_ d: Distribution, metric: CurveMetric) -> [BandPoint] {
-        let center = d.medianBPM.isEmpty ? 0 : d.medianBPM[d.medianBPM.count / 2]
+    static func band(_ d: Distribution, metric: CurveMetric, relative: Bool = false) -> [BandPoint] {
+        let center = relative ? 100 : (d.medianBPM.isEmpty ? 0 : d.medianBPM[d.medianBPM.count / 2])
         return d.beats.compactMap { b in
             switch metric {
             case .tempo:

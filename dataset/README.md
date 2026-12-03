@@ -3,8 +3,9 @@
 Beat-level tempo and dynamics of piano performances, measured by Agogik and indexed on the score's beat grid, so that
 performances of the same piece can be compared beat by beat.
 
-- **Contents:** curves that users of the app chose to share (no audio, no personal data) and curves measured from
-  public-domain historical recordings. Each curve carries the engine version and a confidence; curves flagged as likely
+- **Contents:** curves that users of the app chose to contribute to the open dataset (a separate choice from sharing to
+  the in-app distribution, off by default; no audio, no personal data) and curves measured from public-domain historical
+  recordings. From one device, only the latest curve of each piece is kept. Each curve carries the engine version and a confidence; curves flagged as likely
   failed alignments are included with their flag so that they can be filtered.
 - **Format:** one row per beat (CSV) or one curve per line (JSON Lines). See [DATA_FORMAT.md](../docs/DATA_FORMAT.md#4-open-dataset-server).
 - **Live export:** `/dataset/curves.csv` and `/dataset/curves.jsonl` on the Agogik server; the growth of the dataset per piece is

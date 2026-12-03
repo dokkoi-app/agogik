@@ -45,6 +45,17 @@
         }
       }
     },
+    "100% is each performance's own median pace.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% が、それぞれの演奏の平均的なペースです。"
+          }
+        }
+      }
+    },
     "3 students": {
       "extractionState": "manual",
       "localizations": {
@@ -63,6 +74,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "9:41"
+          }
+        }
+      }
+    },
+    "A separate choice, off by default. The open dataset is published for research under CC BY 4.0 (attribution: Agogik contributors). Copies of a published release made by others cannot be recalled. Under 18: decide together with a parent or guardian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分布への共有とは別の選択で、初期設定はオフです。公開データセットは研究用に CC BY 4.0（表示: Agogik contributors）で公開されます。公開された版を第三者が複製した分は回収できません。18歳未満の方は保護者の方と相談して選んでください。"
           }
         }
       }
@@ -111,13 +133,24 @@
         }
       }
     },
-    "Among %lld pianists": {
+    "Also include in the open dataset": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 人の演奏の中で"
+            "value": "公開データセットにも含める"
+          }
+        }
+      }
+    },
+    "Among %lld performances shared on Agogik": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agogik で共有された %lld 件の演奏の中で"
           }
         }
       }
@@ -151,6 +184,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "拍"
+          }
+        }
+      }
+    },
+    "Both off unless you turn them on. Only the tempo and dynamics curves and the piece title are sent, never the recording, and only the latest shared performance of each piece counts. The open dataset (CC BY 4.0) is published for research; copies of a published release made by others cannot be recalled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どちらも初期設定はオフです。送られるのはテンポと強弱の曲線と曲名だけで、録音は送られません。分布に数えるのは曲ごとに最後に共有した演奏だけです。公開データセット（CC BY 4.0）は研究用に公開され、公開された版を第三者が複製した分は回収できません。"
           }
         }
       }
@@ -716,6 +760,17 @@
         }
       }
     },
+    "Loudness relative to each recording's median. The room and the microphone change absolute levels, so the curves are compared by their shape.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強弱は、録音ごとの中央値を基準にした相対的な音量です。部屋やマイクで音量そのものは変わるため、曲線の形で比べます。"
+          }
+        }
+      }
+    },
     "Low": {
       "extractionState": "manual",
       "localizations": {
@@ -815,13 +870,13 @@
         }
       }
     },
-    "Median of pianists": {
+    "Median of shared performances": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "演奏の中央値"
+            "value": "共有された演奏の中央値"
           }
         }
       }
@@ -859,24 +914,24 @@
         }
       }
     },
-    "Middle 50% of pianists": {
+    "Middle 50% of shared performances": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "中央の50%の演奏"
+            "value": "共有された演奏の中央の50%"
           }
         }
       }
     },
-    "More %@ than %lld%% of pianists": {
+    "More %@ than %lld%% of shared performances": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%2$lld%% の人より%1$@"
+            "value": "共有された演奏の %2$lld%% より%1$@"
           }
         }
       }
@@ -991,17 +1046,6 @@
         }
       }
     },
-    "Off unless you turn it on. Only the tempo and dynamics curves and the piece title are sent, never the recording. Shared curves build each piece's distribution and the open dataset (CC BY 4.0).": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "初期設定はオフです。送られるのはテンポと強弱の曲線と曲名だけで、録音は送られません。共有された曲線は、曲ごとの分布と公開データセット（CC BY 4.0）になります。"
-          }
-        }
-      }
-    },
     "On this device only": {
       "extractionState": "manual",
       "localizations": {
@@ -1108,6 +1152,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "端末をピアノの近くに置き、タップして開始"
+          }
+        }
+      }
+    },
+    "Play from here": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここから再生"
           }
         }
       }
@@ -1222,6 +1277,17 @@
         }
       }
     },
+    "Rights of each score and recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "楽譜と録音ごとの権利"
+          }
+        }
+      }
+    },
     "Rushed": {
       "extractionState": "manual",
       "localizations": {
@@ -1262,6 +1328,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "楽譜と録音の出典"
+          }
+        }
+      }
+    },
+    "Screens show sample data.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面のデータは説明用のサンプルです。"
           }
         }
       }
@@ -1409,13 +1486,13 @@
         }
       }
     },
-    "Shared curves are anonymous. They form the distribution of interpretations for each piece and are published as an open research dataset under CC BY 4.0 (attribution: Agogik contributors).": {
+    "Shared curves are anonymous and form the distribution of interpretations for each piece. Only the latest shared performance of each piece counts: sharing a new one replaces the previous one.": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有された曲線は匿名です。曲ごとの解釈の分布になり、研究用の公開データセットとして CC BY 4.0（表示: Agogik contributors）で公開されます。"
+            "value": "共有された曲線は匿名で、曲ごとの解釈の分布になります。分布に数えるのは曲ごとに最後に共有した演奏だけで、新しく共有すると前の演奏と入れ替わります。"
           }
         }
       }
@@ -1581,6 +1658,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "テンポ"
+          }
+        }
+      }
+    },
+    "Tempo relative to each performance's pace": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンポを各演奏の平均ペースとの比で表示"
           }
         }
       }
@@ -2003,13 +2091,13 @@
         }
       }
     },
-    "of %lld pianists": {
+    "of %lld shared performances": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 人の演奏のうち"
+            "value": "共有された %lld 件の演奏のうち"
           }
         }
       }

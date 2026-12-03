@@ -22,6 +22,7 @@ struct PieceView: View {
     @State private var primaryID: String?
     @State private var comparison: ComparisonTarget?
     @State private var showBand = true
+    @State private var relativeTempo = false
     @State private var selection: Double?
     @State private var showRecorder = false
     @State private var showAudioImporter = false
@@ -97,7 +98,7 @@ struct PieceView: View {
         let colors = color
         return all.filter { visible.contains($0.id) || $0.id == primary?.id }.map { r in
             CurveSeries(id: r.id, name: r.label, color: colors[r.id] ?? .gray,
-                        points: CurveBuilder.points(CurveBuilder.values(r.curve, metric: metric, smooth: smooth)),
+                        points: CurveBuilder.points(CurveBuilder.values(r.curve, metric: metric, smooth: smooth, relative: relativeTempo)),
                         isPrimary: r.id == primary?.id)
         }.sorted { !$0.isPrimary && $1.isPrimary }
     }
@@ -232,6 +233,7 @@ struct PieceView: View {
                 Spacer()
                 Menu {
                     Toggle("Smooth (3 beats)", isOn: $smooth)
+                    if metric == .tempo { Toggle("Tempo relative to each performance's pace", isOn: $relativeTempo) }
                     if distribution != nil { Toggle("Show distribution", isOn: $showBand) }
                 } label: {
                     Image(systemName: "slider.horizontal.3")
@@ -241,12 +243,19 @@ struct PieceView: View {
                 EmptyChartHint()
                     .frame(height: 220)
             } else {
-                CurveChart(series: chartSeries, band: showBand ? distribution.map { CurveBuilder.band($0, metric: metric) } ?? [] : [],
+                CurveChart(series: chartSeries, band: showBand ? distribution.map { CurveBuilder.band($0, metric: metric, relative: relativeTempo) } ?? [] : [],
                            deviations: deviations, metric: metric, measureLabels: measureLabels(all.map(\.curve)),
                            playhead: playheadBeat, selection: $selection)
                     .frame(height: 240)
                 selectionReadout
                 legend
+                if metric == .dynamics {
+                    Text("Loudness relative to each recording's median. The room and the microphone change absolute levels, so the curves are compared by their shape.")
+                        .font(.caption2).foregroundStyle(.secondary)
+                } else if relativeTempo {
+                    Text("100% is each performance's own median pace.")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
             }
         }
     }
@@ -259,9 +268,25 @@ struct PieceView: View {
                 Text("m. \(label)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 ForEach(chartSeries.prefix(4)) { s in
                     if let v = s.points.first(where: { Int($0.x) == idx })?.y {
-                        Text(metric == .tempo ? String(format: "%.0f", v) : String(format: "%+.1f", v))
+                        let text = Text(metric == .tempo ? String(format: relativeTempo ? "%.0f%%" : "%.0f", v) : String(format: "%+.1f", v))
                             .font(.caption.monospacedDigit().weight(.semibold))
+                        if let r = all.first(where: { $0.id == s.id }), let url = library.audioURL(for: r, piece: piece),
+                           let t = r.curve.beats.first(where: { $0.index == idx })?.time {
+                            // hear this measure in this recording; tap another value to switch recordings at the same place
+                            Button {
+                                player.play(id: r.id, url: url, from: t - 0.3)
+                            } label: {
+                                HStack(spacing: 3) {
+                                    Image(systemName: player.playingID == r.id ? "speaker.wave.2.fill" : "play.fill").font(.caption2)
+                                    text
+                                }
+                            }
+                            .buttonStyle(.borderless)
                             .foregroundStyle(s.color)
+                            .accessibilityLabel(Text("Play from here"))
+                        } else {
+                            text.foregroundStyle(s.color)
+                        }
                     }
                 }
             }
@@ -292,7 +317,7 @@ struct PieceView: View {
                 if showBand, distribution != nil {
                     HStack(spacing: 5) {
                         RoundedRectangle(cornerRadius: 2).fill(Color.secondary.opacity(0.25)).frame(width: 12, height: 8)
-                        Text("Middle 50% of pianists").font(.caption)
+                        Text("Middle 50% of shared performances").font(.caption)
                     }
                     .foregroundStyle(.secondary)
                 }
@@ -341,7 +366,7 @@ struct PieceView: View {
             Picker("Compare with", selection: Binding(get: { comparison }, set: { comparison = $0 })) {
                 Text("—").tag(ComparisonTarget?.none)
                 if distributionCurve != nil {
-                    Text("Median of pianists").tag(ComparisonTarget?.some(.distribution))
+                    Text("Median of shared performances").tag(ComparisonTarget?.some(.distribution))
                 }
                 ForEach(all.filter { $0.id != primary?.id }) { r in
                     Text(r.label).tag(ComparisonTarget?.some(.record(r.id)))
@@ -508,12 +533,26 @@ struct PieceView: View {
     func doShare(_ r: PerformanceRecord) async {
         do {
             var x = r
-            x.shared = try await share.share(r, catalogID: piece.catalogID)
+            x.shared = try await shareLatest(r)
             library.save(x)
             if let k = pieceKey { await share.loadDistribution(k, force: true) }
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// Shares `r` and withdraws earlier shared performances of the same piece from this device, so that each device
+    /// counts once per piece in the distribution and one pianist practising often does not outweigh the others.
+    func shareLatest(_ r: PerformanceRecord) async throws -> SharedState {
+        let s = try await share.share(r, catalogID: piece.catalogID)
+        for old in own where old.id != r.id && old.curve.pieceKey == r.curve.pieceKey {
+            if let os = old.shared, await share.unshare(os) {
+                var x = old
+                x.shared = nil
+                library.save(x)
+            }
+        }
+        return s
     }
 
     func unshare(_ r: PerformanceRecord) async {
@@ -568,7 +607,7 @@ struct PieceView: View {
             visible.insert(record.id)
             if comparison == nil, let ref = references.first { comparison = .record(ref.id) }
             if source == .selfPerformance, share.shareByDefault, share.consentGiven, !curve.isLowConfidence, Server.isAvailable {
-                if let s = try? await share.share(record, catalogID: piece.catalogID) {
+                if let s = try? await shareLatest(record) {
                     record.shared = s
                     library.save(record)
                 }

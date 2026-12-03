@@ -11,11 +11,21 @@ rushed and where you took time, and see where your interpretation lies among eve
 | Beat-time accuracy | median **8.3 ms**, 87.4 % within 50 ms on 115 real piano recordings ([details](docs/ACCURACY.md)) |
 | Paper | [paper/agogik.pdf](paper/agogik.pdf) (source in [paper/](paper/)) |
 | Data format | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) |
-| Open dataset | beat-level curves of shared performances, CC BY 4.0, versioned releases ([dataset/](dataset/)) |
+| Open dataset | beat-level curves contributed by users (separate opt-in) and historical recordings, CC BY 4.0, versioned releases ([dataset/](dataset/)) |
 | Privacy | recordings never leave the device; sharing is opt-in ([docs/PRIVACY.md](docs/PRIVACY.md)) |
 | Conservatories and music schools | [docs/FOR_INSTITUTIONS.md](docs/FOR_INSTITUTIONS.md) |
 
 ![tempo example](docs/images/tempo_example.png)
+
+## How it differs from related tools
+
+| Tool | What it is | Agogik |
+|---|---|---|
+| Piano Precision (Jiang, mdw Vienna) | desktop research software built on Sonic Visualiser, score-aligned annotation | runs on an iPhone, for practising pianists and teachers as well as researchers |
+| PerformScore (KAIST, ISMIR 2017 demo) | web visualisation of several performances against the score | records and measures the user's own playing, on the device |
+| CHARM Mazurka project tools | Sonic Visualiser plugins and a research corpus of Chopin mazurkas | an open, growing corpus of any piece, contributed by users (opt-in) |
+| MIDI practice apps (e.g. PianoTrace) | compare MIDI from a digital piano with a MusicXML score | uses the sound of an acoustic piano through the microphone |
+| AI feedback apps (e.g. SORAMI) | upload or record and receive an assessment | measures, never grades; beat-level numbers with published accuracy |
 
 ## Repository
 
@@ -48,7 +58,8 @@ swift test
 
 Scores are taken from PDMX (CC0 or public domain). Historical recordings come from the Internet Archive's Great 78 Project
 and were released in 1925 or earlier; they are in the public domain in the United States, the European Union and Japan.
-Sources are listed in `Agogik/Resources/Catalog/catalog.json`.
+Sources are listed in `Agogik/Resources/Catalog/catalog.json`, and the legal basis for each item in
+[docs/RIGHTS.md](docs/RIGHTS.md).
 
 ## Licence
 

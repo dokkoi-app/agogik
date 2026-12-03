@@ -40,14 +40,14 @@ struct DistributionSection: View {
                         .frame(height: 28)
                     if !r.sample.isEmpty {
                         let p = Compare.percentile(r.value, in: r.sample)
-                        Text("More \(Text(r.high)) than \(Int((p * 100).rounded()))% of pianists")
+                        Text("More \(Text(r.high)) than \(Int((p * 100).rounded()))% of shared performances")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .padding(.vertical, 4)
             }
         } header: {
-            Text("Among \(distribution.n) pianists")
+            Text("Among \(distribution.n) performances shared on Agogik")
         } footer: {
             Text("Curves that look like failed matches are marked and left out (\(distribution.flagged)). Tempo variation is the median beat-to-beat departure from each performance's own pace.")
         }

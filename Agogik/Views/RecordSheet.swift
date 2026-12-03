@@ -132,6 +132,7 @@ struct LevelMeter: View {
 /// Explains exactly what is shared before the first upload.
 struct ConsentSheet: View {
     var onAgree: () -> Void
+    @EnvironmentObject var share: ShareService
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -141,8 +142,13 @@ struct ConsentSheet: View {
                     Text("Add to the distribution").font(.title2.weight(.semibold))
                     Label("Sent: tempo and dynamics per beat, the piece title, and how confident the match was.", systemImage: "checkmark.circle")
                     Label("Not sent: the recording, your name, contacts, location or any device identifier.", systemImage: "xmark.circle")
-                    Label("Shared curves are anonymous. They form the distribution of interpretations for each piece and are published as an open research dataset under CC BY 4.0 (attribution: Agogik contributors).", systemImage: "chart.bar.doc.horizontal")
+                    Label("Shared curves are anonymous and form the distribution of interpretations for each piece. Only the latest shared performance of each piece counts: sharing a new one replaces the previous one.", systemImage: "chart.bar.doc.horizontal")
                     Label("You can withdraw a shared curve at any time. Withdrawn curves are removed from the server and from later dataset releases.", systemImage: "arrow.uturn.backward.circle")
+                    Divider()
+                    Toggle("Also include in the open dataset", isOn: $share.contributeToDataset)
+                        .font(.body.weight(.semibold))
+                    Text("A separate choice, off by default. The open dataset is published for research under CC BY 4.0 (attribution: Agogik contributors). Copies of a published release made by others cannot be recalled. Under 18: decide together with a parent or guardian.")
+                        .font(.footnote).foregroundStyle(.secondary)
                     Link("Privacy policy", destination: Links.privacy)
                 }
                 .padding()

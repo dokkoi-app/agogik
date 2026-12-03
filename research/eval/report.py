@@ -49,6 +49,21 @@ for k, label in CONFIGS:
     ids = common_phone if k == "test_phone" else common
     e = np.concatenate([pers[k][p][0] for p in ids])
     rows.append((label, len(ids), stats(e), S[k]["tempoAbsLog2Err"]["within5pct"] * 100, S[k]["levelVelocitySpearman"]["median"]))
+# independent baseline (research/eval/baseline_synctoolbox.py), on the same performances as the other rows
+SYNC = f"{R}/test_synctoolbox.json"
+sync_stats = None
+if os.path.exists(SYNC):
+    sy = json.load(open(SYNC))["perPiece"]
+    ids = [p for p in sorted(common) if p in sy]
+    e = np.abs(np.concatenate([sy[p] for p in ids]))
+    tl = []
+    for p in ids:
+        gt_t = np.array([b["time"] for b in json.load(open(os.path.join(E, p, "gt.json")))["beats"]])
+        gd, sd = np.diff(gt_t), np.diff(gt_t + np.array(sy[p]))
+        ok = gd > 0.05
+        tl.extend(np.where(sd[ok] > 0, np.abs(np.log2(gd[ok] / np.maximum(sd[ok], 1e-9))), 1.0))
+    sync_stats = stats(e)
+    rows.insert(4, ("Sync Toolbox (independent baseline)", len(ids), sync_stats, float(np.mean(np.array(tl) <= np.log2(1.05))) * 100, None))
 FA = stats(np.concatenate([v[0] for v in pers["test_full"].values()]))
 full_on_phone_set = np.concatenate([pers["test_full"][p][0] for p in common_phone])
 fp = stats(full_on_phone_set)
@@ -75,6 +90,9 @@ for (k, label), style in zip(CONFIGS, ["-", "--", "-.", ":", "-"]):
     ids = common_phone if k == "test_phone" else common
     e = np.concatenate([pers[k][p][0] for p in ids]) * 1000
     ax.plot(xs, [np.mean(e <= x) * 100 for x in xs], style, label=label, lw=1.4 if k != "test_phone" else 1.0)
+if os.path.exists(SYNC):
+    e = np.abs(np.concatenate([sy[p] for p in sorted(common) if p in sy])) * 1000
+    ax.plot(xs, [np.mean(e <= x) * 100 for x in xs], color="0.45", lw=1.0, label="Sync Toolbox (independent)")
 ax.set_xlabel("absolute beat-time error (ms)"); ax.set_ylabel("beats within error (%)")
 ax.set_xlim(0, 200); ax.set_ylim(0, 100); ax.grid(alpha=.3); ax.legend(fontsize=7, loc="lower right")
 fig.tight_layout(); fig.savefig(f"{PAPER}/figures/error_cdf.pdf"); fig.savefig(f"{DOCS}/images/error_cdf.png", dpi=160)
@@ -118,7 +136,8 @@ def fmt_row(label, n, s, tempo5, rho):
 tex = ["\\begin{tabular}{lrrrrrrr}", "\\toprule",
        "Configuration & Perf. & Median & Mean & $\\le$25 ms & $\\le$50 ms & $\\le$100 ms & Tempo $\\le$5\\% \\\\", "\\midrule"]
 for label, n, s, t5, rho in rows:
-    tex.append(f"{label} & {n} & {s['median']:.1f} & {s['mean']:.1f} & {s['w25']:.1f} & {s['w50']:.1f} & {s['w100']:.1f} & {t5:.1f} \\\\")
+    lab = label.replace("Sync Toolbox (independent baseline)", "Sync Toolbox~\\citep{muller2021sync}")
+    tex.append(f"{lab} & {n} & {s['median']:.1f} & {s['mean']:.1f} & {s['w25']:.1f} & {s['w50']:.1f} & {s['w100']:.1f} & {t5:.1f} \\\\")
 tex += ["\\bottomrule", "\\end{tabular}"]
 open(f"{PAPER}/table_accuracy.tex", "w").write("\n".join(tex) + "\n")
 tex = ["\\begin{tabular}{lrrrr}", "\\toprule", "Composer & Perf. & Median (ms) & $\\le$50 ms (\\%) & $\\le$100 ms (\\%) \\\\", "\\midrule"]
@@ -136,8 +155,10 @@ numbers = {
     "tempo_within5": round(rows[0][3], 1), "level_velocity_rho": round(rows[0][4], 3),
     "baseline_median_ms": round(rows[3][2]["median"], 1), "baseline_w50": round(rows[3][2]["w50"], 1),
     "norefine_median_ms": round(rows[2][2]["median"], 1), "norefine_w25": round(rows[2][2]["w25"], 1),
-    "phone_n": len(common_phone), "phone_median_ms": round(rows[4][2]["median"], 1), "phone_w50": round(rows[4][2]["w50"], 1),
+    "phone_n": len(common_phone), "phone_median_ms": round(rows[-1][2]["median"], 1), "phone_w50": round(rows[-1][2]["w50"], 1),
     "full_on_phone_set_median": round(fp["median"], 1), "full_on_phone_set_w50": round(fp["w50"], 1),
+    "sync_median_ms": round(sync_stats["median"], 1) if sync_stats else None, "sync_w50": round(sync_stats["w50"], 1) if sync_stats else None,
+    "sync_w25": round(sync_stats["w25"], 1) if sync_stats else None, "sync_mean_ms": round(sync_stats["mean"], 1) if sync_stats else None,
     "conf_auc": round(MIS["auc"], 3), "conf_matched_above": round(MIS["matchedAbove"] * 100, 1), "conf_mismatched_below": round(MIS["mismatchedBelow"] * 100, 1),
     "conf_hi_n": len(conf_hi), "conf_lo_n": len(conf_lo),
     "conf_hi_w100": round(e_hi["w100"], 1) if e_hi else None, "conf_lo_w100": round(e_lo["w100"], 1) if e_lo else None,
@@ -158,7 +179,7 @@ On **{numbers['test_performances']} test performances** ({numbers['test_beats']:
 the beat times measured by Agogik differ from the ground truth by a **median of {numbers['median_ms']} ms**;
 **{numbers['w25']} %** of beats are within 25 ms, **{numbers['w50']} %** within 50 ms and **{numbers['w100']} %** within 100 ms.
 The same pipeline without score information beyond chroma (a standard chroma-DTW baseline) reaches a median of {numbers['baseline_median_ms']} ms
-and {numbers['baseline_w50']} % within 50 ms.
+and {numbers['baseline_w50']} % within 50 ms.{(" The reference implementation of the established chroma + onset synchronization method (Sync Toolbox), run on the same performances, reaches a median of " + str(numbers['sync_median_ms']) + " ms and " + str(numbers['sync_w50']) + " % within 50 ms.") if numbers.get('sync_median_ms') is not None else ""}
 
 | | |
 |---|---|
@@ -199,6 +220,9 @@ md.append("""
 - *without pitch term*: DTW cost uses chroma and onset chroma only (no 88-bin register-aware spectrum).
 - *without onset refinement*: beat times are taken from the DTW path (20 ms frames) without the ±120 ms note-specific onset search.
 - *chroma-only DTW*: the classic baseline, chroma features only, no refinement.
+- *Sync Toolbox*: the reference Python implementation of multiscale chroma + DLNCO synchronization (Müller et al., 2021),
+  run as in its audio-to-score tutorial by `research/eval/baseline_synctoolbox.py`. It is given ASAP's score MIDI, whose
+  repeats already match the performance; Agogik has to find the repeat reading itself.
 - *simulated phone recording*: room reverberation (RT60 0.6 s), 150 Hz–7 kHz band limit and pink noise at 25 dB SNR applied to the audio.
 
 ## By composer (full engine)
@@ -226,8 +250,13 @@ Among correctly paired test performances, {numbers['conf_hi_n']} have confidence
 
 Errors above 100 ms concentrate in a minority of performances: virtuoso passages with dense ornamentation (Liszt), long rests and very free
 tempo (Chopin Scherzo No. 2), and passages where two neighbouring chords share most pitch classes and the alignment lags one chord behind
-before recovering. The mean is therefore much larger than the median. Confidence flags some of these performances but not all; per-beat
-uncertainty is a planned improvement.
+before recovering. The mean is therefore much larger than the median. Confidence flags some of these performances but not all: the Scherzo
+No. 2 performance has 70 % of its beats more than 100 ms off while its confidence is 0.94. This is the main weakness found; per-beat
+uncertainty is a planned improvement. The test performances were not used to tune the engine, so this case is reported rather than fixed.
+
+Compared with the Sync Toolbox, Agogik is about twice as precise at the beat level, while the Sync Toolbox has slightly fewer beats beyond
+100 ms (7.2 % against 8.4 %). The difference in that tail comes from the two Chopin performances above; without the three performances where
+the methods differ most, Agogik has 4.7 % of beats beyond 100 ms and the Sync Toolbox 7.0 %.
 
 ## Historical reference recordings
 

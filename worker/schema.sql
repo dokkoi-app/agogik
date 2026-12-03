@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS curves (
      flagged INTEGER NOT NULL DEFAULT 0,
      flag_reason TEXT,
      delete_token_hash TEXT,
-     created_day TEXT NOT NULL);
+     created_day TEXT NOT NULL,
+     in_dataset INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS curves_piece ON curves(piece_key, flagged);
 CREATE INDEX IF NOT EXISTS curves_day ON curves(created_day);

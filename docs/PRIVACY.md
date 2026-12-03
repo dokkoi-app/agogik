@@ -22,7 +22,9 @@ Agogik（アゴーギク） · Sazame Works
 
 **送らないもの**: 録音、氏名、メールアドレス、連絡先、位置情報、端末の識別子、広告識別子。アカウントはありません。
 
-共有された曲線は匿名のまま、曲ごとの「解釈の分布」の表示と、研究用の公開データセット（CC BY 4.0、表示: Agogik contributors）に使います。データセットは版ごとに Zenodo で公開します。
+共有された曲線は匿名のまま、曲ごとの「解釈の分布」の表示に使います。分布に数えるのは、同じ端末からは曲ごとに最後に共有した1件だけです（新しく共有すると、前に共有した同じ曲の曲線はアプリが取り下げます）。
+
+**公開データセットへの提供（別の選択）**: 分布への共有とは別に、初期設定はオフです。利用者が「公開データセットにも含める」を選んだ曲線だけを、研究用の公開データセット（CC BY 4.0、表示: Agogik contributors）に含めます。データセットは版ごとに Zenodo で DOI を付けて公開します。この選択はアプリの設定でいつでも変えられ、以後の版に反映されます。18歳未満の方は保護者の方と相談して選んでください。
 
 **取り下げ**: 共有した曲線は、アプリからいつでも取り下げられます（端末に保存された取り下げ用の値で本人の曲線だけを消せます）。取り下げた曲線はサーバーから削除され、以後に公開するデータセットの版には含まれません。すでに公開された版をダウンロードした第三者の手元の複製までは消せないことをご了承ください。
 
@@ -56,7 +58,9 @@ Sharing is off by default. Only for performances you choose to share, the follow
 
 **Never sent:** recordings, names, email addresses, contacts, location, device or advertising identifiers. There are no accounts.
 
-Shared curves are anonymous. They are used for each piece's distribution of interpretations and published as an open research dataset (CC BY 4.0, attribution: Agogik contributors), archived per release on Zenodo.
+Shared curves are anonymous and are used for each piece's distribution of interpretations. From one device, only the latest shared curve of each piece is counted (sharing a new one makes the app withdraw the earlier curve of the same piece).
+
+**Contributing to the open dataset (a separate choice):** off by default and separate from sharing to the distribution. Only curves for which you turn on "Also include in the open dataset" are included in the open research dataset (CC BY 4.0, attribution: Agogik contributors), published in versioned releases with a DOI on Zenodo. You can change this choice in the app's settings at any time; it applies to later releases. If you are under 18, please decide together with a parent or guardian.
 
 **Withdrawal:** you can withdraw a shared curve at any time in the app (a token stored on your device lets only you delete it). Withdrawn curves are deleted from the server and excluded from later dataset releases. Copies already downloaded by others from earlier releases cannot be recalled.
 

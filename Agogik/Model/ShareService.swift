@@ -24,6 +24,7 @@ enum Links {
     static var privacy: URL { URL(string: Bundle.main.object(forInfoDictionaryKey: "AgogikPrivacyURL") as? String ?? "") ?? repository }
     static var institutions: URL { URL(string: Bundle.main.object(forInfoDictionaryKey: "AgogikInstitutionsURL") as? String ?? "") ?? repository }
     static let support = URL(string: "https://github.com/dokkoi-app/agogik/blob/main/docs/SUPPORT.md")!
+    static let rights = URL(string: "https://github.com/dokkoi-app/agogik/blob/main/docs/RIGHTS.md")!
     static var publicPage: URL? { Server.base }
     static var dataset: URL? { Server.url("/dataset") }
 }
@@ -76,10 +77,15 @@ final class ShareService: ObservableObject {
     @Published var consentGiven: Bool {
         didSet { UserDefaults.standard.set(consentGiven, forKey: "shareConsent") }
     }
+    /// Separate from sharing to the distribution: also include shared curves in the open dataset. Off by default.
+    @Published var contributeToDataset: Bool {
+        didSet { UserDefaults.standard.set(contributeToDataset, forKey: "contributeToDataset") }
+    }
 
     init() {
         shareByDefault = UserDefaults.standard.bool(forKey: "shareByDefault")
         consentGiven = UserDefaults.standard.bool(forKey: "shareConsent")
+        contributeToDataset = UserDefaults.standard.bool(forKey: "contributeToDataset")
     }
 
     enum ShareError: LocalizedError {
@@ -107,7 +113,8 @@ final class ShareService: ObservableObject {
             "gridBeats": c.gridBeats, "repeatMode": c.repeatMode.rawValue, "engine": c.engine,
             "confidence": (c.confidence * 1000).rounded() / 1000, "firstBeat": c.beats.first?.index ?? 0,
             "tempo": tempo,
-            "level": c.beats.map { (max(-89, min(59, $0.relLevel)) * 100).rounded() / 100 }
+            "level": c.beats.map { (max(-89, min(59, $0.relLevel)) * 100).rounded() / 100 },
+            "dataset": contributeToDataset
         ]
         if let cid = catalogID { body["catalogId"] = cid }
         var req = URLRequest(url: url)
@@ -119,7 +126,21 @@ final class ShareService: ObservableObject {
               let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let id = obj["id"] as? String, let token = obj["deleteToken"] as? String else { throw ShareError.server }
         distributions[c.pieceKey] = nil
-        return SharedState(serverID: id, deleteToken: token, flagged: obj["flagged"] as? Bool ?? false, sharedAt: Date())
+        return SharedState(serverID: id, deleteToken: token, flagged: obj["flagged"] as? Bool ?? false, sharedAt: Date(),
+                           inDataset: obj["dataset"] as? Bool ?? false)
+    }
+
+    /// Changes the open-dataset consent of an already shared curve.
+    func setDataset(_ state: SharedState, _ on: Bool) async -> Bool {
+        guard let url = Server.url("/v1/curves/\(state.serverID)") else { return false }
+        var req = URLRequest(url: url)
+        req.httpMethod = "PATCH"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue(state.deleteToken, forHTTPHeaderField: "X-Delete-Token")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: ["dataset": on])
+        guard let (data, _) = try? await URLSession.shared.data(for: req),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+        return obj["updated"] as? Bool ?? false
     }
 
     func unshare(_ state: SharedState) async -> Bool {

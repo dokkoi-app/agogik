@@ -37,7 +37,8 @@ const SCHEMA = [
      flagged INTEGER NOT NULL DEFAULT 0,
      flag_reason TEXT,
      delete_token_hash TEXT,
-     created_day TEXT NOT NULL)`,
+     created_day TEXT NOT NULL,
+     in_dataset INTEGER NOT NULL DEFAULT 0)`,
   `CREATE INDEX IF NOT EXISTS curves_piece ON curves(piece_key, flagged)`,
   `CREATE INDEX IF NOT EXISTS curves_day ON curves(created_day)`,
 ];
@@ -45,7 +46,10 @@ const SCHEMA = [
 let schemaReady: Promise<void> | null = null;
 function ensureSchema(env: Env): Promise<void> {
   if (!schemaReady) {
-    schemaReady = env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))).then(() => undefined);
+    schemaReady = env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)))
+      // databases created before the separate dataset consent: add the column once (fails harmlessly when present)
+      .then(() => env.DB.prepare("ALTER TABLE curves ADD COLUMN in_dataset INTEGER NOT NULL DEFAULT 0").run().catch(() => undefined))
+      .then(() => undefined);
     schemaReady.catch(() => (schemaReady = null));
   }
   return schemaReady;
@@ -84,12 +88,14 @@ interface CurveRow {
   id: string; piece_key: string; kind: string; performer: string | null; year: number | null;
   engine: string; repeat_mode: string; first_beat: number; beat_count: number; median_bpm: number;
   confidence: number; tempo: string; level: string; flagged: number; flag_reason: string | null; created_day: string;
+  in_dataset: number;
 }
 
 // ---------- validation ----------
 interface Submission {
   pieceKey: string; title: string; composer?: string; gridBeats: number; catalogId?: string;
   repeatMode: string; engine: string; confidence: number; firstBeat: number; tempo: Num[]; level: Num[];
+  dataset?: boolean;   // separate consent: include in the open dataset (CC BY 4.0)
 }
 
 function validate(b: any): Submission | string {
@@ -100,6 +106,7 @@ function validate(b: any): Submission | string {
   if (b.composer !== undefined && (typeof b.composer !== "string" || b.composer.length > 120)) return "composer";
   if (!Number.isInteger(b.gridBeats) || b.gridBeats < 2 || b.gridBeats > MAX_BEATS) return "gridBeats";
   if (b.catalogId !== undefined && !str(b.catalogId, 60)) return "catalogId";
+  if (b.dataset !== undefined && typeof b.dataset !== "boolean") return "dataset";
   if (b.repeatMode !== "unfold" && b.repeatMode !== "none") return "repeatMode";
   if (!str(b.engine, 40) || !b.engine.startsWith(ENGINE_PREFIX)) return "engine";
   if (typeof b.confidence !== "number" || !(b.confidence >= 0 && b.confidence <= 1)) return "confidence";
@@ -272,7 +279,7 @@ async function homePage(env: Env, req: Request): Promise<Response> {
 <div class="card"><div class="big">${total}</div><div class="muted">共有された演奏（音声は含みません。テンポと強弱の曲線だけ）</div></div>
 <h2>演奏数の推移</h2><div class="card">${growthChart(days.results ?? [], ja)}</div>
 <h2>曲ごとの演奏数</h2><table><tr><th>曲</th><th class="num">演奏</th><th class="num">名演奏</th><th>推移</th></tr>${rows}</table>
-<p class="muted">名演奏は著作権・著作隣接権の切れた録音（1925年以前の発売）から測った曲線です。照合に失敗したと見られる曲線は印を付けて分布から外しています。</p>
+<p class="muted">数は Agogik で共有された演奏の数です（同じ端末からは曲ごとに最新の1件）。弾いた人全体の数ではありません。名演奏は著作権・著作隣接権の切れた録音（1925年以前の発売）から測った曲線です。照合に失敗したと見られる曲線は印を付けて分布から外しています。</p>
 <h2>データと手法</h2><p><a href="/dataset?lang=ja">公開データセット（CC BY 4.0）</a> · <a href="${REPO}/blob/main/docs/DATA_FORMAT.md">データの形</a> · <a href="${REPO}/blob/main/docs/ACCURACY.md">照合の精度</a> · <a href="${REPO}/blob/main/paper/agogik.pdf">技術論文</a> · <a href="${REPO}/blob/main/docs/FOR_INSTITUTIONS.md">音大・音楽教室の方へ</a></p>
 <p class="muted">合計 ${refs} 本の名演奏の曲線を含みます。</p>`
     : `
@@ -280,7 +287,7 @@ async function homePage(env: Env, req: Request): Promise<Response> {
 <div class="card"><div class="big">${total}</div><div class="muted">shared performances (no audio — tempo and dynamics curves only)</div></div>
 <h2>Growth</h2><div class="card">${growthChart(days.results ?? [], ja)}</div>
 <h2>Performances per piece</h2><table><tr><th>Piece</th><th class="num">Shared</th><th class="num">Historical</th><th>Trend</th></tr>${rows}</table>
-<p class="muted">Historical curves are measured from recordings in the public domain (released 1925 or earlier). Curves that look like failed alignments are marked and left out of the distributions.</p>
+<p class="muted">Counts are performances shared on Agogik (the latest one per device and piece), not all pianists. Historical curves are measured from recordings in the public domain (released 1925 or earlier). Curves that look like failed alignments are marked and left out of the distributions.</p>
 <h2>Data and method</h2><p><a href="/dataset?lang=en">Open dataset (CC BY 4.0)</a> · <a href="${REPO}/blob/main/docs/DATA_FORMAT.md">Data format</a> · <a href="${REPO}/blob/main/docs/ACCURACY.md">Alignment accuracy</a> · <a href="${REPO}/blob/main/paper/agogik.pdf">Technical paper</a> · <a href="${REPO}/blob/main/docs/FOR_INSTITUTIONS.md#english">For conservatories and music schools</a></p>
 <p class="muted">Includes ${refs} historical curves.</p>`;
   return html(page(ja ? "Agogik — 演奏解釈のデータベース" : "Agogik — a database of piano interpretation", body, ja));
@@ -311,12 +318,12 @@ function datasetPage(env: Env, req: Request): Response {
   const ja = isJa(req);
   const doi = env.DATASET_DOI ? `<a href="https://doi.org/${esc(env.DATASET_DOI)}">doi:${esc(env.DATASET_DOI)}</a>` : (ja ? "版ごとに Zenodo で DOI を付けて公開します。" : "Each release is archived on Zenodo with a DOI.");
   const body = ja ? `
-<h1>Agogik 演奏解釈データセット</h1><p class="muted">ピアノ演奏の拍ごとのテンポと強弱。利用者が共有した演奏と、権利の切れた名演奏から測ったもの。</p>
+<h1>Agogik 演奏解釈データセット</h1><p class="muted">ピアノ演奏の拍ごとのテンポと強弱。公開データセットへの提供を選んだ利用者の演奏と、権利の切れた名演奏から測ったもの。</p>
 <div class="card"><p>ライセンス: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（表示: Agogik contributors）<br>${doi}</p>
 <p><a class="btn" href="/dataset/curves.csv">CSV</a><a class="btn secondary" href="/dataset/curves.jsonl">JSON Lines</a></p></div>
 <p>項目・単位・記録のしかたは <a href="${REPO}/blob/main/docs/DATA_FORMAT.md">DATA_FORMAT.md</a>、照合の精度は <a href="${REPO}/blob/main/docs/ACCURACY.md">ACCURACY.md</a> にあります。印の付いた曲線（照合の失敗など）は flagged 列で分かるように含めています。</p>`
     : `
-<h1>Agogik interpretation dataset</h1><p class="muted">Beat-level tempo and dynamics of piano performances — shared by users and measured from public-domain historical recordings.</p>
+<h1>Agogik interpretation dataset</h1><p class="muted">Beat-level tempo and dynamics of piano performances — from users who chose to contribute to the open dataset, and measured from public-domain historical recordings.</p>
 <div class="card"><p>License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (attribution: Agogik contributors)<br>${doi}</p>
 <p><a class="btn" href="/dataset/curves.csv">CSV</a><a class="btn secondary" href="/dataset/curves.jsonl">JSON Lines</a></p></div>
 <p>Fields, units and conventions: <a href="${REPO}/blob/main/docs/DATA_FORMAT.md">DATA_FORMAT.md</a>. Alignment accuracy: <a href="${REPO}/blob/main/docs/ACCURACY.md">ACCURACY.md</a>. Flagged curves (e.g. failed alignments) are included and marked in the flagged column.</p>`;
@@ -325,7 +332,8 @@ function datasetPage(env: Env, req: Request): Response {
 
 async function datasetExport(env: Env, format: "csv" | "jsonl"): Promise<Response> {
   const rows = await env.DB.prepare(
-    `SELECT c.*, p.title, p.composer, p.grid_beats, p.catalog_id FROM curves c JOIN pieces p ON p.key = c.piece_key ORDER BY c.piece_key, c.kind, c.id`).all<CurveRow & { title: string; composer: string; grid_beats: number; catalog_id: string | null }>();
+    `SELECT c.*, p.title, p.composer, p.grid_beats, p.catalog_id FROM curves c JOIN pieces p ON p.key = c.piece_key
+     WHERE c.kind = 'reference' OR c.in_dataset = 1 ORDER BY c.piece_key, c.kind, c.id`).all<CurveRow & { title: string; composer: string; grid_beats: number; catalog_id: string | null }>();
   const list = rows.results ?? [];
   if (format === "jsonl") {
     const lines = list.map((r) => JSON.stringify({
@@ -354,7 +362,7 @@ export default {
     const url = new URL(req.url);
     const p = url.pathname;
     if (req.method === "OPTIONS") {
-      return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,DELETE", "access-control-allow-headers": "content-type,x-delete-token" } });
+      return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,PATCH,DELETE", "access-control-allow-headers": "content-type,x-delete-token" } });
     }
     try {
       await ensureSchema(env);
@@ -379,13 +387,13 @@ export default {
         const token = crypto.randomUUID() + crypto.randomUUID();
         const vals = sub.tempo.filter((x): x is number => x !== null);
         await env.DB.prepare(
-          `INSERT INTO curves (id, piece_key, kind, performer, year, engine, repeat_mode, first_beat, beat_count, median_bpm, confidence, tempo, level, flagged, flag_reason, delete_token_hash, created_day)
-           VALUES (?, ?, 'self', NULL, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          `INSERT INTO curves (id, piece_key, kind, performer, year, engine, repeat_mode, first_beat, beat_count, median_bpm, confidence, tempo, level, flagged, flag_reason, delete_token_hash, created_day, in_dataset)
+           VALUES (?, ?, 'self', NULL, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
           .bind(id, sub.pieceKey, sub.engine, sub.repeatMode, sub.firstBeat, sub.tempo.length, median(vals), sub.confidence,
             JSON.stringify(sub.tempo.map((x) => (x === null ? null : round(x, 2)))),
             JSON.stringify(sub.level.map((x) => (x === null ? null : round(x, 2)))),
-            flags.length ? 1 : 0, flags.join(",") || null, await sha256(token), today()).run();
-        return json({ id, deleteToken: token, flagged: flags.length > 0, flags });
+            flags.length ? 1 : 0, flags.join(",") || null, await sha256(token), today(), sub.dataset ? 1 : 0).run();
+        return json({ id, deleteToken: token, flagged: flags.length > 0, flags, dataset: !!sub.dataset });
       }
 
       const del = p.match(/^\/v1\/curves\/([0-9a-f-]{36})$/);
@@ -394,6 +402,15 @@ export default {
         const r = await env.DB.prepare("DELETE FROM curves WHERE id = ? AND kind = 'self' AND delete_token_hash = ?")
           .bind(del[1], await sha256(token)).run();
         return json({ deleted: (r.meta?.changes ?? 0) > 0 });
+      }
+      if (del && req.method === "PATCH") {
+        // change the open-dataset consent of one's own curve (same token as deletion)
+        const body = await req.json().catch(() => null) as { dataset?: unknown } | null;
+        if (!body || typeof body.dataset !== "boolean") return json({ error: "invalid dataset" }, 400);
+        const token = req.headers.get("x-delete-token") ?? "";
+        const r = await env.DB.prepare("UPDATE curves SET in_dataset = ? WHERE id = ? AND kind = 'self' AND delete_token_hash = ?")
+          .bind(body.dataset ? 1 : 0, del[1], await sha256(token)).run();
+        return json({ updated: (r.meta?.changes ?? 0) > 0, dataset: body.dataset });
       }
 
       const dm = p.match(/^\/v1\/pieces\/([0-9a-f]{16}(?:-r)?)\/distribution$/);

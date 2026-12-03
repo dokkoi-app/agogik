@@ -85,6 +85,11 @@ struct SettingsView: View {
                         if v && !share.consentGiven { showConsent = true } else { share.shareByDefault = v }
                     }))
                     .disabled(!Server.isAvailable)
+                    Toggle("Also include in the open dataset", isOn: Binding(get: { share.contributeToDataset }, set: { v in
+                        share.contributeToDataset = v
+                        Task { await applyDataset(v) }
+                    }))
+                    .disabled(!Server.isAvailable)
                     Button(role: .destructive) {
                         Task { await withdrawAll() }
                     } label: {
@@ -97,7 +102,7 @@ struct SettingsView: View {
                     if let n = withdrawnCount {
                         Text("\(n) curves withdrawn.")
                     } else {
-                        Text("Off unless you turn it on. Only the tempo and dynamics curves and the piece title are sent, never the recording. Shared curves build each piece's distribution and the open dataset (CC BY 4.0).")
+                        Text("Both off unless you turn them on. Only the tempo and dynamics curves and the piece title are sent, never the recording, and only the latest shared performance of each piece counts. The open dataset (CC BY 4.0) is published for research; copies of a published release made by others cannot be recalled.")
                     }
                 }
                 Section("Research") {
@@ -126,6 +131,17 @@ struct SettingsView: View {
                     share.shareByDefault = true
                     showConsent = false
                 }
+            }
+        }
+    }
+
+    /// Applies the open-dataset choice to curves that are already shared.
+    func applyDataset(_ on: Bool) async {
+        for r in library.performances where r.shared != nil {
+            if let s = r.shared, s.inDataset != on, await share.setDataset(s, on) {
+                var x = r
+                x.shared?.inDataset = on
+                library.save(x)
             }
         }
     }
@@ -166,6 +182,7 @@ struct CreditsView: View {
             Section {
                 Text("Compositions and recordings included in the app are in the public domain. Score encodings are public domain or CC0. Historical transfers: Internet Archive, Great 78 Project.")
                     .font(.footnote).foregroundStyle(.secondary)
+                Link(destination: Links.rights) { Label("Rights of each score and recording", systemImage: "doc.text.magnifyingglass") }
             }
         }
         .navigationTitle("Scores and recordings")

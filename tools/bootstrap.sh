@@ -6,8 +6,9 @@ REPO=dokkoi-app/agogik
 
 # 1) git + GitHub
 if [ ! -d .git ]; then git init -q -b main; fi
-if [ -f gitignore.txt ] && [ ! -f .gitignore ]; then mv gitignore.txt .gitignore; fi
-if [ -f zenodo.json ] && [ ! -f .zenodo.json ]; then mv zenodo.json .zenodo.json; fi
+# dotfiles travel without the dot in the zip; a newer zip replaces the earlier ones
+if [ -f gitignore.txt ]; then mv -f gitignore.txt .gitignore; fi
+if [ -f zenodo.json ]; then mv -f zenodo.json .zenodo.json; fi
 git add -A
 git diff --cached --quiet || git commit -q -m "Agogik 1.0"
 if ! git remote get-url origin >/dev/null 2>&1; then

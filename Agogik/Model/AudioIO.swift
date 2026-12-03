@@ -103,6 +103,17 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
         }
     }
 
+    /// Plays `id` from `start`, seeking if it is already playing (used to hear the same measure in several recordings).
+    func play(id: String, url: URL, from start: TimeInterval) {
+        if playingID == id, let p = player {
+            p.currentTime = max(0, start)
+            time = p.currentTime
+            if !p.isPlaying { p.play() }
+            return
+        }
+        toggle(id: id, url: url, from: max(0, start))
+    }
+
     func stop() {
         timer?.invalidate()
         timer = nil
