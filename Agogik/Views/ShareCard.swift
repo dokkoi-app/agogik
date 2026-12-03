@@ -63,9 +63,9 @@ struct ShareCardView: View {
     var plotRect: CGRect { CGRect(x: 26, y: size.height * 0.34, width: size.width - 52, height: size.height * 0.42) }
 
     static let ink = Color(red: 0.11, green: 0.12, blue: 0.14)
-    static let paper = Color(red: 0.985, green: 0.978, blue: 0.962)
-    static let otherColor = Color(red: 0.86, green: 0.45, blue: 0.16)
-    static let youColor = Color(red: 0.16, green: 0.33, blue: 0.62)
+    static let paper = Color.white
+    static let otherColor = Color(red: 0.69, green: 0.32, blue: 0.87)   // the reference colour of the in-app chart
+    static let youColor = Color(red: 0.0, green: 0.48, blue: 1.0)      // the accent colour of the in-app chart
 
     var body: some View {
         let mapper = PlotMapper(rect: plotRect, xRange: data.xRange, yRange: data.yRange)
@@ -96,7 +96,8 @@ struct ShareCardView: View {
                     let x = mapper.x(Double(beat))
                     var p = Path(); p.move(to: CGPoint(x: x, y: plotRect.maxY)); p.addLine(to: CGPoint(x: x, y: plotRect.maxY + 4))
                     ctx.stroke(p, with: .color(ShareCardView.ink.opacity(0.25)), lineWidth: 0.6)
-                    if Int(label) .map({ $0 % 4 == 1 }) ?? true {
+                    // label every eighth measure; repeat passes (31′) are not labelled again
+                    if !label.contains("'"), let m = Int(label.filter(\.isNumber)), m % 8 == 1 {
                         ctx.draw(Text(label).font(.system(size: 8)).foregroundStyle(ShareCardView.ink.opacity(0.45)),
                                  at: CGPoint(x: x, y: plotRect.maxY + 11))
                     }
@@ -209,7 +210,7 @@ enum VideoExporter {
                 ctx.strokePath()
                 if let v = job.values[Int(beat.rounded())] {
                     let y = CGFloat(h) - min(job.mapper.rect.maxY, max(job.mapper.rect.minY, job.mapper.y(v)))
-                    ctx.setFillColor(UIColor(red: 0.16, green: 0.33, blue: 0.62, alpha: 1).cgColor)
+                    ctx.setFillColor(UIColor(red: 0.0, green: 0.48, blue: 1.0, alpha: 1).cgColor)
                     ctx.fillEllipse(in: CGRect(x: x - 11, y: y - 11, width: 22, height: 22))
                     ctx.setFillColor(UIColor.white.cgColor)
                     ctx.fillEllipse(in: CGRect(x: x - 5, y: y - 5, width: 10, height: 10))

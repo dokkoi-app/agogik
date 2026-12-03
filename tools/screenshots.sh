@@ -36,7 +36,7 @@ shoot() {  # udid folder
     for N in 1 2 3 4 5; do
       xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -AgogikScreenshot "$N" -AppleLanguages "($L)" -AppleLocale "$LOCALE" >/dev/null
       sleep 5
-      xcrun simctl io "$UDID" screenshot "$OUT/$L/$DEV/$N.png" >/dev/null
+      xcrun simctl io "$UDID" screenshot --mask=ignored "$OUT/$L/$DEV/$N.png" >/dev/null
     done
   done
   xcrun simctl shutdown "$UDID" || true

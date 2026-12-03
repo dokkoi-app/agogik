@@ -65,7 +65,7 @@ struct MarketingView: View {
                 if let callout = callout {
                     callout
                         .scaleEffect(isPad ? 1.5 : 1.0)
-                        .position(x: w * (scene % 2 == 0 ? 0.32 : 0.68), y: h * 0.935)   // below the screen content, never over it
+                        .position(x: w / 2, y: h * 0.935)   // centred below the screen content: never over it, never cut by the edge
                         .shadow(color: .black.opacity(0.18), radius: 16, y: 8)
                 }
             }
@@ -81,7 +81,10 @@ struct MarketingView: View {
         let own = library.performances(for: p).first { $0.student == nil }
         let ref = library.references(for: p).first
         switch scene {
-        case 1, 2:
+        case 2:
+            return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Hear that bar in both"),
+                                       detail: String(localized: "Tap a beat to play from it")))
+        case 1:
             guard let o = own, let r = ref else { return nil }
             let d = Compare.deviations(o.curve, against: r.curve).first { $0.kind == .heldBack || $0.kind == .rushed }
             guard let dev = d else { return nil }
@@ -89,8 +92,10 @@ struct MarketingView: View {
                                        detail: spanLabel(dev.fromBeat, dev.toBeat, in: o.curve) + " · vs " + r.label))
         case 3:
             guard let o = own, let d = MarketingData.distribution else { return nil }
-            let pct = Int((Compare.percentile(Interpretation.rubato(o.curve), in: d.rubato) * 100).rounded())
-            return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Freer than \(pct)%"),
+            let p = Compare.percentile(Interpretation.rubato(o.curve), in: d.rubato)
+            let title = p >= 0.5 ? String(localized: "Freer than \(Int((p * 100).rounded()))%")
+                                 : String(localized: "Steadier than \(Int(((1 - p) * 100).rounded()))%")
+            return AnyView(CalloutCard(color: .accentColor, title: title,
                                        detail: String(localized: "of \(d.n) shared performances")))
         case 4:
             return AnyView(CalloutCard(color: .green, title: String(localized: "3 students"),
@@ -194,6 +199,8 @@ struct PhoneScreen: View {
                     List { DistributionSection(distribution: d, curve: o.curve) }
                         .scrollDisabled(true)
                         .frame(height: 230)
+                } else if scene == 2, let o = own.first, let r = refs.first {
+                    listen(o, r)
                 } else if let o = own.first, let r = refs.first {
                     insights(o, r)
                 }
@@ -209,8 +216,8 @@ struct PhoneScreen: View {
 
     func chart(records: [PerformanceRecord], primary: PerformanceRecord?, against: PerformanceRecord?, band: Bool) -> some View {
         let series = records.enumerated().map { i, r in
-            CurveSeries(id: r.id, name: r.label, color: r.id == primary?.id ? .accentColor : CurveBuilder.palette[i % CurveBuilder.palette.count],
-                        points: CurveBuilder.points(CurveBuilder.values(r.curve, metric: .tempo, smooth: true)), isPrimary: r.id == primary?.id)
+            CurveSeries(id: r.id, name: r.student ?? r.label, color: r.id == primary?.id ? .accentColor : CurveBuilder.palette[i % CurveBuilder.palette.count],
+                        points: CurveBuilder.points(CurveBuilder.values(r.curve, metric: .tempo, smooth: true, strength: 2)), isPrimary: r.id == primary?.id)
         }
         let devs = (primary != nil && against != nil) ? Compare.deviations(primary!.curve, against: against!.curve).filter { $0.kind == .rushed || $0.kind == .heldBack } : []
         let b = band ? MarketingData.distribution.map { CurveBuilder.band($0, metric: .tempo) } ?? [] : []
@@ -253,6 +260,35 @@ struct PhoneScreen: View {
         }
     }
 
+    /// Scene 2: a beat selected in the chart, with both recordings ready to play from that bar.
+    func listen(_ o: PerformanceRecord, _ r: PerformanceRecord) -> some View {
+        let dev = Compare.deviations(o.curve, against: r.curve).first { $0.kind == .heldBack || $0.kind == .rushed }
+        let beat = dev.map { ($0.fromBeat + $0.toBeat) / 2 } ?? o.curve.beats.count / 2
+        let b = o.curve.beats.first { $0.index == beat }
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: b.map { "m. \($0.measure) · \($0.beat)" } ?? "").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                .padding(.horizontal, 18)
+            VStack(spacing: 0) {
+                ForEach(Array([o, r].enumerated()), id: \.offset) { i, rec in
+                    HStack(spacing: 12) {
+                        Image(systemName: i == 0 ? "speaker.wave.2.fill" : "play.fill")
+                            .font(.subheadline).foregroundStyle(i == 0 ? Color.accentColor : CurveBuilder.palette[1])
+                            .frame(width: 22)
+                        Text(rec.label).font(.subheadline.weight(.semibold))
+                        Spacer()
+                        let v = rec.curve.beats.first { $0.index == beat }?.bpm
+                        Text(verbatim: v.map { String(format: "%.0f BPM", $0) } ?? "").font(.body.monospacedDigit())
+                    }
+                    .padding(.vertical, 11).padding(.horizontal, 14)
+                    if i == 0 { Divider().padding(.leading, 48) }
+                }
+            }
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+            .padding(.horizontal, 14)
+        }
+        .onAppear { selection = Double(beat) }
+    }
+
     func classScreen(_ p: Piece, refs: [PerformanceRecord]) -> some View {
         let students = library.performances.filter { $0.student != nil && $0.pieceID == p.id }
         return VStack(alignment: .leading, spacing: 12) {
@@ -267,7 +303,7 @@ struct PhoneScreen: View {
                         Image(systemName: "person.crop.circle").font(.title2).foregroundStyle(.secondary)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(r.student ?? "").font(.subheadline.weight(.semibold))
-                            Text("\(p.displayTitle) · \(Int(r.curve.medianBPM)) BPM").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            Text(verbatim: "\(Int(r.curve.medianBPM)) BPM").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)

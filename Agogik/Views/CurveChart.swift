@@ -38,7 +38,7 @@ enum CurveBuilder {
     /// Values of a curve per beat index, optionally smoothed over about one measure (the phrase shape a musician reads;
     /// beat-to-beat detail such as a waltz's lilt shows with smoothing off). With `relative`, tempo is shown as a percentage
     /// of the performance's own median pace, so that a fast and a slow performance can be compared by their rubato alone.
-    static func values(_ c: PerformanceCurve, metric: CurveMetric, smooth: Bool, relative: Bool = false) -> [Int: Double] {
+    static func values(_ c: PerformanceCurve, metric: CurveMetric, smooth: Bool, relative: Bool = false, strength: Int = 1) -> [Int: Double] {
         var v: [Int: Double] = [:]
         for b in c.beats {
             switch metric {
@@ -50,7 +50,7 @@ enum CurveBuilder {
             }
         }
         let beatsPerMeasure = c.beats.map(\.beat).max() ?? 2
-        return smooth ? Compare.smooth(v, radius: max(1, beatsPerMeasure - 1)) : v
+        return smooth ? Compare.smooth(v, radius: max(1, beatsPerMeasure - 1) * max(1, strength)) : v
     }
 
     static func points(_ v: [Int: Double]) -> [ChartPoint] {
@@ -60,7 +60,7 @@ enum CurveBuilder {
     /// Distribution band (p25-p75) and median, in BPM around the distribution's typical tempo, or in dB.
     static func band(_ d: Distribution, metric: CurveMetric, relative: Bool = false) -> [BandPoint] {
         let center = relative ? 100 : (d.medianBPM.isEmpty ? 0 : d.medianBPM[d.medianBPM.count / 2])
-        return d.beats.compactMap { b in
+        let raw: [BandPoint] = d.beats.compactMap { b in
             switch metric {
             case .tempo:
                 guard b.tempo.count == 5, center > 0 else { return nil }
@@ -70,6 +70,14 @@ enum CurveBuilder {
                 guard b.level.count == 5 else { return nil }
                 return BandPoint(x: Double(b.i), low: b.level[1], high: b.level[3], mid: b.level[2])
             }
+        }
+        // the quantiles of many performances are as jagged per beat as one performance: smooth them the same way (±2 beats)
+        let r = 2
+        return raw.indices.map { i in
+            let w = raw[max(0, i - r)...min(raw.count - 1, i + r)]
+            let n = Double(w.count)
+            return BandPoint(x: raw[i].x, low: w.map(\.low).reduce(0, +) / n, high: w.map(\.high).reduce(0, +) / n,
+                             mid: w.map(\.mid).reduce(0, +) / n)
         }
     }
 }

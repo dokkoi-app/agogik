@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ than %lld%% of shared performances": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有された演奏の %2$lld%% より%1$@"
+          }
+        }
+      }
+    },
     "%@ · %lld BPM": {
       "extractionState": "manual",
       "localizations": {
@@ -485,6 +496,17 @@
         }
       }
     },
+    "Faster": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速い"
+          }
+        }
+      }
+    },
     "For conservatories and music schools": {
       "extractionState": "manual",
       "localizations": {
@@ -496,13 +518,24 @@
         }
       }
     },
+    "Freer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゆらぎが大きい"
+          }
+        }
+      }
+    },
     "Freer than %lld%%": {
       "extractionState": "manual",
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ゆらぎは上位 %lld%%"
+            "value": "%lld%% よりゆらぎが大きい"
           }
         }
       }
@@ -547,6 +580,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "全画面で見比べる"
+          }
+        }
+      }
+    },
+    "Hear that bar in both": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その小節を、両方の録音で聴く"
           }
         }
       }
@@ -925,17 +969,6 @@
         }
       }
     },
-    "More %@ than %lld%% of shared performances": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "共有された演奏の %2$lld%% より%1$@"
-          }
-        }
-      }
-    },
     "Name": {
       "extractionState": "manual",
       "localizations": {
@@ -954,6 +987,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "先生に表示される名前"
+          }
+        }
+      }
+    },
+    "Narrower": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "幅が狭い"
           }
         }
       }
@@ -1552,6 +1596,17 @@
         }
       }
     },
+    "Slower": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遅い"
+          }
+        }
+      }
+    },
     "Smooth": {
       "extractionState": "manual",
       "localizations": {
@@ -1596,6 +1651,28 @@
         }
       }
     },
+    "Steadier": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゆらぎが小さい"
+          }
+        }
+      }
+    },
+    "Steadier than %lld%%": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% よりゆらぎが小さい"
+          }
+        }
+      }
+    },
     "Stop and measure": {
       "extractionState": "manual",
       "localizations": {
@@ -1614,6 +1691,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "途中で止めても、どこまで弾いたかを自動で見つけます。繰り返しの有無も自動で判断します。"
+          }
+        }
+      }
+    },
+    "Tap a beat to play from it": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍を選ぶと、そこから再生"
           }
         }
       }
@@ -1970,6 +2058,17 @@
         }
       }
     },
+    "Wider": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "幅が広い"
+          }
+        }
+      }
+    },
     "Withdraw all shared curves": {
       "extractionState": "manual",
       "localizations": {
@@ -2047,28 +2146,6 @@
         }
       }
     },
-    "faster": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "速い"
-          }
-        }
-      }
-    },
-    "freer": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ゆらぎが大きい"
-          }
-        }
-      }
-    },
     "m. %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2098,17 +2175,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "共有された %lld 件の演奏のうち"
-          }
-        }
-      }
-    },
-    "wider": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "幅が広い"
           }
         }
       }

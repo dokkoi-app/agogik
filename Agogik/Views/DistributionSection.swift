@@ -13,17 +13,18 @@ struct DistributionSection: View {
         var sample: [Double]
         var value: Double
         var format: (Double) -> String
-        var high: LocalizedStringKey   // what a high value means
+        var high: LocalizedStringKey   // comparative for a high value
+        var low: LocalizedStringKey    // comparative for a low value
     }
 
     var rows: [Row] {
         [
             Row(id: "tempo", title: "Overall tempo", sample: distribution.medianBPM, value: curve.medianBPM,
-                format: { String(format: "%.0f BPM", $0) }, high: "faster"),
+                format: { String(format: "%.0f BPM", $0) }, high: "Faster", low: "Slower"),
             Row(id: "rubato", title: "Tempo variation", sample: distribution.rubato, value: Interpretation.rubato(curve),
-                format: { String(format: "±%.0f%%", (pow(2, $0) - 1) * 100) }, high: "freer"),
+                format: { String(format: "±%.0f%%", (pow(2, $0) - 1) * 100) }, high: "Freer", low: "Steadier"),
             Row(id: "dyn", title: "Dynamic range", sample: distribution.dynamicRange, value: Interpretation.dynamicRange(curve),
-                format: { String(format: "%.1f dB", $0) }, high: "wider")
+                format: { String(format: "%.1f dB", $0) }, high: "Wider", low: "Narrower")
         ]
     }
 
@@ -40,7 +41,9 @@ struct DistributionSection: View {
                         .frame(height: 28)
                     if !r.sample.isEmpty {
                         let p = Compare.percentile(r.value, in: r.sample)
-                        Text("More \(Text(r.high)) than \(Int((p * 100).rounded()))% of shared performances")
+                        // state the side most performances are on: "Steadier than 91%", not "Freer than 9%"
+                        let (word, share) = p >= 0.5 ? (r.high, p) : (r.low, 1 - p)
+                        Text("\(Text(word)) than \(Int((share * 100).rounded()))% of shared performances")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
