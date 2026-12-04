@@ -90,17 +90,27 @@ struct PieceView: View {
         .onDisappear { player.stop() }
     }
 
-    @ViewBuilder func content(_ piece: Piece) -> some View {
-        List {
-            Section { modelCard(piece) } header: { Text("Model") } footer: {
-                Text(model == nil ? "Record the teacher's demonstration (or any performance) as the model. Every take of this piece is then lined up with it, without a score." :
-                        "Takes of this piece are compared with this recording.")
-            }
+    func content(_ piece: Piece) -> some View {
+        let base = list(piece)
+        let withSheets = recordSheets(base, piece)
+        let withMore = moreSheets(withSheets, piece)
+        let withAlerts = inputAlerts(withMore, piece)
+        return messageAlerts(withAlerts, piece)
+    }
+
+    func list(_ piece: Piece) -> some View {
+        let modelFooter: LocalizedStringKey = model == nil
+            ? "Record the teacher's demonstration (or any performance) as the model. Every take of this piece is then lined up with it, without a score."
+            : "Takes of this piece are compared with this recording."
+        let comparisonKey: String = "\(selected?.id ?? "")-\(target?.id ?? "")"
+        let pieceKey: String? = selected?.curve?.pieceKey
+        return List {
+            Section { modelCard(piece) } header: { Text("Model") } footer: { Text(modelFooter) }
             if let s = selected {
                 Section {
                     analysisCard(piece, take: s)
                 } header: {
-                    Text(s.isModel ? String(localized: "The model recording") : s.displayName)
+                    Text(selectedHeader(s))
                 }
                 if let r = report, !r.expressions.isEmpty {
                     marksSection(piece, take: s, report: r)
@@ -108,94 +118,174 @@ struct PieceView: View {
                 notesSection(piece, take: s)
             }
             takesSection(piece)
-            if let s = selected, let c = s.curve, let d = share.distributions[c.pieceKey], d.n > 0 {
-                DistributionSection(distribution: d, curve: c)
-            }
+            distributionSection
         }
         .navigationTitle(piece.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbar(piece) }
-        .task(id: selected?.curve?.pieceKey) {
-            if let k = selected?.curve?.pieceKey, Server.isAvailable { await share.loadDistribution(k) }
+        .toolbar { menuItem(piece) }
+        .toolbar { recordItem }
+        .task(id: pieceKey) { await loadDistribution(pieceKey) }
+        .task(id: comparisonKey) { await prepareComparison(piece) }
+    }
+
+    func selectedHeader(_ s: Take) -> String {
+        s.isModel ? String(localized: "The model recording") : s.displayName
+    }
+
+    @ViewBuilder var distributionSection: some View {
+        if let s = selected, let c = s.curve, let d = share.distributions[c.pieceKey], d.n > 0 {
+            DistributionSection(distribution: d, curve: c)
         }
-        .task(id: "\(selected?.id ?? "")-\(target?.id ?? "")") { await prepareComparison(piece) }
-        .sheet(item: $recordRole) { role in
-            RecordSheet(piece: piece, role: role) { file, chosen, role, performer, options in
-                Task { await measure(file: file, piece: chosen, role: role, performer: performer, options: options) }
-            }
-        }
-        .fileImporter(isPresented: $showImporter,
-                      allowedContentTypes: importMode == .score ? [UTType(filenameExtension: "musicxml") ?? .xml, UTType(filenameExtension: "mxl") ?? .data, .xml]
-                                                               : [.audio, .movie, .mpeg4Audio, .wav, .mp3, .aiff]) { result in
-            guard case .success(let url) = result else { return }
-            if importMode == .score {
-                do { try library.importScore(from: url, into: piece) } catch { errorMessage = error.localizedDescription }
-            } else {
-                pendingImport = url
-            }
-        }
-        .sheet(item: Binding(get: { pendingImport.map { ImportRequest(url: $0) } }, set: { pendingImport = $0?.url })) { req in
-            ImportSourceSheet(url: req.url) { role, performer in
-                pendingImport = nil
-                Task { await importRecording(req.url, piece: piece, role: role, performer: performer) }
-            }
-        }
-        .sheet(item: $noteDraft) { d in
-            NoteSheet(draft: d) { text in
-                guard let s = selected else { return }
-                if d.onModel, let m = target { library.addNote(text, at: d.time, to: m) } else { library.addNote(text, at: d.time, to: s) }
-            }
-        }
-        .sheet(item: Binding(get: { showConsentFor.map { IDBox(id: $0) } }, set: { showConsentFor = $0?.id })) { box in
-            ConsentSheet {
-                share.consentGiven = true
-                showConsentFor = nil
-                if let t = library.take(box.id) { Task { await doShare(t, piece: piece) } }
-            }
-        }
-        .sheet(item: Binding(get: { shareCardFor.map { IDBox(id: $0) } }, set: { shareCardFor = $0?.id })) { box in
-            if let t = library.take(box.id), let r = t.record {
-                let other = target?.record ?? references.first(where: { $0.id != t.id })?.record
-                ShareCardSheet(piece: piece, primary: r, comparison: other,
-                               deviations: other.map { Compare.deviations(r.curve, against: $0.curve).filter { $0.kind == .rushed || $0.kind == .heldBack } } ?? [],
-                               metric: .tempo, audioURL: library.audioURL(for: t))
-            }
-        }
-        .sheet(item: Binding(get: { lessonURL.map { URLBox(url: $0) } }, set: { lessonURL = $0?.url })) { box in
-            LessonShareSheet(url: box.url)
-        }
-        .alert("Your name on what you send", isPresented: Binding(get: { showNameForLesson != nil }, set: { if !$0 { showNameForLesson = nil } })) {
-            TextField("Name", text: $renameText)
-            Button("Send") {
-                LessonFile.myName = renameText
-                if let ids = showNameForLesson { export(piece, ids: ids) }
-                showNameForLesson = nil
-            }
-            Button("Cancel", role: .cancel) { showNameForLesson = nil }
-        } message: {
-            Text("Shown to the teacher or student who opens the file.")
-        }
-        .alert("Rename", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
-            TextField("Name", text: $renameText)
-            Button("Save") {
-                switch renaming {
-                case .take(let id): if let t = library.take(id) { library.rename(t, to: renameText) }
-                case .piece: library.renamePiece(piece, to: renameText)
-                case nil: break
+    }
+
+    func loadDistribution(_ key: String?) async {
+        if let k = key, Server.isAvailable { await share.loadDistribution(k) }
+    }
+
+    var scoreTypes: [UTType] { [UTType(filenameExtension: "musicxml") ?? .xml, UTType(filenameExtension: "mxl") ?? .data, .xml] }
+    var audioTypes: [UTType] { [.audio, .movie, .mpeg4Audio, .wav, .mp3, .aiff] }
+
+    var importBinding: Binding<ImportRequest?> {
+        Binding<ImportRequest?>(get: { pendingImport.map { ImportRequest(url: $0) } }, set: { pendingImport = $0?.url })
+    }
+    var consentBinding: Binding<IDBox?> {
+        Binding<IDBox?>(get: { showConsentFor.map { IDBox(id: $0) } }, set: { showConsentFor = $0?.id })
+    }
+    var shareCardBinding: Binding<IDBox?> {
+        Binding<IDBox?>(get: { shareCardFor.map { IDBox(id: $0) } }, set: { shareCardFor = $0?.id })
+    }
+    var lessonBinding: Binding<URLBox?> {
+        Binding<URLBox?>(get: { lessonURL.map { URLBox(url: $0) } }, set: { lessonURL = $0?.url })
+    }
+    var nameBinding: Binding<Bool> {
+        Binding<Bool>(get: { showNameForLesson != nil }, set: { if !$0 { showNameForLesson = nil } })
+    }
+    var renameBinding: Binding<Bool> {
+        Binding<Bool>(get: { renaming != nil }, set: { if !$0 { renaming = nil } })
+    }
+    var errorBinding: Binding<Bool> {
+        Binding<Bool>(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
+    }
+    var infoBinding: Binding<Bool> {
+        Binding<Bool>(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })
+    }
+
+    func recordSheets<V: View>(_ v: V, _ piece: Piece) -> some View {
+        v
+            .sheet(item: $recordRole) { (role: TakeRole) in
+                RecordSheet(piece: piece, role: role) { file, chosen, role, performer, options in
+                    Task { await measure(file: file, piece: chosen, role: role, performer: performer, options: options) }
                 }
-                renaming = nil
             }
-            Button("Cancel", role: .cancel) { renaming = nil }
+            .fileImporter(isPresented: $showImporter, allowedContentTypes: importMode == .score ? scoreTypes : audioTypes) { result in
+                handleImport(result, piece: piece)
+            }
+            .sheet(item: importBinding) { (req: ImportRequest) in
+                ImportSourceSheet(url: req.url) { role, performer in
+                    pendingImport = nil
+                    Task { await importRecording(req.url, piece: piece, role: role, performer: performer) }
+                }
+            }
+            .sheet(item: $noteDraft) { (d: NoteDraft) in
+                NoteSheet(draft: d) { text in saveNote(text, draft: d) }
+            }
+    }
+
+    func moreSheets<V: View>(_ v: V, _ piece: Piece) -> some View {
+        v
+            .sheet(item: consentBinding) { (box: IDBox) in
+                ConsentSheet {
+                    share.consentGiven = true
+                    showConsentFor = nil
+                    if let t = library.take(box.id) { Task { await doShare(t, piece: piece) } }
+                }
+            }
+            .sheet(item: shareCardBinding) { (box: IDBox) in
+                shareCard(box.id, piece: piece)
+            }
+            .sheet(item: lessonBinding) { (box: URLBox) in
+                LessonShareSheet(url: box.url)
+            }
+    }
+
+    func inputAlerts<V: View>(_ v: V, _ piece: Piece) -> some View {
+        v
+            .alert("Your name on what you send", isPresented: nameBinding) {
+                TextField("Name", text: $renameText)
+                Button("Send") { sendWithName(piece) }
+                Button("Cancel", role: .cancel) { showNameForLesson = nil }
+            } message: {
+                Text("Shown to the teacher or student who opens the file.")
+            }
+            .alert("Rename", isPresented: renameBinding) {
+                TextField("Name", text: $renameText)
+                Button("Save") { applyRename(piece) }
+                Button("Cancel", role: .cancel) { renaming = nil }
+            }
+    }
+
+    func messageAlerts<V: View>(_ v: V, _ piece: Piece) -> some View {
+        v
+            .alert("Could not complete", isPresented: errorBinding) {
+                Button("OK", role: .cancel) { errorMessage = nil }
+            } message: { Text(errorMessage ?? "") }
+            .alert("Agogik", isPresented: infoBinding) {
+                Button("OK", role: .cancel) { infoMessage = nil }
+            } message: { Text(infoMessage ?? "") }
+            .overlay { progressOverlay(piece) }
+    }
+
+    @ViewBuilder func progressOverlay(_ piece: Piece) -> some View {
+        if analysis.isRunning { AnalysisOverlay(progress: analysis.progress, hasScore: piece.hasScore) }
+    }
+
+    @ViewBuilder func shareCard(_ id: String, piece: Piece) -> some View {
+        if let t = library.take(id), let r = t.record {
+            let other: PerformanceRecord? = target?.record ?? references.first(where: { $0.id != t.id })?.record
+            ShareCardSheet(piece: piece, primary: r, comparison: other, deviations: cardDeviations(r, other),
+                           metric: .tempo, audioURL: library.audioURL(for: t))
         }
-        .alert("Could not complete", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
-            Button("OK", role: .cancel) { errorMessage = nil }
-        } message: { Text(errorMessage ?? "") }
-        .alert("Agogik", isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
-            Button("OK", role: .cancel) { infoMessage = nil }
-        } message: { Text(infoMessage ?? "") }
-        .overlay {
-            if analysis.isRunning { AnalysisOverlay(progress: analysis.progress, hasScore: piece.hasScore) }
+    }
+
+    func cardDeviations(_ r: PerformanceRecord, _ other: PerformanceRecord?) -> [Deviation] {
+        guard let o = other else { return [] }
+        return Compare.deviations(r.curve, against: o.curve).filter { d in d.kind == .rushed || d.kind == .heldBack }
+    }
+
+    func handleImport(_ result: Result<URL, Error>, piece: Piece) {
+        guard case .success(let url) = result else { return }
+        if importMode == .score {
+            do { try library.importScore(from: url, into: piece) } catch { errorMessage = error.localizedDescription }
+        } else {
+            pendingImport = url
         }
+    }
+
+    func saveNote(_ text: String, draft d: NoteDraft) {
+        guard let s = selected else { return }
+        if d.onModel, let m = target {
+            library.addNote(text, at: d.time, to: m)
+        } else {
+            library.addNote(text, at: d.time, to: s)
+        }
+    }
+
+    func sendWithName(_ piece: Piece) {
+        LessonFile.myName = renameText
+        if let ids = showNameForLesson { export(piece, ids: ids) }
+        showNameForLesson = nil
+    }
+
+    func applyRename(_ piece: Piece) {
+        switch renaming {
+        case .take(let id)?:
+            if let t = library.take(id) { library.rename(t, to: renameText) }
+        case .piece?:
+            library.renamePiece(piece, to: renameText)
+        case nil:
+            break
+        }
+        renaming = nil
     }
 
     struct ImportRequest: Identifiable { var url: URL; var id: String { url.absoluteString } }
@@ -249,16 +339,15 @@ struct PieceView: View {
             HStack {
                 playButton(s)
                 Menu {
-                    Picker("Compare with", selection: Binding(get: { target?.id ?? Self.scoreTarget }, set: { targetID = $0; segment = nil })) {
+                    Picker("Compare with", selection: targetBinding) {
                         if s.curve != nil { Text("The score (own timing)").tag(Self.scoreTarget) }
-                        ForEach(comparable(to: s)) { t in
-                            Text(t.isModel ? String(localized: "\(t.displayName) (model)") : t.displayName).tag(t.id)
+                        ForEach(comparable(to: s)) { (t: Take) in
+                            Text(choiceName(t)).tag(t.id)
                         }
                     }
                 } label: {
                     HStack(spacing: 4) {
-                        Text(target.map { String(localized: "Compared with \($0.displayName)") } ?? String(localized: "Own timing on the score"))
-                            .lineLimit(1)
+                        Text(comparedWithText).lineLimit(1)
                         Image(systemName: "chevron.up.chevron.down").font(.caption2)
                     }
                     .font(.footnote)
@@ -268,11 +357,8 @@ struct PieceView: View {
             if let r = report {
                 ReportSummary(report: r, targetName: target?.displayName)
                 TimingLadder(report: r, modelNotes: target?.lessonNotes ?? [], takeNotes: s.lessonNotes,
-                             topLabel: target == nil ? String(localized: "Even beats") : (target?.isModel == true ? String(localized: "Model") : target?.displayName ?? ""),
-                             bottomLabel: s.isModel ? String(localized: "Model") : String(localized: "This take"),
-                             selected: $segment,
-                             playhead: (player.playingID != nil && player.playingID == target?.id ? player.time : nil,
-                                        player.playingID == s.id ? player.time : nil))
+                             topLabel: topLabel, bottomLabel: bottomLabel(s), selected: $segment,
+                             playhead: (modelPlayhead, takePlayhead(s)))
                 if piece.instrument == .violin && s.curve != nil && (target == nil || target?.curve != nil) {
                     Text("On the violin, matching with a score is less precise than on the piano (median 21 ms against 8 ms).")
                         .font(.caption2).foregroundStyle(.secondary)
@@ -280,23 +366,62 @@ struct PieceView: View {
                 if let k = segment, k < r.segments.count {
                     segmentBar(piece, take: s, report: r, segment: r.segments[k])
                 } else {
-                    Text(r.basis == .score ? "Each block is one beat, as wide as the time it took. Tap a block to listen from there or to add a note." :
-                            "Above: the model. Below: this take, each block as wide as the time it took. Where the lines lean, the timing differs. Tap a block to listen from there or to add a note.")
-                        .font(.caption2).foregroundStyle(.secondary)
+                    Text(ladderHint(r)).font(.caption2).foregroundStyle(.secondary)
                 }
             } else if computing {
                 HStack { ProgressView(); Text("Lining up with the model…").font(.footnote).foregroundStyle(.secondary) }
                     .frame(maxWidth: .infinity, minHeight: 120)
             } else if let p = s.profile {
-                ProfileStrip(profile: p, notes: s.lessonNotes, playhead: player.playingID == s.id ? player.time : nil)
-                Text(s.isModel ? "The model's sound: level, onsets and pauses. Takes are compared with it." :
-                        "Record a model, or import the score, to see where this take held back or moved ahead.")
-                    .font(.caption2).foregroundStyle(.secondary)
+                ProfileStrip(profile: p, notes: s.lessonNotes, playhead: takePlayhead(s))
+                Text(profileHint(s)).font(.caption2).foregroundStyle(.secondary)
             } else {
                 Text("Nothing to show for this recording yet.").font(.footnote).foregroundStyle(.secondary)
             }
         }
         .padding(.vertical, 4)
+    }
+
+    var targetBinding: Binding<String> {
+        Binding<String>(get: { target?.id ?? Self.scoreTarget }, set: { targetID = $0; segment = nil })
+    }
+
+    func choiceName(_ t: Take) -> String {
+        t.isModel ? String(localized: "\(t.displayName) (model)") : t.displayName
+    }
+
+    var comparedWithText: String {
+        if let t = target { return String(localized: "Compared with \(t.displayName)") }
+        return String(localized: "Own timing on the score")
+    }
+
+    var topLabel: String {
+        guard let t = target else { return String(localized: "Even beats") }
+        return t.isModel ? String(localized: "Model") : t.displayName
+    }
+
+    func bottomLabel(_ s: Take) -> String {
+        s.isModel ? String(localized: "Model") : String(localized: "This take")
+    }
+
+    var modelPlayhead: Double? {
+        guard let id = player.playingID, id == target?.id else { return nil }
+        return player.time
+    }
+
+    func takePlayhead(_ s: Take) -> Double? {
+        player.playingID == s.id ? player.time : nil
+    }
+
+    func ladderHint(_ r: TimingReport) -> LocalizedStringKey {
+        if r.basis == .score {
+            return "Each block is one beat, as wide as the time it took. Tap a block to listen from there or to add a note."
+        }
+        return "Above: the model. Below: this take, each block as wide as the time it took. Where the lines lean, the timing differs. Tap a block to listen from there or to add a note."
+    }
+
+    func profileHint(_ s: Take) -> LocalizedStringKey {
+        if s.isModel { return "The model's sound: level, onsets and pauses. Takes are compared with it." }
+        return "Record a model, or import the score, to see where this take held back or moved ahead."
     }
 
     func comparable(to s: Take) -> [Take] {
@@ -338,22 +463,34 @@ struct PieceView: View {
     func marksSection(_ piece: Piece, take s: Take, report r: TimingReport) -> some View {
         let rec = TakeComparison.recurrence(of: r, take: s, target: target, others: takes)
         return Section {
-            ForEach(r.expressions) { e in
+            ForEach(r.expressions) { (e: ExpressiveMark) in
                 Button {
                     segment = r.segments.firstIndex { $0.index == e.fromSegment }
                 } label: {
-                    MarkRow(mark: e, basis: r.basis, place: place(e, r),
-                            recurrence: rec.takes > 0 ? (rec.counts[e.id] ?? 0, rec.takes) : nil)
+                    MarkRow(mark: e, basis: r.basis, place: place(e, r), recurrence: recurrenceFor(e, rec))
                 }
                 .buttonStyle(.plain)
             }
         } header: {
             Text("What the timing shows")
         } footer: {
-            Text(r.basis == .score ? "Held back: two or more beats take 12% or more extra time. Lengthened: one beat 25% or more. Moving ahead: three or more beats 10% quicker. Pause: the sound stops between notes. All relative to the surrounding beats of the same recording." :
-                    rec.takes > 0 ? "Measured against the model, after the overall difference in pace. \"3 of 3 takes\": the same thing happens in every take, which points to an intention rather than an accident." :
-                    "Measured against the model, after the overall difference in pace. With several takes, Agogik shows which differences come back every time.")
+            Text(marksFooter(r, takes: rec.takes))
         }
+    }
+
+    func recurrenceFor(_ e: ExpressiveMark, _ rec: (counts: [String: Int], takes: Int)) -> (count: Int, of: Int)? {
+        guard rec.takes > 0 else { return nil }
+        return (count: rec.counts[e.id] ?? 0, of: rec.takes)
+    }
+
+    func marksFooter(_ r: TimingReport, takes: Int) -> LocalizedStringKey {
+        if r.basis == .score {
+            return "Held back: two or more beats take 12% or more extra time. Lengthened: one beat 25% or more. Moving ahead: three or more beats 10% quicker. Pause: the sound stops between notes. All relative to the surrounding beats of the same recording."
+        }
+        if takes > 0 {
+            return "Measured against the model, after the overall difference in pace. \"3 of 3 takes\": the same thing happens in every take, which points to an intention rather than an accident."
+        }
+        return "Measured against the model, after the overall difference in pace. With several takes, Agogik shows which differences come back every time."
     }
 
     @ViewBuilder func notesSection(_ piece: Piece, take s: Take) -> some View {
@@ -437,8 +574,10 @@ struct PieceView: View {
         if !t.isReference {
             Button { renameText = t.label; renaming = .take(t.id) } label: { Label("Rename", systemImage: "pencil") }
         }
-        Button { sendLesson(piece, ids: [t.id] + (model.map { $0.id == t.id ? [] : [$0.id] } ?? [])) } label: {
-            Label(t.isModel ? "Send the model" : "Send with the model", systemImage: "square.and.arrow.up")
+        if t.isModel {
+            Button { sendLesson(piece, ids: [t.id]) } label: { Label("Send the model", systemImage: "square.and.arrow.up") }
+        } else {
+            Button { sendLesson(piece, ids: lessonIDs(t)) } label: { Label("Send with the model", systemImage: "square.and.arrow.up") }
         }
         if t.curve != nil && !t.isReference && Server.isAvailable && (t.student ?? "").isEmpty {
             if t.shared == nil {
@@ -455,41 +594,67 @@ struct PieceView: View {
         }
     }
 
+    func lessonIDs(_ t: Take) -> [String] {
+        var ids: [String] = [t.id]
+        if let m = model, m.id != t.id { ids.append(m.id) }
+        return ids
+    }
+
     // MARK: toolbar
 
-    @ToolbarContentBuilder func toolbar(_ piece: Piece) -> some ToolbarContent {
+    func menuItem(_ piece: Piece) -> some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Button { recordRole = .practice } label: { Label("Record a take", systemImage: "record.circle") }
-                Button { recordRole = .model } label: { Label("Record the model", systemImage: "star.circle") }
-                Button { importMode = .audio; showImporter = true } label: { Label("Import a recording", systemImage: "square.and.arrow.down") }
-                Divider()
-                if let m = model {
-                    Button { sendLesson(piece, ids: [m.id]) } label: { Label("Send the model and notes", systemImage: "paperplane") }
-                }
-                if !piece.isBundled && !piece.hasScore {
-                    Button { importMode = .score; showImporter = true } label: { Label("Add a score (MusicXML)", systemImage: "doc.badge.plus") }
-                }
-                if takes.contains(where: { $0.curve != nil }) {
-                    Button {
-                        do { _ = try csvFile(piece) } catch { errorMessage = error.localizedDescription }
-                    } label: { Label("Export CSV", systemImage: "tablecells") }
-                }
-                if !piece.isBundled {
-                    Button { renameText = piece.title; renaming = .piece } label: { Label("Rename the piece", systemImage: "pencil") }
-                }
+                addMenu(piece)
             } label: {
                 Image(systemName: "plus.circle")
             }
         }
+    }
+
+    @ViewBuilder func addMenu(_ piece: Piece) -> some View {
+        Button { recordRole = .practice } label: { Label("Record a take", systemImage: "record.circle") }
+        Button { recordRole = .model } label: { Label("Record the model", systemImage: "star.circle") }
+        Button { importMode = .audio; showImporter = true } label: { Label("Import a recording", systemImage: "square.and.arrow.down") }
+        Divider()
+        if let m = model {
+            Button { sendLesson(piece, ids: [m.id]) } label: { Label("Send the model and notes", systemImage: "paperplane") }
+        }
+        if !piece.isBundled && !piece.hasScore {
+            Button { importMode = .score; showImporter = true } label: { Label("Add a score (MusicXML)", systemImage: "doc.badge.plus") }
+        }
+        if takes.contains(where: { $0.curve != nil }) {
+            Button { exportCSV(piece) } label: { Label("Export CSV", systemImage: "tablecells") }
+        }
+        if !piece.isBundled {
+            Button { renameText = piece.title; renaming = .piece } label: { Label("Rename the piece", systemImage: "pencil") }
+        }
+    }
+
+    var recordItem: some ToolbarContent {
         ToolbarItem(placement: .bottomBar) {
-            Button { recordRole = model == nil ? .model : .practice } label: {
-                Label(model == nil ? "Record the model" : "Record a take", systemImage: "record.circle")
-                    .labelStyle(.titleAndIcon)
+            recordButton
+        }
+    }
+
+    @ViewBuilder var recordButton: some View {
+        if model == nil {
+            Button { recordRole = .model } label: {
+                Label("Record the model", systemImage: "record.circle").labelStyle(.titleAndIcon)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.red)
+        } else {
+            Button { recordRole = .practice } label: {
+                Label("Record a take", systemImage: "record.circle").labelStyle(.titleAndIcon)
             }
             .buttonStyle(.borderedProminent)
             .tint(.red)
         }
+    }
+
+    func exportCSV(_ piece: Piece) {
+        do { _ = try csvFile(piece) } catch { errorMessage = error.localizedDescription }
     }
 
     // MARK: actions

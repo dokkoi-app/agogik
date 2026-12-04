@@ -18,6 +18,19 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
+            messages(sheets(list))
+        }
+    }
+
+    var errorBinding: Binding<Bool> {
+        Binding<Bool>(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
+    }
+    var infoBinding: Binding<Bool> {
+        Binding<Bool>(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })
+    }
+    var scoreTypes: [UTType] { [UTType(filenameExtension: "musicxml") ?? .xml, UTType(filenameExtension: "mxl") ?? .data, .xml] }
+
+    var list: some View {
             List {
                 Section {
                     Button { showRecorder = true } label: {
@@ -52,15 +65,21 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Agogik")
-            .navigationDestination(for: String.self) { id in PieceView(pieceID: id) }
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Menu {
-                        Button { showNewPiece = true } label: { Label("New piece", systemImage: "music.note.list") }
-                        Button { showImporter = true } label: { Label("Import a MusicXML score", systemImage: "doc.badge.plus") }
-                    } label: { Image(systemName: "plus") }
-                }
-            }
+            .navigationDestination(for: String.self) { (id: String) in PieceView(pieceID: id) }
+            .toolbar { addItem }
+    }
+
+    var addItem: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Menu {
+                Button { showNewPiece = true } label: { Label("New piece", systemImage: "music.note.list") }
+                Button { showImporter = true } label: { Label("Import a MusicXML score", systemImage: "doc.badge.plus") }
+            } label: { Image(systemName: "plus") }
+        }
+    }
+
+    func sheets<V: View>(_ v: V) -> some View {
+        v
             .sheet(isPresented: $showRecorder) {
                 RecordSheet(piece: nil) { file, piece, role, performer, options in
                     path = [piece.id]
@@ -73,24 +92,33 @@ struct HomeView: View {
                     path = [p.id]
                 }
             }
-            .fileImporter(isPresented: $showImporter, allowedContentTypes: [UTType(filenameExtension: "musicxml") ?? .xml, UTType(filenameExtension: "mxl") ?? .data, .xml]) { result in
-                guard case .success(let url) = result else { return }
-                do {
-                    let p = try library.importScore(from: url)
-                    path = [p.id]
-                } catch {
-                    errorMessage = error.localizedDescription
-                }
+            .fileImporter(isPresented: $showImporter, allowedContentTypes: scoreTypes) { result in
+                importScore(result)
             }
-            .alert("Could not open the score", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+    }
+
+    func messages<V: View>(_ v: V) -> some View {
+        v
+            .alert("Could not open the score", isPresented: errorBinding) {
                 Button("OK", role: .cancel) {}
             } message: { Text(errorMessage ?? "") }
-            .alert("Agogik", isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
+            .alert("Agogik", isPresented: infoBinding) {
                 Button("OK", role: .cancel) {}
             } message: { Text(infoMessage ?? "") }
-            .overlay {
-                if analysis.isRunning { AnalysisOverlay(progress: analysis.progress, hasScore: false) }
-            }
+            .overlay { overlay }
+    }
+
+    @ViewBuilder var overlay: some View {
+        if analysis.isRunning { AnalysisOverlay(progress: analysis.progress, hasScore: false) }
+    }
+
+    func importScore(_ result: Result<URL, Error>) {
+        guard case .success(let url) = result else { return }
+        do {
+            let p = try library.importScore(from: url)
+            path = [p.id]
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 

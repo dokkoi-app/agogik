@@ -10,7 +10,7 @@ enum TakeComparison {
                         library: Library, analysis: AnalysisService) async throws -> (Take, String?) {
         var opts = options
         opts.instrument = piece.instrument
-        let score = piece.hasScore ? try? library.writtenScore(for: piece) : nil
+        let score: WrittenScore? = piece.hasScore ? (try? library.writtenScore(for: piece)) : nil
         let url = Library.audioDir.appendingPathComponent(file)
         let source: CurveSource = (performer ?? "").isEmpty ? .selfPerformance : .imported
         let (curve, profile) = try await analysis.measure(audioURL: url, score: score, source: source, performer: performer, options: opts)

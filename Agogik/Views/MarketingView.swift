@@ -246,40 +246,65 @@ struct DemoScreen: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text(d.piece.displayTitle).font(.system(size: 22, weight: .bold)).padding(.horizontal, 18)
             Text("Compared with \(d.model.displayName)").font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 18)
-            card {
-                VStack(alignment: .leading, spacing: 10) {
-                    ReportSummary(report: d.report, targetName: d.model.displayName)
-                    TimingLadder(report: r, modelNotes: scene == 2 ? d.model.lessonNotes : [], takeNotes: [],
-                                 topLabel: String(localized: "Model"), bottomLabel: String(localized: "This take"), selected: $selected)
-                }
-            }
+            ladderCard(d, r)
             if scene == 2 {
-                card {
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(d.model.lessonNotes) { n in
-                            HStack(alignment: .firstTextBaseline) {
-                                Image(systemName: "text.bubble.fill").foregroundStyle(Color.accentColor)
-                                Text(n.text).font(.subheadline)
-                                Spacer()
-                                Text(timeLabel(n.time)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                }
+                notesCard(d)
             } else {
-                card {
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(Array(d.report.expressions.sorted { $0.amount > $1.amount }.prefix(scene == 3 ? 4 : 3))) { e in
-                            MarkRow(mark: e, basis: d.report.basis, place: d.place(e),
-                                    recurrence: scene == 3 ? (d.recurrence.counts[e.id] ?? 0, d.recurrence.takes) : nil)
-                        }
+                marksCard(d)
+            }
+        }
+        .onAppear { focusSegment(d, r) }
+    }
+
+    func focusSegment(_ d: Demo, _ r: TimingReport) {
+        guard scene == 1, let f = d.focus else { return }
+        selected = r.segments.firstIndex { $0.index == f.fromSegment }
+    }
+
+    func ladderCard(_ d: Demo, _ r: TimingReport) -> some View {
+        let notes: [LessonNote] = scene == 2 ? d.model.lessonNotes : []
+        return card {
+            VStack(alignment: .leading, spacing: 10) {
+                ReportSummary(report: d.report, targetName: d.model.displayName)
+                TimingLadder(report: r, modelNotes: notes, takeNotes: [],
+                             topLabel: String(localized: "Model"), bottomLabel: String(localized: "This take"), selected: $selected)
+            }
+        }
+    }
+
+    func notesCard(_ d: Demo) -> some View {
+        card {
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(d.model.lessonNotes) { (n: LessonNote) in
+                    HStack(alignment: .firstTextBaseline) {
+                        Image(systemName: "text.bubble.fill").foregroundStyle(Color.accentColor)
+                        Text(n.text).font(.subheadline)
+                        Spacer()
+                        Text(timeLabel(n.time)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     }
                 }
             }
         }
-        .onAppear {
-            if scene == 1, let f = d.focus { selected = r.segments.firstIndex { $0.index == f.fromSegment } }
+    }
+
+    func topMarks(_ d: Demo) -> [ExpressiveMark] {
+        let sorted = d.report.expressions.sorted { $0.amount > $1.amount }
+        return Array(sorted.prefix(scene == 3 ? 4 : 3))
+    }
+
+    func marksCard(_ d: Demo) -> some View {
+        card {
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(topMarks(d)) { (e: ExpressiveMark) in
+                    MarkRow(mark: e, basis: d.report.basis, place: d.place(e), recurrence: recurrence(e, d))
+                }
+            }
         }
+    }
+
+    func recurrence(_ e: ExpressiveMark, _ d: Demo) -> (count: Int, of: Int)? {
+        guard scene == 3 else { return nil }
+        return (count: d.recurrence.counts[e.id] ?? 0, of: d.recurrence.takes)
     }
 
     var homeScreen: some View {

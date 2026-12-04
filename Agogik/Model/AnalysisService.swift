@@ -115,8 +115,9 @@ final class AnalysisService: ObservableObject {
 
     private func features(_ url: URL) async throws -> AudioFeatures {
         if let f = featureCache[url] { return f }
-        let f = try await Task.detached(priority: .userInitiated) {
-            FeatureExtractor.extract(samples: try AnalysisService.decode(url))
+        let f = try await Task.detached(priority: .userInitiated) { () throws -> AudioFeatures in
+            let samples = try AnalysisService.decode(url)
+            return FeatureExtractor.extract(samples: samples)
         }.value
         remember(f, for: url)
         return f

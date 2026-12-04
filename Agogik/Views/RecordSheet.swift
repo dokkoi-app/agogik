@@ -27,32 +27,56 @@ struct RecordSheet: View {
 
     var chosen: Piece? { chosenID == Self.newPiece ? nil : library.piece(chosenID) }
 
+    var title: String {
+        if file != nil { return String(localized: "Save the recording") }
+        return piece?.displayTitle ?? String(localized: "Record")
+    }
+
+    var errorBinding: Binding<Bool> {
+        Binding<Bool>(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
+    }
+
+    var cannotSave: Bool { chosenID == Self.newPiece && newTitle.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    func cancel() {
+        if let f = file { try? FileManager.default.removeItem(at: Library.audioDir.appendingPathComponent(f)) }
+        recorder.discard()
+        dismiss()
+    }
+
+    @ViewBuilder var form: some View {
+        Form {
+            if file == nil {
+                recordingSections
+            } else {
+                saveSections
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
-            Form {
-                if file == nil {
-                    recordingSections
-                } else {
-                    saveSections
-                }
-            }
-            .navigationTitle(file == nil ? (piece?.displayTitle ?? String(localized: "Record")) : String(localized: "Save the recording"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
-                        if let f = file { try? FileManager.default.removeItem(at: Library.audioDir.appendingPathComponent(f)) }
-                        recorder.discard()
-                        dismiss()
+            alerts(form
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { cancel() }
                     }
-                }
-                if file != nil {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Measure") { save() }
-                            .disabled(chosenID == Self.newPiece && newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
+                        if file != nil {
+                            Button("Measure") { save() }.disabled(cannotSave)
+                        }
                     }
-                }
-            }
+                })
+            .onAppear(perform: setup)
+            .onChange(of: fromMeasure) { _, v in if toMeasure < v { toMeasure = v } }
+            .interactiveDismissDisabled(recorder.isRecording || file != nil)
+        }
+    }
+
+    func alerts<V: View>(_ v: V) -> some View {
+        v
             .alert("Microphone access is off", isPresented: $recorder.permissionDenied) {
                 Button("Open Settings") {
                     if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
@@ -61,13 +85,9 @@ struct RecordSheet: View {
             } message: {
                 Text("Allow microphone access in Settings to record.")
             }
-            .alert("Could not record", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
+            .alert("Could not record", isPresented: errorBinding) {
                 Button("OK", role: .cancel) {}
             } message: { Text(errorMessage ?? "") }
-            .onAppear(perform: setup)
-            .onChange(of: fromMeasure) { _, v in if toMeasure < v { toMeasure = v } }
-            .interactiveDismissDisabled(recorder.isRecording || file != nil)
-        }
     }
 
     @ViewBuilder var recordingSections: some View {

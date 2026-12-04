@@ -153,7 +153,7 @@ struct TimingLadder: View {
         return (top, bottom)
     }
 
-    func x(time t: Double, in e: [CGFloat], bottom: Bool) -> CGFloat? {
+    func xPos(time t: Double, in e: [CGFloat], bottom: Bool) -> CGFloat? {
         guard let k = segs.lastIndex(where: { (bottom ? $0.start : ($0.refStart ?? 0)) <= t }) else { return nil }
         let s = segs[k]
         let a = bottom ? s.start : (s.refStart ?? 0), d = bottom ? s.duration : (s.refDuration ?? 1)
@@ -244,17 +244,17 @@ struct TimingLadder: View {
         }
         // notes: pins on the row they belong to
         for n in modelNotes {
-            if let x = x(time: n.time, in: e.top, bottom: false) { pin(&ctx, x: x, y: Self.topY - 2) }
+            if let x = xPos(time: n.time, in: e.top, bottom: false) { pin(&ctx, x: x, y: Self.topY - 2) }
         }
         for n in takeNotes {
-            if let x = x(time: n.time, in: e.bottom, bottom: true) { pin(&ctx, x: x, y: Self.bottomY + h + 2) }
+            if let x = xPos(time: n.time, in: e.bottom, bottom: true) { pin(&ctx, x: x, y: Self.bottomY + h + 2) }
         }
         // playheads
-        if let t = playhead.model, let x = x(time: t, in: e.top, bottom: false) {
+        if let t = playhead.model, let x = xPos(time: t, in: e.top, bottom: false) {
             ctx.stroke(Path { p in p.move(to: CGPoint(x: x, y: Self.topY - 4)); p.addLine(to: CGPoint(x: x, y: Self.topY + h + 4)) },
                        with: .color(.red), lineWidth: 2)
         }
-        if let t = playhead.take, let x = x(time: t, in: e.bottom, bottom: true) {
+        if let t = playhead.take, let x = xPos(time: t, in: e.bottom, bottom: true) {
             ctx.stroke(Path { p in p.move(to: CGPoint(x: x, y: Self.bottomY - 4)); p.addLine(to: CGPoint(x: x, y: Self.bottomY + h + 4)) },
                        with: .color(.red), lineWidth: 2)
         }
