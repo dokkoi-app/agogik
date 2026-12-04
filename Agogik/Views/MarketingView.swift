@@ -88,8 +88,9 @@ struct MarketingView: View {
                                        detail: String(localized: "Shown on every take")))
         case 3:
             let n = d.recurrence.counts[e.id] ?? 0
-            return AnyView(CalloutCard(color: .green, title: String(localized: "\(n + 1) of \(d.recurrence.takes + 1) takes"),
-                                       detail: String(localized: "The same place every time")))
+            let every = n == d.recurrence.takes
+            return AnyView(CalloutCard(color: every ? .green : .orange, title: String(localized: "\(n + 1) of \(d.recurrence.takes + 1) takes"),
+                                       detail: every ? String(localized: "The same place every time") : String(localized: "The same place, more than once")))
         case 4:
             return AnyView(CalloutCard(color: .red, title: String(localized: "Record first"),
                                        detail: String(localized: "Choose the piece after playing")))
@@ -247,6 +248,7 @@ struct DemoScreen: View {
             Text(d.piece.displayTitle).font(.system(size: 22, weight: .bold)).padding(.horizontal, 18)
             Text("Compared with \(d.model.displayName)").font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 18)
             ladderCard(d, r)
+            if scene == 1 { segmentCard(d, r) }
             if scene == 2 {
                 notesCard(d)
             } else {
@@ -268,6 +270,26 @@ struct DemoScreen: View {
                 ReportSummary(report: d.report, targetName: d.model.displayName)
                 TimingLadder(report: r, modelNotes: notes, takeNotes: [],
                              topLabel: String(localized: "Model"), bottomLabel: String(localized: "This take"), selected: $selected)
+            }
+        }
+    }
+
+    func segmentCard(_ d: Demo, _ r: TimingReport) -> some View {
+        let label = d.focus.map { d.place($0) } ?? ""
+        return card {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(label).font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(.secondary)
+                HStack(spacing: 10) {
+                    Label("Model from here", systemImage: "play.fill")
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 8))
+                    Label("This take from here", systemImage: "play.fill")
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background(Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 8))
+                }
+                .font(.footnote)
+                .foregroundStyle(Color.accentColor)
+                Label("Add a note here", systemImage: "text.bubble").font(.footnote).foregroundStyle(Color.accentColor)
             }
         }
     }

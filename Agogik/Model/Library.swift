@@ -337,6 +337,20 @@ final class Library: ObservableObject {
             x.student = nil
             return x
         }
+        if let own = list.first(where: { $0.id == "demo-own" }), let oc = own.curve {
+            for (k, id) in ["demo-s1", "demo-s2"].enumerated() {
+                guard let i = list.firstIndex(where: { $0.id == id }) else { continue }
+                var c = oc
+                var t = oc.beats.first?.time ?? 0
+                for j in c.beats.indices {
+                    let next = j + 1 < oc.beats.count ? oc.beats[j + 1].time : oc.beats[j].time
+                    c.beats[j].time = t
+                    t += (next - oc.beats[j].time) * (1 + 0.03 * sin(Double(j) * 1.7 + Double(k) * 2.3))
+                }
+                c.id = id
+                list[i].curve = c
+            }
+        }
         if let mi = list.firstIndex(where: { $0.id == "demo-own-2" }), let own = list.first(where: { $0.id == "demo-own" }),
            let mc = list[mi].curve, let oc = own.curve {
             let r = Timing.compare(oc, with: mc)

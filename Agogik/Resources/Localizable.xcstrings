@@ -799,7 +799,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "毎回なのか、一度だけなのか。"
+            "value" : "毎回なのか、\n一度だけなのか。"
           }
         }
       }
@@ -1668,7 +1668,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "楽譜なしで。ピアノもバイオリンも。"
+            "value" : "楽譜なしで。\nピアノもバイオリンも。"
           }
         }
       }
@@ -2317,7 +2317,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ため・間・勢いを、目で見る。"
+            "value" : "ため・間・勢いを、\n目で見る。"
           }
         }
       }
@@ -2405,7 +2405,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "見本を送って、家で比べる。"
+            "value" : "見本を送って、\n家で比べる。"
           }
         }
       }
@@ -2867,7 +2867,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先生の言葉を、録音の上に残す。"
+            "value" : "先生の言葉を、\n録音の上に残す。"
           }
         }
       }
@@ -3088,6 +3088,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "毎回同じ場所"
+          }
+        }
+      }
+    },
+    "The same place, more than once" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何度も同じ場所"
           }
         }
       }
