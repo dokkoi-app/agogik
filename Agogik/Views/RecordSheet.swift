@@ -1,9 +1,12 @@
 import SwiftUI
 import AgogikCore
 
+/// Records first; what the recording is (which piece, model or take, who played) is chosen after it stops.
 struct RecordSheet: View {
-    let piece: Piece
-    var onFinish: (String, AgogikCore.AlignmentOptions) -> Void
+    /// The piece the sheet was opened from; nil from the home screen.
+    let piece: Piece?
+    var role: TakeRole = .practice
+    var onFinish: (String, Piece, TakeRole, String?, AgogikCore.AlignmentOptions) -> Void
     @EnvironmentObject var library: Library
     @StateObject private var recorder = Recorder()
     @Environment(\.dismiss) private var dismiss
@@ -13,59 +16,40 @@ struct RecordSheet: View {
     @State private var measures: [ScoreMeasure] = []
     @State private var beats: [ScoreBeat] = []
     @State private var errorMessage: String?
+    @State private var file: String?
+    @State private var chosenID: String = ""
+    @State private var newTitle = ""
+    @State private var newInstrument: Instrument = .piano
+    @State private var chosenRole: TakeRole = .practice
+    @State private var performer = ""
+
+    static let newPiece = "new"
+
+    var chosen: Piece? { chosenID == Self.newPiece ? nil : library.piece(chosenID) }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Toggle("Whole piece", isOn: $wholePiece)
-                    if !wholePiece, !measures.isEmpty {
-                        Stepper(value: $fromMeasure, in: 1...max(1, measures.count)) {
-                            LabeledContent("From measure", value: measures[fromMeasure - 1].number)
-                        }
-                        Stepper(value: $toMeasure, in: fromMeasure...max(fromMeasure, measures.count)) {
-                            LabeledContent("To measure", value: measures[toMeasure - 1].number)
-                        }
-                    }
-                } footer: {
-                    Text("Stopping early is fine: Agogik finds where the recording ends. Repeats are detected automatically.")
-                }
-                Section {
-                    VStack(spacing: 18) {
-                        Text(Duration.seconds(recorder.elapsed).formatted(.time(pattern: .minuteSecond)))
-                            .font(.system(size: 44, weight: .light, design: .rounded).monospacedDigit())
-                        LevelMeter(level: recorder.level)
-                            .frame(height: 6)
-                        Button {
-                            recorder.isRecording ? finish() : start()
-                        } label: {
-                            ZStack {
-                                Circle().stroke(Color.secondary.opacity(0.4), lineWidth: 3).frame(width: 78, height: 78)
-                                if recorder.isRecording {
-                                    RoundedRectangle(cornerRadius: 6).fill(Color.red).frame(width: 30, height: 30)
-                                } else {
-                                    Circle().fill(Color.red).frame(width: 62, height: 62)
-                                }
-                            }
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(recorder.isRecording ? Text("Stop and measure") : Text("Start recording"))
-                        Text(recorder.isRecording ? "Tap to stop and measure" : "Place the device near the piano, then tap to start")
-                            .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                } footer: {
-                    Text("The recording stays on this device. Measurement mode turns off the automatic level control so that dynamics are kept.")
+                if file == nil {
+                    recordingSections
+                } else {
+                    saveSections
                 }
             }
-            .navigationTitle(piece.displayTitle)
+            .navigationTitle(file == nil ? (piece?.displayTitle ?? String(localized: "Record")) : String(localized: "Save the recording"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
+                        if let f = file { try? FileManager.default.removeItem(at: Library.audioDir.appendingPathComponent(f)) }
                         recorder.discard()
                         dismiss()
+                    }
+                }
+                if file != nil {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Measure") { save() }
+                            .disabled(chosenID == Self.newPiece && newTitle.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                 }
             }
@@ -80,18 +64,102 @@ struct RecordSheet: View {
             .alert("Could not record", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: { Text(errorMessage ?? "") }
-            .onAppear(perform: loadScore)
+            .onAppear(perform: setup)
             .onChange(of: fromMeasure) { _, v in if toMeasure < v { toMeasure = v } }
-            .interactiveDismissDisabled(recorder.isRecording)
+            .interactiveDismissDisabled(recorder.isRecording || file != nil)
         }
     }
 
-    func loadScore() {
-        guard let w = try? library.writtenScore(for: piece) else { return }
-        let s = w.performanceScore(.unfold)
-        measures = s.measures
-        beats = s.beats
-        toMeasure = max(1, measures.count)
+    @ViewBuilder var recordingSections: some View {
+        if piece?.hasScore == true, !measures.isEmpty {
+            Section {
+                Toggle("Whole piece", isOn: $wholePiece)
+                if !wholePiece {
+                    Stepper(value: $fromMeasure, in: 1...max(1, measures.count)) {
+                        LabeledContent("From measure", value: measures[fromMeasure - 1].number)
+                    }
+                    Stepper(value: $toMeasure, in: fromMeasure...max(fromMeasure, measures.count)) {
+                        LabeledContent("To measure", value: measures[toMeasure - 1].number)
+                    }
+                }
+            } footer: {
+                Text("Stopping early is fine: Agogik finds where the recording ends. Repeats are detected automatically.")
+            }
+        }
+        Section {
+            VStack(spacing: 18) {
+                Text(Duration.seconds(recorder.elapsed).formatted(.time(pattern: .minuteSecond)))
+                    .font(.system(size: 44, weight: .light, design: .rounded).monospacedDigit())
+                LevelMeter(level: recorder.level)
+                    .frame(height: 6)
+                Button {
+                    recorder.isRecording ? finish() : start()
+                } label: {
+                    ZStack {
+                        Circle().stroke(Color.secondary.opacity(0.4), lineWidth: 3).frame(width: 78, height: 78)
+                        if recorder.isRecording {
+                            RoundedRectangle(cornerRadius: 6).fill(Color.red).frame(width: 30, height: 30)
+                        } else {
+                            Circle().fill(Color.red).frame(width: 62, height: 62)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(recorder.isRecording ? Text("Stop") : Text("Start recording"))
+                Text(recorder.isRecording ? "Tap to stop" : "Place the device near the instrument, then tap to start")
+                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+        } footer: {
+            Text("The recording stays on this device. Measurement mode turns off the automatic level control so that dynamics are kept.")
+        }
+    }
+
+    @ViewBuilder var saveSections: some View {
+        Section {
+            Picker("Piece", selection: $chosenID) {
+                ForEach(library.recentPieces + library.pieces.filter { $0.isBundled && !library.recentPieces.contains($0) }) { p in
+                    Text(p.displayTitle).tag(p.id)
+                }
+                Text("New piece").tag(Self.newPiece)
+            }
+            if chosenID == Self.newPiece {
+                TextField("Title (e.g. Bach Partita No. 2, Chaconne)", text: $newTitle)
+                Picker("Instrument", selection: $newInstrument) {
+                    ForEach(Instrument.allCases) { i in Text(i.title).tag(i) }
+                }
+                .pickerStyle(.segmented)
+            }
+        } header: {
+            Text("Piece")
+        } footer: {
+            if chosenID == Self.newPiece {
+                Text("No score needed: takes of a new piece are compared with its model recording.")
+            }
+        }
+        Section {
+            Picker("Recording", selection: $chosenRole) {
+                Text("Take").tag(TakeRole.practice)
+                Text("Model").tag(TakeRole.model)
+            }
+            .pickerStyle(.segmented)
+            TextField("Who is playing (optional, e.g. a student's name)", text: $performer)
+        } footer: {
+            Text(chosenRole == .model ? "The model is the recording other takes are compared with: typically the teacher's demonstration." :
+                    "The take is lined up with the piece's model recording, or measured on its score.")
+        }
+    }
+
+    func setup() {
+        chosenRole = role
+        if chosenID.isEmpty { chosenID = piece?.id ?? library.recentPieces.first?.id ?? Self.newPiece }
+        if let p = piece, p.hasScore, let w = try? library.writtenScore(for: p) {
+            let s = w.performanceScore(.unfold)
+            measures = s.measures
+            beats = s.beats
+            toMeasure = max(1, measures.count)
+        }
     }
 
     func start() {
@@ -102,16 +170,27 @@ struct RecordSheet: View {
     }
 
     func finish() {
-        guard let file = recorder.stop() else { return }
+        file = recorder.stop()
+    }
+
+    func save() {
+        guard let f = file else { return }
+        let target: Piece
+        if let c = chosen {
+            target = c
+        } else {
+            target = library.createPiece(title: newTitle, instrument: newInstrument)
+        }
         var options = AgogikCore.AlignmentOptions()
-        if !wholePiece, !beats.isEmpty {
+        if !wholePiece, !beats.isEmpty, target.id == piece?.id {
             let a = fromMeasure - 1, b = toMeasure - 1
             options.fromBeat = beats.firstIndex { $0.measure >= a }
             options.toBeat = beats.lastIndex { $0.measure <= b }
             options.repeats = .unfold
         }
+        let who = performer.trimmingCharacters(in: .whitespacesAndNewlines)
         dismiss()
-        onFinish(file, options)
+        onFinish(f, target, chosenRole, who.isEmpty ? nil : who, options)
     }
 }
 

@@ -1,6 +1,6 @@
 # Accuracy of Agogik's score alignment
 
-Engine `agogik-core 1.0.0`. Every number below is reproduced by `research/eval/` (see *Reproduce*).
+Engine `agogik-core 1.0.0` for the score alignment of piano recordings (unchanged in 2.0.0). Every number below is reproduced by `research/eval/` (see *Reproduce*).
 
 ## Summary
 
@@ -112,4 +112,82 @@ The bundled public-domain recordings (1919–1925 acoustic discs) have no ground
 cd AgogikCore && swift build -c release && cd ..                       # engine + CLI (macOS or Linux)
 python3 research/eval/prepare_asap.py data/eval data/asap/metadata.csv   # ASAP checkout in data/asap; downloads only the needed MAESTRO audio
 bash research/eval/run_test.sh data/eval                                 # all configurations, phone simulation, confidence, this report
+```
+
+---
+
+# Version 2: without a score, and the violin
+
+Engine `agogik-core 2.0.0` adds two things, each measured below: lining up a recording with **another recording** of the same
+music (the teacher's model, or an earlier take) without any score, and **violin** recordings, with or without a score.
+Numbers are reproduced by `research/eval/evaluate_pairs.py` and `research/eval/evaluate_violin.py`.
+
+## Recording to recording, piano (no score)
+
+Two recordings of the same piece by **different pianists**: for 22 ASAP pieces that have two MAESTRO recordings (none of them in the
+development split of version 1, so nothing here was used to tune the engine), recording B is aligned to recording A, the ground-truth beat
+times of A are carried over to B through the time map, and compared with B's own ground-truth beats. Both directions are measured
+(38 alignments, 17,766 beats; 3 pieces could not be paired because the two performances differ in beat count, e.g. one plays a repeat).
+
+| Configuration | Alignments | Median (ms) | Mean (ms) | P90 (ms) | ≤25 ms (%) | ≤50 ms (%) | ≤100 ms (%) |
+|---|---|---|---|---|---|---|---|
+| Agogik (DTW + onset matching in both recordings) | 38 | 10.3 | 27.9 | 47.8 | 77.4 | 90.6 | 96.1 |
+| without onset matching (DTW path only) | 38 | 11.3 | 28.3 | 47.6 | 77.2 | 90.7 | 96.1 |
+
+How it works: both recordings go through the same features as score alignment (chroma, onset chroma, an 88-band register-aware spectrum),
+aligned by multiscale DTW, allowing either recording to stop early. The model's onsets are then found again in the take: around the DTW
+estimate (±120 ms), the take's energy rise is weighted by the frequency bands that rose at the model's onset, and the peak is taken.
+Because both sides are measured with the same detector, no calibration offset is needed.
+
+**Wrong model.** Each recording was also aligned with a recording of another piece. Path cost separates the two cleanly: right pairs
+0.26–0.49, wrong pairs 0.79–1.28. With the confidence threshold of 0.5, all
+38 right pairs pass and none of the 24 wrong pairs does. The app then says the take does not seem to be the same music as the model.
+
+## Violin with a score
+
+Data: KRAISLER (Kim et al., KAIST; CC BY 4.0): 20 excerpts played live by a professional violinist with piano in isolated rooms, with clean
+violin stems, MusicXML of the violin part and annotated note onsets. Five excerpts (fixed seed) form the development split used to choose
+the violin settings; the other 15, in two rooms each (dry and hall), are the test split (4,586 notes). The onset the engine gives each
+score note is compared with the annotated onset of the same note (notes paired in order by pitch, 96.7 % paired).
+
+| Configuration | Recordings | Median (ms) | Mean (ms) | P90 (ms) | ≤25 ms (%) | ≤50 ms (%) | ≤100 ms (%) |
+|---|---|---|---|---|---|---|---|
+| Agogik, violin settings | 30 | 20.9 | 75.4 | 135.5 | 55.3 | 74.4 | 86.9 |
+| same recordings with the piano settings | 30 | 28.2 | 80.5 | 146.1 | 44.7 | 73.5 | 86.4 |
+
+Violin settings: written notes keep their level while they sound (no piano decay), stronger upper partials, and the onset search is
+calibrated to the annotations (−25 ms: the annotated onset is where the bow starts, before the energy rise). The violin is harder than the
+piano: a bowed note can start softly, and a slur changes pitch without a new attack. Accuracy is lower than for the piano
+(piano: 87.4 % within 50 ms), and the app says so on the screen of a violin piece measured on a score.
+
+## Violin recording to recording (no score)
+
+KRAISLER has one performance of each excerpt, so a second performance was made from it: the hall-room stem, cut into chunks of 2–5 notes
+at annotated onsets, each chunk time-stretched by its own factor (a slowly wandering tempo of ±13 %, with held-back chunks ×1.3 and pushed
+chunks ×0.85), then aligned without a score to the dry-room stem. The annotated onsets are carried over and compared with where the warp put
+them (2,361 notes, 15 test excerpts).
+
+| Configuration | Recordings | Median (ms) | Mean (ms) | P90 (ms) | ≤25 ms (%) | ≤50 ms (%) | ≤100 ms (%) |
+|---|---|---|---|---|---|---|---|
+| Agogik, violin | 15 | 8.0 | 18.0 | 39.3 | 82.8 | 92.8 | 96.9 |
+
+This is a favourable test: the two recordings are the same performance (same intonation, bowing and vibrato) in different rooms with
+different timing, not two violinists. It shows that the time map follows strong local changes of tempo on a bowed instrument; a test with
+two different violinists is still to be done.
+
+## Named expressions
+
+What the app calls ため (held back), 伸ばし (lengthened), 間 (pause) and 勢い (moving ahead) are defined in
+[EXPRESSIONS.md](EXPRESSIONS.md), with their thresholds.
+
+## Reproduce (version 2)
+
+```bash
+cd AgogikCore && swift build -c release && cd ..
+python3 research/eval/prepare_pairs.py data/pairs data/asap/metadata.csv 24
+python3 -I research/eval/evaluate_pairs.py data/pairs AgogikCore/.build/release/agogik pairs_full
+python3 -I research/eval/evaluate_pairs.py data/pairs AgogikCore/.build/release/agogik pairs_norefine --no-refine
+# KRAISLER from Zenodo (record 21082251): violin stems, MusicXML and annotations in data/KRAISLER
+python3 -I research/eval/evaluate_violin.py data/KRAISLER data/vwork AgogikCore/.build/release/agogik test_vscore score --instrument violin
+python3 -I research/eval/evaluate_violin.py data/KRAISLER data/vwork AgogikCore/.build/release/agogik test_vrecording recording
 ```

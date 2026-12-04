@@ -11,7 +11,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 
-\title{Agogik: On-Device Score-Informed Measurement of Piano Tempo and Dynamics, and an Open Dataset of Interpretations}
+\title{Agogik: On-Device Measurement of Expressive Timing Against a Score or a Teacher's Recording, for Piano and Violin}
 \author{Sazame Works\\\small\url{https://github.com/dokkoi-app/agogik}}
 \date{December 2026}
 
@@ -30,8 +30,10 @@ performances, the reference implementation of chroma--onset synchronization (Syn
 84.7\,\%, and a chroma-only DTW baseline 31.5\,ms and 65.7\,\%. Accuracy degrades only slightly for simulated phone recordings in a
 reverberant room. A confidence score separates correct from wrong score--recording pairs with an AUC of 0.992 and is used to
 keep failed alignments out of shared data. Users may share curves (never audio) to an open dataset of interpretations;
-per-beat distributions of tempo and loudness are published under CC~BY~4.0 in versioned releases. We describe the method,
-the evaluation, the data format and the design choices that keep audio on the device.
+per-beat distributions of tempo and loudness are published under CC~BY~4.0 in versioned releases. Version 2 aligns a take with a teacher's model recording without any score and names
+the gestures a teacher describes (held back, lengthened, pause, moving ahead): between two different pianists the median error is
+10.3\,ms (90.6\,\% within 50\,ms), and on real violin recordings score alignment reaches
+20.9\,ms. We describe the method, the evaluation, the data format and the design choices that keep audio on the device.
 \end{abstract}
 
 \section{Introduction}
@@ -223,6 +225,46 @@ correct piece.
 \paragraph{Speed.} The pure-Swift engine analyses audio about 126 times faster than real time on one desktop CPU core; on the
 phone the same code runs unchanged, and analysis time is dominated by feature extraction.
 
+\section{Without a score: model recordings, named expressions and the violin}
+\label{sec:v2}
+
+In a lesson, the reference a student works towards is usually the teacher's own playing, and the teacher describes it in words:
+\emph{hold back here}, \emph{leave a breath}, \emph{move ahead}. Version 2 of the engine measures against such a model
+recording directly, without a score, and names these gestures.
+
+\paragraph{Recording-to-recording alignment.} Both recordings are described by the features of Section~3 (chroma, chroma onsets and
+the 88-band pitch profile) and aligned by the same multiscale DTW, which also considers that either recording may stop early.
+The model's onsets, found by peak picking on a band-wise log energy rise, are then searched for again in the take: within
+$\pm$120\,ms of the DTW estimate, the take's energy rise is weighted by the bands that rose at the model's onset, and the peak is
+taken. Because both sides use the same detector, no calibration offset is needed. The result is a monotone map between the two
+time axes.
+
+\paragraph{Named expressions.} Segments are the stretches between the model's onsets at least 0.3\,s apart (beats when both
+recordings are measured on a score). The stretch of a segment is the take's time over the model's, divided by the median ratio of
+the surrounding $\pm$12 segments, so that a take that is slower overall is not reported as held back everywhere. Two or more
+consecutive segments 10\,\% longer (12\,\% on average) are \emph{held back} (\emph{tame}); a single segment 25\,\% longer is
+\emph{lengthened}; three or more segments 8\,\% shorter (10\,\% on average) are \emph{moving ahead}, marked with a crescendo when the
+level rises by 3\,dB. A \emph{pause} is a quiet gap between onsets (18\,dB below the attack, at least 0.25\,s and 1.2 times the
+surrounding inter-onset interval); pauses are compared with the model's at the same place. On a score alone, the same rules apply
+with each beat compared with the recording's own pace over the surrounding $\pm$8 beats. With several takes, an expression found at
+an overlapping place in every take is shown as recurring, which separates an intention from an accident.
+
+\paragraph{Evaluation.} For 22 ASAP~\citep{foscarin2020} pieces with two MAESTRO~\citep{hawthorne2019} recordings by different pianists, the ground-truth beats of one
+recording are carried over to the other through the map (Table~\ref{tab:v2}). The median error is 10.3\,ms, with
+90.6\,\% of beats within 50\,ms, comparable to score alignment. Aligning each recording with a recording of another
+piece gives path costs of 0.79 and above, against at most 0.49 for correct pairs, so a wrong model is recognised.
+
+For the violin we use KRAISLER~\citep{kraisler2026}, 20 excerpts recorded live by a professional violinist with clean violin stems, MusicXML and annotated
+note onsets; five excerpts were used to set the violin parameters (sustained rather than decaying score templates, stronger upper
+partials, and an onset offset of $-$25\,ms, since the annotations mark the start of the bow). On the other 15 in two rooms, score
+alignment reaches a median of 20.9\,ms and 74.4\,\% within 50\,ms, clearly below the piano: soft bow
+attacks and slurs give weak onsets. As KRAISLER has one performance per excerpt, recording-to-recording alignment was tested on a
+copy of the hall stem time-stretched chunk by chunk (2--5 notes per chunk, tempo factors between 0.74 and 1.5), aligned to the dry
+stem: 8.0\,ms median. This shows that the map follows strong local tempo changes on a bowed instrument, but it is a
+favourable test (same intonation and bowing); two different violinists remain to be evaluated.
+
+\input{table_v2}
+
 \section{System and data}
 
 \subsection{On-device analysis and sharing}
@@ -249,9 +291,9 @@ confidence, implausible tempo or values far outside the existing distribution an
 piece it publishes per-beat quantiles of $\log_2$ tempo relative to each performance's own pace and of relative level, which
 the app shows as a band with the user's curve and the historical references in the same view.
 
-For teaching, a teacher creates a class and sends an invitation link; students send their curves to the teacher as small
-files through any channel they already use, and the teacher compares them on one screen and exports beat-level CSV.
-The server does not relay these files.
+For teaching, the teacher records a demonstration as the piece's model and may pin notes (words) to moments of it; every
+take compared with the model shows them at the same place. Model, notes and takes travel between teacher and students as
+lesson files through any channel they already use (AirDrop, messages, mail); the server does not relay them.
 
 \begin{figure}[t]
 \centering
@@ -270,7 +312,7 @@ shows how the number of performances per piece grows. The engine version is part
 be restricted to comparable measurements.
 
 \section{Limitations}
-The evaluation uses concert-grand recordings of competition performances; student playing contains wrong notes, stops and
+The named expressions use fixed thresholds chosen to match what a listener notices, not fitted to data. The evaluation uses concert-grand recordings of competition performances; student playing contains wrong notes, stops and
 restarts that the global alignment does not model, although partial recordings and passages selected by measure are
 supported. The phone condition is simulated. The beat grid follows the notated meter, which is not always the felt beat.
 Confidence is global; per-beat uncertainty is future work. The dataset reflects the pianists who choose to share and is not

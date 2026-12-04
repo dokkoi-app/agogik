@@ -194,9 +194,9 @@ async function uploadScreenshot(setId, file) {
   await api("PATCH", `/v1/appScreenshots/${r.id}`, { data: { type: "appScreenshots", id: r.id, attributes: { uploaded: true, sourceFileChecksum: md5 } } });
 }
 
-async function shots(dir) {
+async function shots(dir, file) {
   const a = await app();
-  const notes = JSON.parse(fs.readFileSync("release-notes/1.0.json", "utf8"));
+  const notes = JSON.parse(fs.readFileSync(file, "utf8"));
   const v = await editableVersion(a.id, notes.version);
   const locs = await localizations(v.id);
   for (const l of locs) {
@@ -257,7 +257,7 @@ async function check() {
 const [cmd, ...rest] = process.argv.slice(2);
 try {
   if (cmd === "texts") await texts(rest[0] ?? "release-notes/1.0.json");
-  else if (cmd === "shots") await shots(rest[0] ?? "tools/screenshots");
+  else if (cmd === "shots") await shots(rest[0] ?? "tools/screenshots", rest[1] ?? "release-notes/1.0.json");
   else if (cmd === "submit") await submit(rest[0], rest[1]);
   else if (cmd === "check") await check();
   else if (cmd === "key") { credentials(); console.log("ok"); }

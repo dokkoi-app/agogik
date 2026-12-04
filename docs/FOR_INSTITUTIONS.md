@@ -8,15 +8,17 @@ Agogik（アゴーギク） · Sazame Works
 
 ## 日本語
 
-Agogik は、ピアノ演奏の録音を楽譜と照らし合わせ、拍ごとのテンポと強弱を曲線にする iPhone・iPad のアプリです。
-「どこで走り、どこで溜めたか」を、感覚ではなく拍の単位で見られるようにします。
+Agogik は、レッスンで言葉にしていた表現（ため・伸ばし・間・勢い）を、録音から目に見える形にする iPhone・iPad のアプリです。
+先生の見本と生徒の演奏を照らし合わせ、どこで、どれだけ時間の使い方が違うかを拍の単位で示します。楽器はピアノとバイオリンに対応しています。
 
 ### できること
 
 **レッスン**
-- 先生はアプリでクラスを作成し、招待リンクを生徒に送ります。招待にも利用にも費用はかかりません。
-- 生徒は練習を録音し、テンポと強弱の曲線だけを先生に送ります。録音そのものは送りません。
-- 先生の端末では、生徒の曲線を名演奏や他の生徒の曲線と同じ画面で重ねて見比べられます。
+- 先生が弾いた見本を録音すると、それが物差しになります。楽譜は要りません。生徒の演奏は、録音してすぐ見本と重ねて表示されます。
+- 「ため」「伸ばし」「間」「勢い」を、見本と比べた割合（例：見本より 18 % 長い）で示します。定義は[表現の名前と定義](EXPRESSIONS.md)にまとめています。
+- 先生は見本の録音の上に言葉（メモ）を残せます。見本と比べるどの録音にも、同じ位置にそのメモが表示されます。
+- 見本とメモはファイルとして生徒に送れます（AirDrop・メッセージ・LINE・メール）。生徒は家で見本と自分の演奏を比べ、録音を先生に返せます。当方のサーバーは通りません。
+- 同じ曲を何度も録ると、毎回同じ所で起きる違い（意図した表現）と、一度だけの違い（崩れ）を分けて示します。
 
 **授業**
 - 著作権と著作隣接権の切れた録音（ラフマニノフ 1921・1923年、コルトー 1919〜1925年）を同じ方法で測った曲線を収録しています。名演奏どうしの解釈の違いを、拍ごとの曲線で示せます。録音と楽譜ごとの権利の根拠は[権利の一覧](RIGHTS.md)にまとめています。
@@ -37,7 +39,7 @@ Agogik は、ピアノ演奏の録音を楽譜と照らし合わせ、拍ごと�
 
 ### データの扱い
 
-- 録音と解析は端末の中だけで扱います。録音が端末の外に出ることはありません。
+- 録音と解析は端末の中だけで扱います。録音が端末の外に出るのは、利用者がレッスンのファイルとして自分で送ったときだけで、その場合も当方のサーバーは通りません。
 - 公開の分布への共有は初期設定でオフです。共有を選んだ演奏だけ、曲線と曲名を送ります。氏名・アカウント・端末の識別子は送りません。
 - 生徒から先生への曲線は、メッセージ・LINE・メールなど、普段使っている手段でファイルとして渡ります。当方のサーバーは中継しません。
 - 詳しくは[プライバシーポリシー](PRIVACY.md)をご覧ください。
@@ -52,15 +54,19 @@ Agogik は、ピアノ演奏の録音を楽譜と照らし合わせ、拍ごと�
 
 ## English
 
-Agogik is an iPhone and iPad app that matches a recording of a piano performance with its score and draws its tempo and
-dynamics beat by beat. It shows where a pianist rushes and where they take time, measured rather than felt.
+Agogik is an iPhone and iPad app that makes the timing of a performance visible for lessons: what a teacher puts into words
+(held back, lengthened, pause, moving ahead) becomes something student and teacher can see. A student's take is lined up with the
+teacher's model recording, without a score, beat by beat. Piano and violin.
 
 ### What it does
 
 **Lessons**
-- A teacher creates a class in the app and sends the invitation link to students. Inviting and using it is free.
-- Students record their practice and send only the tempo and dynamics curves to the teacher, never the recording.
-- On the teacher's device, a student's curve is overlaid on historical recordings and on other students' curves.
+- The teacher records a demonstration; it becomes the measure. No score is needed. A student's take is lined up with it right after playing.
+- Held back, lengthened, pause and moving ahead are shown relative to the model (e.g. 18 % more time than the model), as defined in
+  [EXPRESSIONS.md](EXPRESSIONS.md).
+- The teacher can pin words to moments of the model; every take compared with it shows them at the same place.
+- Model and notes travel to students as a file (AirDrop, Messages, LINE, Mail); students compare at home and send takes back. No server.
+- With several takes of the same passage, differences that come back every time (an intention) are told apart from one-off ones (an accident).
 
 **Classes**
 - Public-domain recordings (Rachmaninoff 1921 and 1923, Cortot 1919 to 1925) are included and measured the same way, so
@@ -90,10 +96,10 @@ their confidence and left out of distributions.
 
 ### Data handling
 
-- Recordings and their analysis stay on the device. Recordings never leave it.
+- Recordings and their analysis stay on the device. A recording leaves it only when the user sends a lesson file, device to device.
 - Sharing to the public distribution is off by default. Only performances the user chooses to share are sent, as curves and
   the piece title. No names, accounts or device identifiers.
-- Curves from students to their teacher travel as files through whatever the class already uses (Messages, LINE, Mail).
+- Lesson files between teacher and students travel through whatever the class already uses (AirDrop, Messages, LINE, Mail).
   Our server does not relay them.
 - See the [privacy policy](PRIVACY.md).
 

@@ -133,3 +133,131 @@ final class CurveTests: XCTestCase {
         XCTAssertLessThan(bad, 0.05)
     }
 }
+
+/// Violin-like tone: sustained harmonics with vibrato and a soft bow attack.
+private func renderBowed(pitches: [Int], onsets: [Double], sampleRate: Double = AnalysisConfig.sampleRate) -> [Float] {
+    let total = Int(((onsets.last ?? 0) + 1.5) * sampleRate)
+    var out = [Float](repeating: 0, count: total)
+    for (k, (p, t0)) in zip(pitches, onsets).enumerated() {
+        let f = 440 * pow(2, Double(p - 69) / 12)
+        let end = k + 1 < onsets.count ? onsets[k + 1] : t0 + 1
+        let start = Int(t0 * sampleRate), len = Int((end - t0) * sampleRate)
+        var phase = 0.0
+        for i in 0..<len where start + i < total {
+            let t = Double(i) / sampleRate
+            let vib = 1 + 0.004 * sin(2 * .pi * 5.5 * t)
+            phase += 2 * .pi * f * vib / sampleRate
+            var v = 0.0
+            for h in 1...8 { v += sin(phase * Double(h)) / Double(h) }
+            let attack = min(1, t / 0.03), release = min(1, Double(len - i) / (0.01 * sampleRate))
+            out[start + i] += Float(0.1 * attack * release * v)
+        }
+    }
+    var seed: UInt64 = 7
+    for i in out.indices {
+        seed = seed &* 6364136223846793005 &+ 1442695040888963407
+        out[i] += Float(Double(seed >> 40) / Double(1 << 24) - 0.5) * 0.0004
+    }
+    return out
+}
+
+final class RecordingTests: XCTestCase {
+    let melody = [60, 64, 67, 72, 71, 67, 65, 62, 64, 69, 72, 76, 74, 71, 67, 59]
+
+    /// Two performances of the same notes with different timing: the time map must carry one onto the other.
+    func testTakeIsAlignedToModelWithoutScore() throws {
+        let n = 32
+        let pitches = (0..<n).map { melody[$0 % melody.count] }
+        var a = [1.0], b = [1.4]
+        for i in 1..<n {
+            a.append(a[i - 1] + 0.5)
+            // the take holds back around beat 12 and pushes ahead from beat 20
+            b.append(b[i - 1] + (i >= 11 && i <= 13 ? 0.75 : (i >= 20 && i <= 26 ? 0.4 : 0.5)))
+        }
+        let mf = FeatureExtractor.extract(samples: render(pitches: pitches, onsets: a))
+        let tf = FeatureExtractor.extract(samples: render(pitches: pitches, onsets: b))
+        let mp = Profiler.profile(mf), tp = Profiler.profile(tf)
+        XCTAssertEqual(mp.onsets.count, n, accuracy: 2, "\(zip(mp.onsets, mp.onsetStrength).map { String(format: "%.2f/%.1f", $0, $1) })")
+        let map = try RecordingAligner.align(model: mf, modelProfile: mp, take: tf, takeProfile: tp)
+        let errors = zip(a, b).map { abs(map.takeTime(atModel: $0) - $1) }.sorted()
+        XCTAssertLessThan(errors[errors.count / 2], 0.02)
+        XCTAssertGreaterThan(map.confidence, Quality.threshold)
+        let report = Timing.compare(map, take: tp, model: mp)
+        XCTAssertTrue(report.expressions.contains { $0.kind == .tame && $0.start < b[13] && $0.end > b[11] }, "\(report.expressions)")
+        XCTAssertTrue(report.expressions.contains { $0.kind == .momentum && $0.start < b[26] && $0.end > b[20] }, "\(report.expressions)")
+    }
+
+    /// Same on a bowed, sustained tone with vibrato.
+    func testViolinTakeIsAligned() throws {
+        let n = 24
+        let pitches = (0..<n).map { melody[$0 % melody.count] + 7 }
+        var a = [0.8], b = [1.0]
+        for i in 1..<n {
+            a.append(a[i - 1] + 0.45)
+            b.append(b[i - 1] + 0.45 * (1 + 0.25 * sin(Double(i) / 3)))
+        }
+        let mf = FeatureExtractor.extract(samples: renderBowed(pitches: pitches, onsets: a))
+        let tf = FeatureExtractor.extract(samples: renderBowed(pitches: pitches, onsets: b))
+        let map = try RecordingAligner.align(model: mf, modelProfile: Profiler.profile(mf), take: tf,
+                                             takeProfile: Profiler.profile(tf), instrument: .violin)
+        let errors = zip(a, b).map { abs(map.takeTime(atModel: $0) - $1) }.sorted()
+        XCTAssertLessThan(errors[errors.count / 2], 0.04)
+    }
+
+    /// A different piece must not pass as the model.
+    func testDifferentPieceHasLowConfidence() throws {
+        let other = [61, 66, 70, 63, 68, 58, 73, 66]
+        let on = (0..<24).map { 1.0 + Double($0) * 0.5 }
+        let mf = FeatureExtractor.extract(samples: render(pitches: (0..<24).map { melody[$0 % melody.count] }, onsets: on))
+        let tf = FeatureExtractor.extract(samples: render(pitches: (0..<24).map { other[$0 % other.count] }, onsets: on))
+        let map = try RecordingAligner.align(model: mf, modelProfile: Profiler.profile(mf), take: tf, takeProfile: Profiler.profile(tf))
+        XCTAssertLessThan(map.confidence, Quality.threshold)
+    }
+
+    /// A silence between two phrases is a pause; the notes around it are not.
+    func testPauseIsFound() {
+        let first = (0..<8).map { 1.0 + Double($0) * 0.3 }
+        let second = (0..<8).map { first.last! + 1.6 + Double($0) * 0.3 }
+        let pitches = (0..<16).map { melody[$0 % melody.count] }
+        // short notes so the sound dies away in the gap
+        var audio = render(pitches: pitches, onsets: first + second)
+        let gapStart = Int((first.last! + 0.5) * AnalysisConfig.sampleRate), gapEnd = Int(second[0] * AnalysisConfig.sampleRate)
+        for i in gapStart..<gapEnd { audio[i] *= 0.01 }
+        let p = Profiler.profile(FeatureExtractor.extract(samples: audio))
+        XCTAssertEqual(p.pauses.count, 1, "\(p.pauses)")
+        if let q = p.pauses.first {
+            XCTAssertEqual(q.end, second[0], accuracy: 0.03)
+            XCTAssertGreaterThan(q.length, 0.8)
+        }
+    }
+}
+
+final class TimingTests: XCTestCase {
+    func segs(_ stretch: [Double]) -> [TimingSegment] {
+        var t = 0.0
+        return stretch.enumerated().map { i, s in
+            defer { t += 0.5 * s }
+            return TimingSegment(index: i, label: nil, start: t, end: t + 0.5 * s, refStart: Double(i) * 0.5, refEnd: Double(i + 1) * 0.5,
+                                 stretch: nil, level: Double(i >= 10 ? (i - 10) * 2 : 0), refLevel: 0)
+        }
+    }
+
+    func testNamedExpressions() {
+        var s = segs([1, 1, 1, 1.18, 1.22, 1, 1, 1.4, 1, 1, 0.85, 0.86, 0.84, 0.88, 1, 1, 1, 1, 1, 1])
+        Timing.relativeStretch(&s)
+        let e = Timing.detect(s)
+        XCTAssertEqual(e.map(\.kind), [.tame, .lengthening, .momentum], "\(e)")
+        XCTAssertEqual(e[0].fromSegment, 3); XCTAssertEqual(e[0].toSegment, 4)
+        XCTAssertEqual(e[1].fromSegment, 7)
+        XCTAssertTrue(e[2].crescendo)
+    }
+
+    func testRecurrenceCountsMatchingTakes() {
+        let a = ExpressiveMark(kind: .tame, fromSegment: 3, toSegment: 4, start: 1.5, end: 2.6, refStart: 1.5, refEnd: 2.5,
+                               amount: 0.2, refAmount: nil, crescendo: false)
+        var b = a; b.refStart = 1.6; b.refEnd = 2.4
+        var c = a; c.refStart = 5; c.refEnd = 6
+        let r = { (x: ExpressiveMark) in TimingReport(basis: .model, segments: [], expressions: [x], pace: 1, rubato: 0, confidence: 1) }
+        XCTAssertEqual(Timing.recurrence(a, in: [r(b), r(c)]), 1)
+    }
+}

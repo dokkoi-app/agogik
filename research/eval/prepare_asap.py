@@ -92,6 +92,10 @@ def main():
     for f in folders:
         perfs = sorted(by[f], key=lambda r: r["midi_performance"])
         chosen.append((f, perfs[rng.randrange(len(perfs))], "dev" if f in dev else "test"))
+    main_items(chosen)
+
+
+def main_items(chosen):
     os.makedirs(OUT, exist_ok=True)
     import threading
     local = threading.local()

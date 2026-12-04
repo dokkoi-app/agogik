@@ -7,25 +7,25 @@ struct MarketingView: View {
     let scene: Int
     @EnvironmentObject var library: Library
 
-    var piece: Piece? { library.pieces.first { $0.id == "chopin-op64-1" } ?? library.pieces.first { !$0.references.isEmpty } }
+    var piece: Piece? { library.piece("chopin-op64-1") }
 
     var headline: LocalizedStringKey {
         switch scene {
-        case 1: return "Your rubato, measured beat by beat."
-        case 2: return "Side by side with the masters."
-        case 3: return "Where you stand among pianists."
-        case 4: return "Teacher and students, on one screen."
-        default: return "Share the curve, not just the sound."
+        case 1: return "See the held-back beats, the pauses, the push."
+        case 2: return "Teacher's notes, pinned to the music."
+        case 3: return "Every time, or just once?"
+        case 4: return "No score needed. Piano and violin."
+        default: return "Send the model. Compare at home."
         }
     }
 
     var subline: LocalizedStringKey {
         switch scene {
-        case 1: return "The score sets every beat. Tempo and dynamics, measured on the device."
-        case 2: return "Rachmaninoff, Cortot. Public-domain recordings included."
-        case 3: return "Shared curves form each piece's distribution of interpretations."
-        case 4: return "Invite a class for free. Students send curves, not recordings."
-        default: return "Image and short video for social media. CSV for research."
+        case 1: return "Each take is lined up with the model recording, beat by beat."
+        case 2: return "A note left on the model shows on every take."
+        case 3: return "Takes that agree point to an intention, not an accident."
+        case 4: return "Record the teacher's demonstration: it becomes the measure."
+        default: return "By AirDrop or Messages. Nothing goes through a server."
         }
     }
 
@@ -49,7 +49,7 @@ struct MarketingView: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .lineLimit(3)
-                    // the screens use illustrative performances and an illustrative distribution, never presented as real usage
+                    // the screens use illustrative performances, never presented as real usage
                     Text("Screens show sample data.")
                         .font(.system(size: isPad ? 15 : 11))
                         .foregroundStyle(.tertiary)
@@ -58,7 +58,7 @@ struct MarketingView: View {
                 .padding(.top, h * 0.085)   // clear of the Dynamic Island area
 
                 DeviceFrame(width: frameW, pad: isPad) {
-                    PhoneScreen(scene: scene, piece: piece, pad: isPad)
+                    DemoScreen(scene: scene, pad: isPad)
                 }
                 .frame(width: frameW, height: frameH)
                 .position(x: w / 2, y: h * 0.30 + frameH / 2)
@@ -78,32 +78,60 @@ struct MarketingView: View {
     }
 
     var callout: AnyView? {
-        guard let p = piece else { return nil }
-        let own = library.performances(for: p).first { $0.student == nil }
-        let ref = library.references(for: p).first
+        guard let d = Demo(library: library), let e = d.focus else { return nil }
         switch scene {
-        case 2:
-            return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Hear that bar in both"),
-                                       detail: String(localized: "Tap a beat to play from it")))
         case 1:
-            guard let o = own, let r = ref else { return nil }
-            let d = Compare.deviations(o.curve, against: r.curve).first { $0.kind == .heldBack || $0.kind == .rushed }
-            guard let dev = d else { return nil }
-            return AnyView(CalloutCard(color: DeviationStyle.color(dev.kind), title: DeviationStyle.title(dev.kind) + "  " + DeviationStyle.amount(dev),
-                                       detail: spanLabel(dev.fromBeat, dev.toBeat, in: o.curve) + " · vs " + r.label))
+            return AnyView(CalloutCard(color: MarkStyle.color(e.kind), title: MarkStyle.title(e.kind) + "  " + MarkStyle.amount(e),
+                                       detail: d.place(e) + " · " + String(localized: "compared with the model")))
+        case 2:
+            return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Notes on the model"),
+                                       detail: String(localized: "Shown on every take")))
         case 3:
-            guard let o = own, let d = MarketingData.distribution else { return nil }
-            let p = Compare.percentile(Interpretation.rubato(o.curve), in: d.rubato)
-            let title = p >= 0.5 ? String(localized: "Freer than \(Int((p * 100).rounded()))%")
-                                 : String(localized: "Steadier than \(Int(((1 - p) * 100).rounded()))%")
-            return AnyView(CalloutCard(color: .accentColor, title: title,
-                                       detail: String(localized: "of \(d.n) shared performances")))
+            let n = d.recurrence.counts[e.id] ?? 0
+            return AnyView(CalloutCard(color: .green, title: String(localized: "\(n + 1) of \(d.recurrence.takes + 1) takes"),
+                                       detail: String(localized: "The same place every time")))
         case 4:
-            return AnyView(CalloutCard(color: .green, title: String(localized: "3 students"),
-                                       detail: String(localized: "Curves arrive as files")))
+            return AnyView(CalloutCard(color: .red, title: String(localized: "Record first"),
+                                       detail: String(localized: "Choose the piece after playing")))
         default:
-            return nil
+            return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Device to device"),
+                                       detail: String(localized: "No account, no server")))
         }
+    }
+}
+
+/// Sample comparison: a student's take against the teacher's model, from the demo data.
+@MainActor
+struct Demo {
+    let piece: Piece
+    let model: Take
+    let take: Take
+    let report: TimingReport
+    let focus: ExpressiveMark?
+    let recurrence: (counts: [String: Int], takes: Int)
+
+    init?(library: Library) {
+        guard let p = library.piece("chopin-op64-1"), let m = library.model(for: p),
+              let t = library.take("demo-own"), let r = TakeComparison.report(t, against: m) else { return nil }
+        piece = p; model = m; take = t; report = r
+        focus = r.expressions.filter { $0.kind == .tame }.max { $0.amount < $1.amount } ?? r.expressions.first
+        recurrence = TakeComparison.recurrence(of: r, take: t, target: m, others: library.takes(for: p))
+    }
+
+    func place(_ e: ExpressiveMark) -> String {
+        if let l = report.segments.first(where: { $0.index == e.fromSegment })?.label { return String(localized: "m. \(l)") }
+        return timeLabel(e.start)
+    }
+
+    /// The report cut to `beats` beats around the focus, so the ladder fits the screen.
+    func window(beats: Int) -> TimingReport {
+        guard let f = focus, let c = report.segments.firstIndex(where: { $0.index == f.fromSegment }) else { return report }
+        let lo = max(0, c - beats / 3), hi = min(report.segments.count - 1, lo + beats - 1)
+        var r = report
+        r.segments = Array(report.segments[lo...hi])
+        let a = r.segments.first!.index, b = r.segments.last!.index
+        r.expressions = report.expressions.filter { $0.fromSegment >= a && $0.toSegment <= b }
+        return r
     }
 }
 
@@ -131,7 +159,9 @@ struct DeviceFrame<Content: View>: View {
     var pad: Bool = false
     @ViewBuilder var content: Content
 
-    static func inner(pad: Bool) -> CGSize { pad ? CGSize(width: 820, height: 1180) : CGSize(width: 393, height: 852) }
+    /// The iPad screen is laid out at a smaller point size than a real 13-inch iPad (same 820:1180 shape), so the
+    /// app's text and charts read large on the page instead of leaving most of the screen empty.
+    static func inner(pad: Bool) -> CGSize { pad ? CGSize(width: 560, height: 806) : CGSize(width: 393, height: 852) }
     static func bezel(_ width: CGFloat, pad: Bool) -> CGFloat { width * (pad ? 0.022 : 0.035) }
     static func height(forWidth width: CGFloat, pad: Bool) -> CGFloat {
         let i = inner(pad: pad), b = bezel(width, pad: pad)
@@ -159,26 +189,12 @@ struct DeviceFrame<Content: View>: View {
     }
 }
 
-/// Sample data used only for screenshots.
-enum MarketingData {
-    static let distribution: Distribution? = {
-        guard let url = Bundle.main.url(forResource: "demo-distribution", withExtension: "json", subdirectory: "Catalog") ??
-                Bundle.main.url(forResource: "demo-distribution", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(Distribution.self, from: data)
-    }()
-}
-
 /// The app screen shown inside the frame.
-struct PhoneScreen: View {
+struct DemoScreen: View {
     let scene: Int
-    let piece: Piece?
     var pad: Bool = false
     @EnvironmentObject var library: Library
-    @State private var selection: Double?
-
-    /// iPad screens have room for a taller chart and list.
-    var block: CGFloat { pad ? 380 : 230 }
+    @State private var selected: Int?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -207,172 +223,125 @@ struct PhoneScreen: View {
                 }
                 .frame(height: 37).padding(.horizontal, 12).padding(.top, 11).padding(.bottom, 6)
             }
-            if let p = piece {
-                content(p)
+            if let d = Demo(library: library) {
+                switch scene {
+                case 4: homeScreen
+                case 5: lessonScreen(d)
+                default: pieceScreen(d)
+                }
             }
             Spacer(minLength: 0)
         }
     }
 
-    @ViewBuilder func content(_ p: Piece) -> some View {
-        let own = library.performances(for: p).filter { $0.student == nil }
-        let refs = library.references(for: p)
-        let records = Array(own.prefix(1)) + refs
-        switch scene {
-        case 4:
-            classScreen(p, refs: refs)
-        case 5:
-            shareScreen(p, own: own.first, ref: refs.first)
-        default:
-            VStack(alignment: .leading, spacing: 12) {
-                Text(p.displayTitle).font(.system(size: 22, weight: .bold)).padding(.horizontal, 18)
-                Text(p.composer).font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 18)
-                card {
-                    chart(records: records, primary: own.first, against: refs.first, band: scene == 3)
-                        .frame(height: block)
-                }
-                if scene == 3, let d = MarketingData.distribution, let o = own.first {
-                    List { DistributionSection(distribution: d, curve: o.curve) }
-                        .scrollDisabled(true)
-                        .frame(height: block)
-                } else if scene == 2, let o = own.first, let r = refs.first {
-                    listen(o, r)
-                } else if let o = own.first, let r = refs.first {
-                    insights(o, r)
-                }
-            }
-        }
-    }
-
     func card<C: View>(@ViewBuilder _ c: () -> C) -> some View {
         c().padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
             .padding(.horizontal, 14)
     }
 
-    func chart(records: [PerformanceRecord], primary: PerformanceRecord?, against: PerformanceRecord?, band: Bool) -> some View {
-        let series = records.enumerated().map { i, r in
-            CurveSeries(id: r.id, name: r.student ?? r.label, color: r.id == primary?.id ? .accentColor : CurveBuilder.palette[i % CurveBuilder.palette.count],
-                        points: CurveBuilder.points(CurveBuilder.values(r.curve, metric: .tempo, smooth: true, strength: 2)), isPrimary: r.id == primary?.id)
-        }
-        let devs = (primary != nil && against != nil) ? Compare.deviations(primary!.curve, against: against!.curve).filter { $0.kind == .rushed || $0.kind == .heldBack } : []
-        let b = band ? MarketingData.distribution.map { CurveBuilder.band($0, metric: .tempo) } ?? [] : []
-        return VStack(alignment: .leading, spacing: 8) {
-            Text("Tempo").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            CurveChart(series: series.sorted { !$0.isPrimary && $1.isPrimary }, band: b, deviations: devs, metric: .tempo,
-                       measureLabels: measureLabels(records.map(\.curve)), playhead: nil, compact: true, selection: $selection)
-            HStack(spacing: 10) {
-                ForEach(series) { s in
-                    HStack(spacing: 4) {
-                        Circle().fill(s.color).frame(width: 7, height: 7)
-                        Text(s.name).font(.caption2)
-                    }
-                }
-            }
-        }
-    }
-
-    func insights(_ o: PerformanceRecord, _ r: PerformanceRecord) -> some View {
-        let devs = Compare.deviations(o.curve, against: r.curve).filter { $0.kind == .rushed || $0.kind == .heldBack }.prefix(2)
-        return VStack(alignment: .leading, spacing: 10) {
-            Text("Where it rushed or held back").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 18)
-            VStack(spacing: 0) {
-                ForEach(Array(devs.enumerated()), id: \.offset) { i, d in
-                    HStack {
-                        RoundedRectangle(cornerRadius: 2).fill(DeviationStyle.color(d.kind)).frame(width: 4, height: 26)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(DeviationStyle.title(d.kind)).font(.subheadline.weight(.semibold))
-                            Text(spanLabel(d.fromBeat, d.toBeat, in: o.curve)).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Text(DeviationStyle.amount(d)).font(.body.monospacedDigit())
-                    }
-                    .padding(.vertical, 8).padding(.horizontal, 14)
-                    if i < devs.count - 1 { Divider().padding(.leading, 14) }
-                }
-            }
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-            .padding(.horizontal, 14)
-        }
-    }
-
-    /// Scene 2: a beat selected in the chart, with both recordings ready to play from that bar.
-    func listen(_ o: PerformanceRecord, _ r: PerformanceRecord) -> some View {
-        let dev = Compare.deviations(o.curve, against: r.curve).first { $0.kind == .heldBack || $0.kind == .rushed }
-        let beat = dev.map { ($0.fromBeat + $0.toBeat) / 2 } ?? o.curve.beats.count / 2
-        let b = o.curve.beats.first { $0.index == beat }
-        return VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: b.map { "m. \($0.measure) · \($0.beat)" } ?? "").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
-                .padding(.horizontal, 18)
-            VStack(spacing: 0) {
-                ForEach(Array([o, r].enumerated()), id: \.offset) { i, rec in
-                    HStack(spacing: 12) {
-                        Image(systemName: i == 0 ? "speaker.wave.2.fill" : "play.fill")
-                            .font(.subheadline).foregroundStyle(i == 0 ? Color.accentColor : CurveBuilder.palette[1])
-                            .frame(width: 22)
-                        Text(rec.label).font(.subheadline.weight(.semibold))
-                        Spacer()
-                        let v = rec.curve.beats.first { $0.index == beat }?.bpm
-                        Text(verbatim: v.map { String(format: "%.0f BPM", $0) } ?? "").font(.body.monospacedDigit())
-                    }
-                    .padding(.vertical, 11).padding(.horizontal, 14)
-                    if i == 0 { Divider().padding(.leading, 48) }
-                }
-            }
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-            .padding(.horizontal, 14)
-        }
-        .onAppear { selection = Double(beat) }
-    }
-
-    func classScreen(_ p: Piece, refs: [PerformanceRecord]) -> some View {
-        let students = library.performances.filter { $0.student != nil && $0.pieceID == p.id }
+    func pieceScreen(_ d: Demo) -> some View {
+        let r = d.window(beats: 26)
         return VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "Thursday lessons")).font(.system(size: 22, weight: .bold)).padding(.horizontal, 18)
+            Text(d.piece.displayTitle).font(.system(size: 22, weight: .bold)).padding(.horizontal, 18)
+            Text("Compared with \(d.model.displayName)").font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 18)
             card {
-                chart(records: Array(students.prefix(2)) + Array(refs.prefix(1)), primary: students.first, against: refs.first, band: false)
-                    .frame(height: block)
-            }
-            VStack(spacing: 0) {
-                ForEach(Array(students.enumerated()), id: \.offset) { i, r in
-                    HStack {
-                        Image(systemName: "person.crop.circle").font(.title2).foregroundStyle(.secondary)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(r.student ?? "").font(.subheadline.weight(.semibold))
-                            Text(verbatim: "\(Int(r.curve.medianBPM)) BPM").font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-                    }
-                    .padding(.vertical, 9).padding(.horizontal, 14)
-                    if i < students.count - 1 { Divider().padding(.leading, 50) }
+                VStack(alignment: .leading, spacing: 10) {
+                    ReportSummary(report: d.report, targetName: d.model.displayName)
+                    TimingLadder(report: r, modelNotes: scene == 2 ? d.model.lessonNotes : [], takeNotes: [],
+                                 topLabel: String(localized: "Model"), bottomLabel: String(localized: "This take"), selected: $selected)
                 }
             }
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-            .padding(.horizontal, 14)
+            if scene == 2 {
+                card {
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(d.model.lessonNotes) { n in
+                            HStack(alignment: .firstTextBaseline) {
+                                Image(systemName: "text.bubble.fill").foregroundStyle(Color.accentColor)
+                                Text(n.text).font(.subheadline)
+                                Spacer()
+                                Text(timeLabel(n.time)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            } else {
+                card {
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(Array(d.report.expressions.sorted { $0.amount > $1.amount }.prefix(scene == 3 ? 4 : 3))) { e in
+                            MarkRow(mark: e, basis: d.report.basis, place: d.place(e),
+                                    recurrence: scene == 3 ? (d.recurrence.counts[e.id] ?? 0, d.recurrence.takes) : nil)
+                        }
+                    }
+                }
+            }
+        }
+        .onAppear {
+            if scene == 1, let f = d.focus { selected = r.segments.firstIndex { $0.index == f.fromSegment } }
         }
     }
 
-    @ViewBuilder func shareScreen(_ p: Piece, own: PerformanceRecord?, ref: PerformanceRecord?) -> some View {
-        if let o = own {
-            let devs = ref.map { Compare.deviations(o.curve, against: $0.curve).filter { $0.kind == .rushed || $0.kind == .heldBack } } ?? []
-            let data = CardData.make(piece: p, primary: o, other: ref, deviations: devs)
-            VStack(spacing: 18) {
-                Text("Share").font(.headline).padding(.top, 8)
-                ShareCardView(data: data, size: CGSize(width: 360, height: 450))
-                    .scaleEffect(0.95)
-                    .frame(width: 342, height: 428)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
-                Label("Share image", systemImage: "photo")
-                    .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 12)).foregroundStyle(.white)
-                    .padding(.horizontal, 24)
-                Label("Make a 20-second video", systemImage: "video.badge.plus")
-                    .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 24)
+    var homeScreen: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Agogik").font(.system(size: 32, weight: .bold)).padding(.horizontal, 18)
+            card {
+                HStack(spacing: 14) {
+                    ZStack {
+                        Circle().fill(Color.red).frame(width: 44, height: 44)
+                        Image(systemName: "mic.fill").foregroundStyle(.white)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Record").font(.headline)
+                        Text("Choose the piece after playing").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
             }
+            Text("Pieces").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 28)
+            card {
+                VStack(spacing: 0) {
+                    ForEach(Array(library.recentPieces.prefix(4).enumerated()), id: \.offset) { i, p in
+                        HStack(spacing: 12) {
+                            Image(systemName: p.instrument.symbol).foregroundStyle(.secondary).frame(width: 24)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(p.displayTitle).font(.body)
+                                HStack(spacing: 6) {
+                                    Text(p.instrument.title)
+                                    Text("·")
+                                    Text(p.hasScore ? "With a score" : "No score")
+                                    if library.model(for: p) != nil { Image(systemName: "star.fill").foregroundStyle(.orange) }
+                                }
+                                .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                        }
+                        .padding(.vertical, 9)
+                        if i < min(4, library.recentPieces.count) - 1 { Divider().padding(.leading, 36) }
+                    }
+                }
+            }
+        }
+    }
+
+    func lessonScreen(_ d: Demo) -> some View {
+        VStack(spacing: 18) {
+            Text(d.piece.displayTitle).font(.system(size: 22, weight: .bold)).padding(.top, 6)
+            card {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label(d.model.displayName, systemImage: "star.fill").foregroundStyle(.primary)
+                    ForEach(d.model.lessonNotes) { n in
+                        Label(n.text, systemImage: "text.bubble").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Image(systemName: "doc.richtext").font(.system(size: 44)).foregroundStyle(Color.accentColor).padding(.top, 8)
+            Text("Send it with AirDrop, Messages, LINE or Mail. Opening it in Agogik adds the recordings and the notes. Nothing goes through a server.")
+                .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.horizontal, 30)
+            Label("Send", systemImage: "square.and.arrow.up")
+                .frame(maxWidth: .infinity).padding(.vertical, 13)
+                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 12)).foregroundStyle(.white)
+                .padding(.horizontal, 24)
         }
     }
 }

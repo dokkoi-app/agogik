@@ -1,6 +1,6 @@
 import Foundation
 
-public let agogikEngineVersion = "agogik-core 1.0.0"
+public let agogikEngineVersion = "agogik-core 2.0.0"
 
 /// One beat of a measured performance.
 public struct BeatMeasurement: Codable, Hashable, Sendable {

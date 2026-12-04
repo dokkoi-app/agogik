@@ -31,8 +31,11 @@ Agogik（アゴーギク） · Sazame Works
 **共有を取り下げたい**
 曲の画面で演奏を長押しして「分布から取り下げる」を選ぶか、設定の「共有した曲線をすべて取り下げる」を使います。
 
+**先生の見本と比べたい**
+先生から届いたレッスンのファイル（.agogik）を開くと、見本とメモが曲に追加されます。その曲の画面で「録音する」を押して弾くと、すぐ見本と重ねて表示されます。
+
 **先生に練習を送りたい**
-先生から届いた招待リンクを開くとクラスに入れます。曲の画面で演奏を長押しし、「（クラス名）に送る」を選ぶと、曲線のファイルをメッセージや LINE などで送れます。
+曲の画面で録音を長押しし、「見本と一緒に送る」を選ぶと、レッスンのファイルを AirDrop・メッセージ・LINE・メールで送れます。サーバーは通りません。
 
 **曲線を表計算ソフトで使いたい**
 演奏を長押しして「CSV を書き出す」を選びます。列の意味は[データの形](DATA_FORMAT.md)にあります。
@@ -75,9 +78,13 @@ dataset (CC BY 4.0). Copies of a published release made by others cannot be reca
 **How do I withdraw a shared curve?**
 Touch and hold the performance on the piece's screen and choose "Withdraw from the distribution", or use "Withdraw all shared curves" in Settings.
 
+**How do I compare with my teacher's model?**
+Open the lesson file (.agogik) your teacher sent: the model and the notes are added to the piece. Tap "Record a take" on the piece's
+screen and play; the take appears lined up with the model right away.
+
 **How do I send my practice to my teacher?**
-Open the invitation link from your teacher to join the class. Then touch and hold a performance on the piece's screen and
-choose "Send to" followed by the class name to send the curve file through Messages, LINE or any other app.
+Touch and hold the recording on the piece's screen and choose "Send with the model" to send a lesson file through AirDrop, Messages, LINE
+or Mail. Nothing goes through a server.
 
 **Can I use the curves in a spreadsheet?**
 Touch and hold a performance and choose "Export CSV". The columns are described in the [data format](DATA_FORMAT.md).

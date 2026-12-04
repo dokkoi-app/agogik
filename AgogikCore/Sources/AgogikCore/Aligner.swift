@@ -31,11 +31,15 @@ struct ScoreClock {
 enum ScoreFeatures {
     static let harmonics: [(offset: Int, weight: Float)] = [(0, 1), (12, 0.55), (19, 0.35), (24, 0.25), (28, 0.18), (31, 0.12)]
 
-    static func make(_ score: Score, from q0: Double, to q1: Double, framesPerQuarter fpq: Double, shift: Int = 0) -> FeatureSequence {
-        make(score, from: q0, to: q1, frame: ScoreClock(score: score, q0: q0, q1: q1, scale: fpq, uniform: true), shift: shift)
+    static func make(_ score: Score, from q0: Double, to q1: Double, framesPerQuarter fpq: Double, shift: Int = 0,
+                     instrument: Instrument = .piano) -> FeatureSequence {
+        make(score, from: q0, to: q1, frame: ScoreClock(score: score, q0: q0, q1: q1, scale: fpq, uniform: true), shift: shift,
+             instrument: instrument)
     }
 
-    static func make(_ score: Score, from q0: Double, to q1: Double, frame clock: ScoreClock, shift: Int = 0) -> FeatureSequence {
+    static func make(_ score: Score, from q0: Double, to q1: Double, frame clock: ScoreClock, shift: Int = 0,
+                     instrument: Instrument = .piano) -> FeatureSequence {
+        let harmonics = instrument.harmonics
         let k = max(1, Int(ceil(clock.frame(q1))))
         var c = [[Float]](repeating: [Float](repeating: 0, count: 12), count: k)
         var o = [[Float]](repeating: [Float](repeating: 0, count: 12), count: k)
@@ -47,7 +51,8 @@ enum ScoreFeatures {
             let fpq = Double(k1 - k0) / max(1e-6, n.duration)
             for f in k0..<k1 {
                 let age = n.duration > 0 ? Double(f - k0) / fpq : 0   // quarters since onset
-                let decay = Float(max(0.3, exp(-age / 2.0)))
+                // a piano note dies away; a bowed note keeps its level while the bow moves
+                let decay: Float = instrument.sustains ? 1 : Float(max(0.3, exp(-age / 2.0)))
                 for h in harmonics {
                     c[f][((p + h.offset) % 12 + 12) % 12] += h.weight * decay
                     let b = p + h.offset - 21
@@ -93,12 +98,16 @@ public struct AlignmentOptions: Sendable {
     public var toBeat: Int?
     /// Allow the recording to stop before the end of the selected range.
     public var allowPartial: Bool
+    /// The instrument that plays the score: shapes the expected sound (decay, partials) and the onset search.
+    public var instrument: Instrument
 
-    public init(repeats: RepeatMode? = nil, fromBeat: Int? = nil, toBeat: Int? = nil, allowPartial: Bool = true) {
+    public init(repeats: RepeatMode? = nil, fromBeat: Int? = nil, toBeat: Int? = nil, allowPartial: Bool = true,
+                instrument: Instrument = .piano) {
         self.repeats = repeats
         self.fromBeat = fromBeat
         self.toBeat = toBeat
         self.allowPartial = allowPartial
+        self.instrument = instrument
     }
 }
 
@@ -143,6 +152,9 @@ public enum Aligner {
     nonisolated(unsafe) public static var refineBias: Double = -0.007
     nonisolated(unsafe) public static var refineSigma: Double = 0.05
     nonisolated(unsafe) public static var refineEnabled = true
+    /// Violin onset refinement: offset (s) and required strength; calibrated on the violin development split.
+    nonisolated(unsafe) public static var violinRefineBias: Double = -0.025
+    nonisolated(unsafe) public static var violinMinOnsetStrength: Double = 2.5
     /// Seconds of unrelated sound allowed before the first and after the last note.
     nonisolated(unsafe) public static var slackSeconds: Double = 3
     /// Optional longer allowance after the last note (e.g. a second piece on the same disc side).
@@ -193,13 +205,13 @@ public enum Aligner {
             guard q1 > q0 else { continue }
             let clock = ScoreClock.fitted(sc, q0: q0, q1: q1, frames: audio.count)
             if mi == 0 { shift = detectTransposition(sc, q0: q0, q1: q1, clock: clock, audio: audio) }
-            let seq = ScoreFeatures.make(sc, from: q0, to: q1, frame: clock, shift: shift)
+            let seq = ScoreFeatures.make(sc, from: q0, to: q1, frame: clock, shift: shift, instrument: options.instrument)
             let closed = DTW.multiscale(seq, audio, openEnd: false, slack: slack, endSlack: endSlack)
             var cand = Candidate(score: sc, q0: q0, q1: q1, clock: clock, path: closed, partial: false, shift: shift)
             if options.allowPartial {
                 // Assume the notated tempo (nominal seconds) and let the end move freely.
                 let openClock = ScoreClock(score: sc, q0: q0, q1: q1, scale: rate)
-                let seqOpen = ScoreFeatures.make(sc, from: q0, to: q1, frame: openClock, shift: shift)
+                let seqOpen = ScoreFeatures.make(sc, from: q0, to: q1, frame: openClock, shift: shift, instrument: options.instrument)
                 let open = DTW.multiscale(seqOpen, audio, openEnd: true, minEndFraction: 0.05, slack: slack)
                 if let endRow = open.cells.last?.0 {
                     // position reached: first beat whose frame exceeds the end row
@@ -210,7 +222,7 @@ public enum Aligner {
                         let sub = full.restricted(fromBeat: sc.beats.first!.index, toBeat: max(sc.beats.first!.index, sc.beats[lastBeat].index))
                         let sq1 = sub.endPosition
                         let sclock = ScoreClock.fitted(sub, q0: q0, q1: sq1, frames: audio.count)
-                        let sseq = ScoreFeatures.make(sub, from: q0, to: sq1, frame: sclock, shift: shift)
+                        let sseq = ScoreFeatures.make(sub, from: q0, to: sq1, frame: sclock, shift: shift, instrument: options.instrument)
                         let spath = DTW.multiscale(sseq, audio, openEnd: false, slack: slack, endSlack: endSlack)
                         if spath.selectionScore < closed.selectionScore {
                             cand = Candidate(score: sub, q0: q0, q1: sq1, clock: sclock, path: spath, partial: true, shift: shift)
@@ -248,7 +260,8 @@ public enum Aligner {
         }
         if refineEnabled {
             OnsetRefiner.refine(&onsets, groups: groups, features: features, shift: c.shift,
-                                sigma: refineSigma, bias: refineBias)
+                                sigma: refineSigma, bias: options.instrument == .piano ? refineBias : options.instrument.onsetBias,
+                                partials: options.instrument.partials, minStrength: options.instrument.minOnsetStrength)
         }
         let refinedFraction = onsets.isEmpty ? 0 : Double(onsets.filter { $0.refined }.count) / Double(onsets.count)
 
@@ -320,7 +333,8 @@ enum OnsetRefiner {
     static let partials: [(offset: Int, weight: Float)] = [(0, 1), (12, 0.8), (19, 0.6), (24, 0.5), (28, 0.4), (31, 0.3)]
 
     static func refine(_ onsets: inout [OnsetEstimate], groups: [(position: Double, pitches: [Int])],
-                       features: AudioFeatures, shift: Int, sigma: Double, bias: Double) {
+                       features: AudioFeatures, shift: Int, sigma: Double, bias: Double,
+                       partials: [(offset: Int, weight: Float)] = OnsetRefiner.partials, minStrength: Double = 3) {
         let rate = AnalysisConfig.onsetRate
         let half = Int((0.12 * rate).rounded())
         let lag = 2
@@ -362,7 +376,7 @@ enum OnsetRefiner {
             let peak = s[bestF - f0]
             let strength = Double(peak / (median + 1e-9 * (sorted.last ?? 1) + 1e-12))
             onsets[gi].strength = strength
-            if strength >= 3 {
+            if strength >= minStrength {
                 // parabolic interpolation around the peak
                 var delta = 0.0
                 if bestF > f0 && bestF < f1 {

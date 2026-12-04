@@ -2,42 +2,82 @@ import SwiftUI
 import UniformTypeIdentifiers
 import AgogikCore
 
-struct LibraryView: View {
+/// Home: record right away, then the pieces.
+struct HomeView: View {
     @EnvironmentObject var library: Library
+    @EnvironmentObject var analysis: AnalysisService
+    @EnvironmentObject var share: ShareService
+    @Binding var path: [String]
+    @State private var showRecorder = false
+    @State private var showNewPiece = false
     @State private var showImporter = false
     @State private var errorMessage: String?
-    @State private var path: [Piece] = []
+    @State private var infoMessage: String?
 
-    var bundled: [Piece] { library.pieces.filter(\.isBundled) }
-    var imported: [Piece] { library.pieces.filter { !$0.isBundled } }
+    var bundled: [Piece] { library.pieces.filter { $0.isBundled && !library.recentPieces.contains($0) } }
 
     var body: some View {
         NavigationStack(path: $path) {
             List {
                 Section {
-                    ForEach(bundled) { p in link(p) }
-                } header: {
-                    Text("Pieces")
-                } footer: {
-                    Text("Public-domain scores. Pieces with a historical recording can be compared with it right away.")
+                    Button { showRecorder = true } label: {
+                        HStack(spacing: 14) {
+                            ZStack {
+                                Circle().fill(Color.red).frame(width: 44, height: 44)
+                                Image(systemName: "mic.fill").foregroundStyle(.white)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Record").font(.headline).foregroundStyle(.primary)
+                                Text("Choose the piece after playing").font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 6)
+                    }
+                }
+                if !library.recentPieces.isEmpty {
+                    Section("Pieces") {
+                        ForEach(library.recentPieces) { p in link(p) }
+                            .onDelete { idx in
+                                let list = library.recentPieces
+                                idx.map { list[$0] }.filter { !$0.isBundled }.forEach { library.deletePiece($0) }
+                            }
+                    }
                 }
                 Section {
-                    ForEach(imported) { p in link(p) }
-                        .onDelete { idx in idx.map { imported[$0] }.forEach(library.deletePiece) }
-                    Button { showImporter = true } label: { Label("Import a MusicXML score", systemImage: "doc.badge.plus") }
+                    ForEach(bundled) { p in link(p) }
                 } header: {
-                    Text("Your scores")
+                    Text("Scores included")
                 } footer: {
-                    Text("Export MusicXML (.musicxml or .mxl) from MuseScore, Finale, Sibelius or Dorico. The score gives Agogik every beat's position, so it does not have to guess the beat from the sound.")
+                    Text("Public-domain piano scores. With a score, each take is also measured beat by beat on its own.")
                 }
             }
             .navigationTitle("Agogik")
-            .navigationDestination(for: Piece.self) { p in PieceView(piece: p) }
-            .fileImporter(isPresented: $showImporter, allowedContentTypes: [.xml, .data]) { result in
+            .navigationDestination(for: String.self) { id in PieceView(pieceID: id) }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Button { showNewPiece = true } label: { Label("New piece", systemImage: "music.note.list") }
+                        Button { showImporter = true } label: { Label("Import a MusicXML score", systemImage: "doc.badge.plus") }
+                    } label: { Image(systemName: "plus") }
+                }
+            }
+            .sheet(isPresented: $showRecorder) {
+                RecordSheet(piece: nil) { file, piece, role, performer, options in
+                    path = [piece.id]
+                    Task { await measure(file: file, piece: piece, role: role, performer: performer, options: options) }
+                }
+            }
+            .sheet(isPresented: $showNewPiece) {
+                NewPieceSheet { title, instrument in
+                    let p = library.createPiece(title: title, instrument: instrument)
+                    path = [p.id]
+                }
+            }
+            .fileImporter(isPresented: $showImporter, allowedContentTypes: [UTType(filenameExtension: "musicxml") ?? .xml, UTType(filenameExtension: "mxl") ?? .data, .xml]) { result in
                 guard case .success(let url) = result else { return }
                 do {
                     let p = try library.importScore(from: url)
-                    path.append(p)
+                    path = [p.id]
                 } catch {
                     errorMessage = error.localizedDescription
                 }
@@ -45,28 +85,84 @@ struct LibraryView: View {
             .alert("Could not open the score", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: { Text(errorMessage ?? "") }
+            .alert("Agogik", isPresented: Binding(get: { infoMessage != nil }, set: { if !$0 { infoMessage = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(infoMessage ?? "") }
+            .overlay {
+                if analysis.isRunning { AnalysisOverlay(progress: analysis.progress, hasScore: false) }
+            }
+        }
+    }
+
+    func measure(file: String, piece: Piece, role: TakeRole, performer: String?, options: AgogikCore.AlignmentOptions) async {
+        do {
+            let (_, warning) = try await TakeComparison.newTake(file: file, piece: piece, role: role, performer: performer, options: options,
+                                                            library: library, analysis: analysis)
+            if let w = warning { infoMessage = w }
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 
     func link(_ p: Piece) -> some View {
-        NavigationLink(value: p) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(p.displayTitle)
-                HStack(spacing: 6) {
-                    Text(p.composer)
-                    if !p.references.isEmpty {
-                        Text("·")
-                        Text(p.references.map { "\($0.performer) \($0.year)" }.joined(separator: ", "))
+        NavigationLink(value: p.id) {
+            HStack(spacing: 12) {
+                Image(systemName: p.instrument.symbol).foregroundStyle(.secondary).frame(width: 24)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(p.displayTitle)
+                    HStack(spacing: 6) {
+                        if !p.composer.isEmpty { Text(p.composer) }
+                        let n = library.takes(for: p).count
+                        if n > 0 {
+                            if !p.composer.isEmpty { Text("·") }
+                            Text("\(n) recordings")
+                        }
+                        if library.model(for: p) != nil {
+                            Text("·")
+                            Image(systemName: "star.fill").foregroundStyle(.orange)
+                        }
                     }
-                    let n = library.performances(for: p).count
-                    if n > 0 {
-                        Text("·")
-                        Text("\(n) recorded")
-                    }
+                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
-                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
         }
+    }
+}
+
+/// A piece without a score: its takes are measured against a model recording.
+struct NewPieceSheet: View {
+    var onCreate: (String, Instrument) -> Void
+    @State private var title = ""
+    @State private var instrument: Instrument = .piano
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Title", text: $title)
+                    Picker("Instrument", selection: $instrument) {
+                        ForEach(Instrument.allCases) { i in Text(i.title).tag(i) }
+                    }
+                    .pickerStyle(.segmented)
+                } footer: {
+                    Text("No score needed. Record the model first, then the takes; a MusicXML score can be added later.")
+                }
+            }
+            .navigationTitle("New piece")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Create") {
+                        onCreate(title, instrument)
+                        dismiss()
+                    }
+                    .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+        }
+        .presentationDetents([.medium])
     }
 }
 
@@ -76,10 +172,18 @@ struct SettingsView: View {
     @State private var showConsent = false
     @State private var withdrawing = false
     @State private var withdrawnCount: Int?
+    @AppStorage(LessonFile.myNameKey) private var myName = ""
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    TextField("Name", text: $myName)
+                } header: {
+                    Text("Lessons")
+                } footer: {
+                    Text("Shown on the recordings and notes you send to a teacher or a student. Lesson files go directly from device to device (AirDrop, Messages, Mail), never through a server.")
+                }
                 Section {
                     Toggle("Share new performances", isOn: Binding(get: { share.shareByDefault }, set: { v in
                         if v && !share.consentGiven { showConsent = true } else { share.shareByDefault = v }
@@ -95,7 +199,7 @@ struct SettingsView: View {
                     } label: {
                         if withdrawing { ProgressView() } else { Text("Withdraw all shared curves") }
                     }
-                    .disabled(library.performances.allSatisfy { $0.shared == nil })
+                    .disabled(library.takes.allSatisfy { $0.shared == nil })
                 } header: {
                     Text("Sharing")
                 } footer: {
@@ -137,7 +241,7 @@ struct SettingsView: View {
 
     /// Applies the open-dataset choice to curves that are already shared.
     func applyDataset(_ on: Bool) async {
-        for r in library.performances where r.shared != nil {
+        for r in library.takes where r.shared != nil {
             if let s = r.shared, s.inDataset != on, await share.setDataset(s, on) {
                 var x = r
                 x.shared?.inDataset = on
@@ -149,7 +253,7 @@ struct SettingsView: View {
     func withdrawAll() async {
         withdrawing = true
         var n = 0
-        for r in library.performances where r.shared != nil {
+        for r in library.takes where r.shared != nil {
             if let s = r.shared, await share.unshare(s) {
                 var x = r
                 x.shared = nil

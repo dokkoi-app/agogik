@@ -1,18 +1,21 @@
 # Agogik
 
-**Measure the breath of a piano performance.** Agogik matches a recording with its score and measures tempo and dynamics
-beat by beat, on the device. Overlay your playing on Rachmaninoff's and Cortot's public-domain recordings, see where you
-rushed and where you took time, and see where your interpretation lies among everyone who has played the piece.
+**Make the timing of a performance visible, for lessons.** Agogik lines up a student's take with the teacher's model recording, without a
+score, and names what a teacher puts into words: held back (ため), lengthened (伸ばし), pause (間), moving ahead (勢い). Notes the teacher
+leaves on the model show on every take; model and notes travel to the student as a file. Piano and violin. With a score (MusicXML), each
+take is also measured beat by beat on its own; public-domain recordings by Rachmaninoff and Cortot are included.
 
-ピアノ演奏の「ゆらぎ」を測る iPhone・iPad アプリです。録音を楽譜と照らし合わせ、拍ごとのテンポと強弱を端末の中で測ります。
+レッスンで言葉にしていた表現（ため・伸ばし・間・勢い）を、録音から目に見える形にする iPhone・iPad アプリです。先生の見本と生徒の演奏を、楽譜なしで照らし合わせます。ピアノとバイオリンに対応。
 
 | | |
 |---|---|
-| Beat-time accuracy | median **8.3 ms**, 87.4 % within 50 ms on 115 real piano recordings ([details](docs/ACCURACY.md)) |
+| Recording to recording (no score) | piano, two different pianists: median **10.3 ms**, 90.6 % within 50 ms (17,766 beats) ([details](docs/ACCURACY.md#version-2-without-a-score-and-the-violin)) |
+| Score to recording | piano: median **8.3 ms**, 87.4 % within 50 ms (115 recordings); violin: median 20.9 ms, 74.4 % within 50 ms (30 recordings) |
+| Named expressions | definitions and thresholds: [docs/EXPRESSIONS.md](docs/EXPRESSIONS.md) |
 | Paper | [paper/agogik.pdf](paper/agogik.pdf) (source in [paper/](paper/)) |
 | Data format | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) |
 | Open dataset | beat-level curves contributed by users (separate opt-in) and historical recordings, CC BY 4.0, versioned releases ([dataset/](dataset/)) |
-| Privacy | recordings never leave the device; sharing is opt-in ([docs/PRIVACY.md](docs/PRIVACY.md)) |
+| Privacy | recordings stay on the device unless the user sends a lesson file to someone; sharing curves is opt-in ([docs/PRIVACY.md](docs/PRIVACY.md)) |
 | Conservatories and music schools | [docs/FOR_INSTITUTIONS.md](docs/FOR_INSTITUTIONS.md) |
 
 ![tempo example](docs/images/tempo_example.png)
@@ -34,7 +37,7 @@ rushed and where you took time, and see where your interpretation lies among eve
 | `AgogikCore/` | Swift package: MusicXML/MXL parser, audio features, multiscale DTW alignment, onset refinement, curves, comparison. Runs on iOS, macOS and Linux. Includes the `agogik` command-line tool. |
 | `Agogik/`, `Agogik.xcodeproj` | The iOS app (SwiftUI, Swift Charts). |
 | `worker/` | Cloudflare Worker + D1: opt-in curve sharing, per-beat distributions, public growth page and dataset export. |
-| `research/eval/` | Evaluation on ASAP + MAESTRO, ablations, simulated phone recordings, confidence calibration, report. |
+| `research/eval/` | Evaluation on ASAP + MAESTRO (score and recording-to-recording), KRAISLER (violin), ablations, simulated phone recordings, confidence calibration, report. |
 | `research/references/` | Building the bundled scores (PDMX) and historical reference curves (Great 78 Project). |
 | `dataset/` | Reference curves and dataset releases. |
 | `paper/` | Technical report (LaTeX; `paper/arxiv.sh` builds the PDF and the arXiv source bundle). |
@@ -49,6 +52,10 @@ swift build -c release
 .build/release/agogik csv curve.json [more.json ...] > curves.csv
 swift test
 ```
+
+`compare --model a.wav --take b.wav [--instrument piano|violin] --out map.json --report report.json` lines up two recordings
+without a score and writes the time map and the named expressions. `profile --audio a.wav` lists onsets and pauses.
+`analyze` also takes `--instrument violin`.
 
 `analyze` expects mono or stereo WAV; any sample rate is resampled to 22.05 kHz. Options: `--repeats unfold|none`
 (default: chosen automatically), `--from`/`--to` (beat range), `--source self|reference|imported`, `--performer`, `--year`,

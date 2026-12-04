@@ -21,7 +21,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Agogik curve</string>
+			<string>Agogik lesson</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -38,7 +38,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>com.agogik.Agogik.submission</string>
 			<key>UTTypeDescription</key>
-			<string>Agogik curve</string>
+			<string>Agogik lesson</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.json</string>

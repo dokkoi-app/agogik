@@ -12,7 +12,6 @@ struct AgogikApp: App {
 
     @StateObject private var library = Library(demo: AgogikApp.screenshotScene != nil)
     @StateObject private var share = ShareService()
-    @StateObject private var classes = ClassStore()
     @StateObject private var analysis = AnalysisService()
 
     var body: some Scene {
@@ -26,7 +25,6 @@ struct AgogikApp: App {
             }
             .environmentObject(library)
             .environmentObject(share)
-            .environmentObject(classes)
             .environmentObject(analysis)
         }
     }
@@ -34,21 +32,18 @@ struct AgogikApp: App {
 
 struct RootView: View {
     @EnvironmentObject var library: Library
-    @EnvironmentObject var classes: ClassStore
     @State private var tab = 0
+    @State private var path: [String] = []
     @State private var message: String?
 
     var body: some View {
         TabView(selection: $tab) {
-            LibraryView()
+            HomeView(path: $path)
                 .tabItem { Label("Pieces", systemImage: "music.note.list") }
                 .tag(0)
-            ClassView()
-                .tabItem { Label("Class", systemImage: "person.2") }
-                .tag(1)
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(2)
+                .tag(1)
         }
         .onOpenURL(perform: open)
         .alert("Agogik", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
@@ -56,32 +51,25 @@ struct RootView: View {
         } message: { Text(message ?? "") }
     }
 
+    /// A lesson file opened from AirDrop, Messages, LINE, Mail or Files.
     func open(_ url: URL) {
-        if url.isFileURL {
-            receive(url)
-        } else if classes.handle(url: url) {
-            tab = 1
-        }
-    }
-
-    /// A student's curve opened from Messages, LINE, Mail or Files.
-    func receive(_ url: URL) {
+        guard url.isFileURL else { return }
         do {
-            let sub = try classes.readSubmission(url)
-            let piece = library.ensureStubPiece(for: sub.curve, catalogID: sub.catalogID)
-            var curve = sub.curve
-            curve.source = .imported
-            let id = "recv-" + sub.curve.id
-            let record = PerformanceRecord(id: id, pieceID: piece.id, createdAt: sub.recordedAt,
-                                           label: sub.recordedAt.formatted(date: .abbreviated, time: .shortened),
-                                           audioFile: nil, curve: curve, shared: nil, student: sub.student,
-                                           classCode: sub.classCode)
-            library.save(record)
-            tab = 1
-            let cls = classes.className(for: sub.classCode) ?? sub.className
-            message = String(localized: "Received \(sub.student)'s performance of \(piece.displayTitle) (\(cls)).")
+            let (piece, added) = try LessonFile.receive(url, into: library)
+            tab = 0
+            path = [piece.id]
+            if let first = added.first(where: { !$0.isModel }) ?? added.first { library.focusTakeID = first.id }
+            let who = added.compactMap(\.student).first ?? ""
+            let models = added.filter(\.isModel).count, others = added.count - models
+            if who.isEmpty {
+                message = String(localized: "Added \(added.count) recordings to \(piece.displayTitle).")
+            } else if models > 0 && others == 0 {
+                message = String(localized: "\(who)'s model recording of \(piece.displayTitle) was added. Record a take to compare with it.")
+            } else {
+                message = String(localized: "Added \(who)'s recording of \(piece.displayTitle).")
+            }
         } catch {
-            message = String(localized: "This file could not be opened.")
+            message = String(localized: "This file could not be opened. It may come from an older version of Agogik.")
         }
     }
 }

@@ -1,40 +1,69 @@
 {
-  "sourceLanguage": "en",
-  "version": "1.0",
-  "strings": {
-    "NSMicrophoneUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agogik records your piano playing to measure tempo and dynamics on this device. The recording is not sent anywhere."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Agogik lesson" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agogik lesson"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ピアノの演奏を録音し、テンポと強弱を端末の中で測ります。録音はどこにも送られません。"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agogik レッスン"
           }
         }
       }
     },
-    "CFBundleDisplayName": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agogik"
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agogik"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agogik"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agogik"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Agogik"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agogik records your playing to measure timing and dynamics on this device. The recording is not sent anywhere unless you send it yourself."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "演奏を録音し、時間の使い方と強弱を端末の中で測ります。録音は、自分で送らない限りどこにも送られません。"
           }
         }
       }
     }
-  }
+  },
+  "version" : "1.0"
 }

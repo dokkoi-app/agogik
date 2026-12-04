@@ -25,5 +25,5 @@ xcodebuild -exportArchive -archivePath build/Agogik.xcarchive -exportOptionsPlis
 fi
 bash tools/screenshots.sh
 node tools/asc.mjs texts "release-notes/$VERSION.json"
-node tools/asc.mjs shots tools/screenshots
+node tools/asc.mjs shots tools/screenshots "release-notes/$VERSION.json"
 node tools/asc.mjs submit "$VERSION" "$BUILD"

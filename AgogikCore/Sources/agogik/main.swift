@@ -7,6 +7,9 @@ import AgogikCore
 //                  [--source self|reference|imported] [--performer name] [--year yyyy] [--diag diag.json]
 //   agogik grid --score s.musicxml [--repeats unfold|none]
 //   agogik csv curve1.json [curve2.json ...]
+//   agogik profile --audio a.wav [--out profile.json]
+//   agogik compare --model a.wav --take b.wav [--instrument piano|violin] --out map.json [--report report.json] [--no-refine]
+//   (analyze also takes --instrument piano|violin)
 
 var args = Array(CommandLine.arguments.dropFirst())
 func value(_ name: String) -> String? {
@@ -20,6 +23,19 @@ func fail(_ msg: String) -> Never {
 }
 
 guard let command = args.first else { fail("usage: agogik analyze|grid|csv ...") }
+
+func instrumentOption() -> Instrument { Instrument(rawValue: value("--instrument") ?? "piano") ?? .piano }
+
+func load(_ path: String) throws -> AudioFeatures {
+    let (raw, rate) = try WAV.read(URL(fileURLWithPath: path))
+    return FeatureExtractor.extract(samples: Resampler.resample(raw, from: rate, to: AnalysisConfig.sampleRate))
+}
+
+func writeJSON<T: Encodable>(_ v: T, _ path: String) throws {
+    let enc = JSONEncoder()
+    enc.outputFormatting = [.sortedKeys]
+    try enc.encode(v).write(to: URL(fileURLWithPath: path))
+}
 
 func repeatsOption() -> RepeatMode? {
     switch value("--repeats") {
@@ -38,7 +54,8 @@ case "grid":
         let rows = score.beats.map { ["index": $0.index, "position": $0.position, "label": $0.label] as [String: Any] }
         let obj: [String: Any] = ["key": score.key, "title": score.title, "composer": score.composer,
                                   "beats": rows, "hasRepeats": w.hasRepeats, "notes": score.notes.count,
-                                  "onsets": score.onsetGroups().map { $0.position }]
+                                  "onsets": score.onsetGroups().map { $0.position },
+                                  "groups": score.onsetGroups().map { [$0.position, $0.pitches] as [Any] }]
         let data = try JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys])
         print(String(data: data, encoding: .utf8)!)
     } catch { fail("error: \(error)") }
@@ -49,6 +66,8 @@ case "analyze":
     }
     if flag("--no-refine") { Aligner.refineEnabled = false }
     if let b = value("--bias"), let v = Double(b) { Aligner.refineBias = v }
+    if let b = value("--violin-bias"), let v = Double(b) { Aligner.violinRefineBias = v }
+    if let b = value("--violin-strength"), let v = Double(b) { Aligner.violinMinOnsetStrength = v }
     if let b = value("--sigma"), let v = Double(b) { Aligner.refineSigma = v }
     if let b = value("--onset-weight"), let v = Float(b) { Aligner.onsetWeight = v }
     if let b = value("--pitch-weight"), let v = Float(b) { Aligner.pitchWeight = v }
@@ -61,7 +80,8 @@ case "analyze":
         let (raw, rate) = try WAV.read(URL(fileURLWithPath: a))
         let samples = Resampler.resample(raw, from: rate, to: AnalysisConfig.sampleRate)
         let opts = AlignmentOptions(repeats: repeatsOption(), fromBeat: value("--from").flatMap { Int($0) },
-                                    toBeat: value("--to").flatMap { Int($0) }, allowPartial: !flag("--no-partial"))
+                                    toBeat: value("--to").flatMap { Int($0) }, allowPartial: !flag("--no-partial"),
+                                    instrument: instrumentOption())
         let features = FeatureExtractor.extract(samples: samples)
         let alignment = try Aligner.align(w, features: features, options: opts)
         let source = CurveSource(rawValue: value("--source") ?? "self") ?? .selfPerformance
@@ -95,6 +115,30 @@ case "csv":
         curves.append(c)
     }
     print(CurveExport.csv(curves), terminator: "")
+
+case "profile":
+    guard let a = value("--audio") else { fail("--audio required") }
+    do {
+        let p = Profiler.profile(try load(a))
+        if let out = value("--out") { try writeJSON(p, out) }
+        print(String(format: "onsets=%d pauses=%d sound=%.2f-%.2f", p.onsets.count, p.pauses.count, p.soundStart, p.soundEnd))
+    } catch { fail("error: \(error)") }
+
+case "compare":
+    guard let m = value("--model"), let t = value("--take"), let out = value("--out") else {
+        fail("--model, --take and --out are required")
+    }
+    if flag("--no-refine") { RecordingAligner.refineEnabled = false }
+    do {
+        let start = Date()
+        let mf = try load(m), tf = try load(t)
+        let mp = Profiler.profile(mf), tp = Profiler.profile(tf)
+        let map = try RecordingAligner.align(model: mf, modelProfile: mp, take: tf, takeProfile: tp, instrument: instrumentOption())
+        try writeJSON(map, out)
+        if let r = value("--report") { try writeJSON(Timing.compare(map, take: tp, model: mp), r) }
+        print(String(format: "anchors=%d refined=%.2f cost=%.3f conf=%.2f partial=%@ %.1fs", map.model.count, map.refinedFraction,
+                     map.meanCost, map.confidence, map.partial ? "yes" : "no", Date().timeIntervalSince(start)))
+    } catch { fail("error: \(error)") }
 
 default:
     fail("unknown command \(command)")

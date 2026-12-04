@@ -1,14 +1,14 @@
 # プライバシーポリシー / Privacy Policy
 
 Agogik（アゴーギク） · Sazame Works
-制定日: 2026年12月3日 / Effective: December 3, 2026
+制定日: 2026年12月3日 / 改定日: 2026年12月4日 / Effective: December 3, 2026 / Revised: December 4, 2026
 
 ---
 
 ## 日本語
 
 ### 1. 端末の中だけで扱うもの
-- **録音**: 演奏の録音と読み込んだ音声ファイルは、端末の中に保存され、外部に送信されません。解析（楽譜との照合、テンポと強弱の計測）もすべて端末の中で行います。
+- **録音**: 演奏の録音と読み込んだ音声ファイルは、端末の中に保存されます。当方のサーバーに送信することはありません。解析（楽譜や見本の録音との照合、時間の使い方と強弱の計測）もすべて端末の中で行います。利用者がレッスンのファイルとして自分で送った場合だけ、送った相手の端末に録音が渡ります（3. を参照）。
 - **楽譜**: 読み込んだ MusicXML は端末の中に保存されます。
 - **マイク**: 録音ボタンを押している間だけ使います。
 
@@ -28,8 +28,8 @@ Agogik（アゴーギク） · Sazame Works
 
 **取り下げ**: 共有した曲線は、アプリからいつでも取り下げられます（端末に保存された取り下げ用の値で本人の曲線だけを消せます）。取り下げた曲線はサーバーから削除され、以後に公開するデータセットの版には含まれません。すでに公開された版をダウンロードした第三者の手元の複製までは消せないことをご了承ください。
 
-### 3. クラス（先生と生徒）
-生徒が先生に送る曲線は、メッセージ・LINE・メールなど利用者自身が選んだ手段でファイルとして渡ります。当方のサーバーは中継しません。ファイルには、生徒が入力した表示名と曲線が含まれます。
+### 3. レッスン（先生と生徒）
+先生と生徒の間では、見本や練習の録音を「レッスンのファイル」として送り合えます。ファイルは、AirDrop・メッセージ・LINE・メールなど利用者自身が選んだ手段で、相手の端末に直接渡ります。当方のサーバーは中継せず、ファイルの中身を当方が見ることはありません。ファイルには、利用者が選んだ録音（音声）、その測定結果、先生のメモ、曲名、利用者が設定で入力した名前が含まれます。録音を送るかどうかは、送るたびに利用者が選びます。
 
 ### 4. 第三者への提供・解析ツール
 広告、トラッキング、アクセス解析のツールは使っていません。上記の公開データセットを除き、第三者に情報を提供しません。サーバーへの通信は Cloudflare を経由し、配信のために IP アドレスなどが Cloudflare で処理されますが、当方は IP アドレスを保存しません。
@@ -44,7 +44,7 @@ Agogik（アゴーギク） · Sazame Works
 ## English
 
 ### 1. Kept on your device
-- **Recordings** of your playing and imported audio files are stored on the device and never uploaded. All analysis (matching with the score, measuring tempo and dynamics) runs on the device.
+- **Recordings** of your playing and imported audio files are stored on the device and never uploaded to our server. All analysis (matching with the score or with a model recording, measuring timing and dynamics) runs on the device. A recording leaves the device only when you send it yourself as a lesson file (see 3).
 - **Scores** you import (MusicXML) stay on the device.
 - **Microphone** is used only while recording.
 
@@ -64,8 +64,11 @@ Shared curves are anonymous and are used for each piece's distribution of interp
 
 **Withdrawal:** you can withdraw a shared curve at any time in the app (a token stored on your device lets only you delete it). Withdrawn curves are deleted from the server and excluded from later dataset releases. Copies already downloaded by others from earlier releases cannot be recalled.
 
-### 3. Classes (teachers and students)
-Curves a student sends to a teacher travel as files through the channel the user chooses (Messages, LINE, Mail, AirDrop). Our server does not relay them. A file contains the display name the student entered and the curve.
+### 3. Lessons (teachers and students)
+Teachers and students can send each other model and practice recordings as lesson files. A file goes directly to the other person's device
+through the channel you choose (AirDrop, Messages, LINE, Mail). Our server does not relay it and we never see its content. A file contains
+the recordings you chose (the audio), their measurements, the teacher's notes, the piece title and the name you entered in the settings.
+You decide each time what to send.
 
 ### 4. Third parties and analytics
 No advertising, tracking or analytics tools are used. Apart from the open dataset above, no information is provided to third parties. Requests pass through Cloudflare, which processes IP addresses to deliver them; we do not store IP addresses.

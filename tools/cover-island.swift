@@ -1,5 +1,7 @@
 // Paints over the Dynamic Island that the simulator burns into iPhone screenshots, with the screenshot's own
-// background colour. Usage: swift tools/cover-island.swift <png> [<png> ...]
+// background. Usage: swift tools/cover-island.swift <png> [<png> ...]
+// Each row of the covered area is filled with that row's own pixel just left of the area, copied byte for byte
+// in the image's own colour space, so the patch cannot come out a shade lighter or darker than the page.
 import Foundation
 import CoreGraphics
 import ImageIO
@@ -10,20 +12,22 @@ for path in CommandLine.arguments.dropFirst() {
     guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
           let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else { print("skip \(path)"); continue }
     let w = image.width, h = image.height
-    guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
-                              space: CGColorSpaceCreateDeviceRGB(),
-                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { continue }
+    let space = image.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)!
+    guard let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: space,
+                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = ctx.data else { print("skip \(path)"); continue }
     ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
-    guard let data = ctx.data else { continue }
     let px = data.bindMemory(to: UInt8.self, capacity: w * h * 4)
-    // background: a pixel near the top-left corner, clear of the island and the headline (memory row 0 = top)
-    let s = (h / 40) * w * 4 + (w / 20) * 4
-    let bg = CGColor(red: CGFloat(px[s]) / 255, green: CGFloat(px[s + 1]) / 255, blue: CGFloat(px[s + 2]) / 255, alpha: 1)
-    ctx.setFillColor(bg)
     // the island sits centred between 1.5 % and 5.5 % of the height; the headline starts at 8.5 %
-    // (CoreGraphics origin is bottom-left)
-    let rect = CGRect(x: Double(w) * 0.30, y: Double(h) * 0.93, width: Double(w) * 0.40, height: Double(h) * 0.07)
-    ctx.fill(rect)
+    // (memory row 0 is the top of the image)
+    let x0 = w * 30 / 100, x1 = w * 70 / 100, y1 = h * 7 / 100
+    let sx = w * 27 / 100   // sample column, clear of the island
+    for y in 0..<y1 {
+        let row = y * w * 4
+        for x in x0..<x1 {
+            for c in 0..<4 { px[row + x * 4 + c] = px[row + sx * 4 + c] }
+        }
+    }
     guard let out = ctx.makeImage(),
           let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil) else { continue }
     CGImageDestinationAddImage(dest, out, nil)
