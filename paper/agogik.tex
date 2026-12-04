@@ -30,7 +30,7 @@ performances, the reference implementation of chroma--onset synchronization (Syn
 84.7\,\%, and a chroma-only DTW baseline 31.5\,ms and 65.7\,\%. Accuracy degrades only slightly for simulated phone recordings in a
 reverberant room. A confidence score separates correct from wrong score--recording pairs with an AUC of 0.992 and is used to
 keep failed alignments out of shared data. Users may share curves (never audio) to an open dataset of interpretations;
-per-beat distributions of tempo and loudness are published under CC~BY~4.0 in versioned releases. Version 2 aligns a take with a teacher's model recording without any score and names
+per-beat distributions of tempo and loudness are published under CC~BY~4.0 in versioned releases. Version 1.1 aligns a take with a teacher's model recording without any score and names
 the gestures a teacher describes (held back, lengthened, pause, moving ahead): between two different pianists the median error is
 10.3\,ms (90.6\,\% within 50\,ms), and on real violin recordings score alignment reaches
 20.9\,ms. We describe the method, the evaluation, the data format and the design choices that keep audio on the device.
@@ -229,7 +229,7 @@ phone the same code runs unchanged, and analysis time is dominated by feature ex
 \label{sec:v2}
 
 In a lesson, the reference a student works towards is usually the teacher's own playing, and the teacher describes it in words:
-\emph{hold back here}, \emph{leave a breath}, \emph{move ahead}. Version 2 of the engine measures against such a model
+\emph{hold back here}, \emph{leave a breath}, \emph{move ahead}. Version 1.1 of the engine measures against such a model
 recording directly, without a score, and names these gestures.
 
 \paragraph{Recording-to-recording alignment.} Both recordings are described by the features of Section~3 (chroma, chroma onsets and

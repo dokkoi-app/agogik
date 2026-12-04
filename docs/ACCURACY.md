@@ -1,6 +1,6 @@
 # Accuracy of Agogik's score alignment
 
-Engine `agogik-core 1.0.0` for the score alignment of piano recordings (unchanged in 2.0.0). Every number below is reproduced by `research/eval/` (see *Reproduce*).
+Engine `agogik-core 1.0.0` for the score alignment of piano recordings (unchanged in 1.1.0). Every number below is reproduced by `research/eval/` (see *Reproduce*).
 
 ## Summary
 
@@ -116,9 +116,9 @@ bash research/eval/run_test.sh data/eval                                 # all c
 
 ---
 
-# Version 2: without a score, and the violin
+# Version 1.1: without a score, and the violin
 
-Engine `agogik-core 2.0.0` adds two things, each measured below: lining up a recording with **another recording** of the same
+Engine `agogik-core 1.1.0` adds two things, each measured below: lining up a recording with **another recording** of the same
 music (the teacher's model, or an earlier take) without any score, and **violin** recordings, with or without a score.
 Numbers are reproduced by `research/eval/evaluate_pairs.py` and `research/eval/evaluate_violin.py`.
 
@@ -180,7 +180,7 @@ two different violinists is still to be done.
 What the app calls ため (held back), 伸ばし (lengthened), 間 (pause) and 勢い (moving ahead) are defined in
 [EXPRESSIONS.md](EXPRESSIONS.md), with their thresholds.
 
-## Reproduce (version 2)
+## Reproduce (version 1.1)
 
 ```bash
 cd AgogikCore && swift build -c release && cd ..

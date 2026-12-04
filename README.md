@@ -9,7 +9,7 @@ take is also measured beat by beat on its own; public-domain recordings by Rachm
 
 | | |
 |---|---|
-| Recording to recording (no score) | piano, two different pianists: median **10.3 ms**, 90.6 % within 50 ms (17,766 beats) ([details](docs/ACCURACY.md#version-2-without-a-score-and-the-violin)) |
+| Recording to recording (no score) | piano, two different pianists: median **10.3 ms**, 90.6 % within 50 ms (17,766 beats) ([details](docs/ACCURACY.md#version-11-without-a-score-and-the-violin)) |
 | Score to recording | piano: median **8.3 ms**, 87.4 % within 50 ms (115 recordings); violin: median 20.9 ms, 74.4 % within 50 ms (30 recordings) |
 | Named expressions | definitions and thresholds: [docs/EXPRESSIONS.md](docs/EXPRESSIONS.md) |
 | Paper | [paper/agogik.pdf](paper/agogik.pdf) (source in [paper/](paper/)) |
