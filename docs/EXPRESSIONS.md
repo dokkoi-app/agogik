@@ -3,12 +3,12 @@
 Agogik names four things a teacher puts into words in a lesson. Each is measured from the time each beat (or each stretch between
 two onsets) takes, relative to what is expected there. Code: `AgogikCore/Sources/AgogikCore/Timing.swift`.
 
-| Name | 日本語 | Definition |
+| Label | 日本語 | Definition |
 |---|---|---|
-| Held back | ため | two or more consecutive segments each take ≥ 10 % more time than expected, on average ≥ 12 % |
-| Lengthened | 伸ばし | a single segment takes ≥ 25 % more time than expected while its neighbours do not |
-| Moving ahead | 勢い | three or more consecutive segments each take ≥ 8 % less time, on average ≥ 10 %; marked *with a crescendo* when the level rises by 3 dB or more across them |
-| Pause | 間 | between two onsets the sound falls 18 dB below the attack (or to the noise floor) and stays quiet for ≥ 0.25 s and ≥ 1.2 × the median time between the surrounding onsets |
+| *rit.* | rit. | two or more consecutive segments each take ≥ 10 % more time than expected, on average ≥ 12 % |
+| *ten.* | ten. | a single segment takes ≥ 25 % more time than expected while its neighbours do not |
+| *accel.* | accel. | three or more consecutive segments each take ≥ 8 % less time, on average ≥ 10 %; labelled *accel. cresc.* when the level rises by 3 dB or more across them |
+| Breath | ブレス | between two onsets the sound falls 18 dB below the attack (or to the noise floor) and stays quiet for ≥ 0.25 s and ≥ 1.2 × the median time between the surrounding onsets |
 
 ## What "expected" means
 

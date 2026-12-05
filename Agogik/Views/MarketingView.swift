@@ -11,7 +11,7 @@ struct MarketingView: View {
 
     var headline: LocalizedStringKey {
         switch scene {
-        case 1: return "See the held-back beats, the pauses, the push."
+        case 1: return "See every rit., accel. and breath."
         case 2: return "Teacher's notes, pinned to the music."
         case 3: return "Every time, or just once?"
         case 4: return "Every student, week by week."
@@ -83,7 +83,7 @@ struct MarketingView: View {
         guard let d = Demo(library: library), let e = d.focus else { return nil }
         switch scene {
         case 1:
-            return AnyView(CalloutCard(color: MarkStyle.color(e.kind), title: MarkStyle.title(e.kind) + "  " + MarkStyle.amount(e),
+            return AnyView(CalloutCard(color: MarkStyle.color(e.kind), title: MarkStyle.title(e) + "  " + MarkStyle.amount(e),
                                        detail: d.place(e) + " · " + String(localized: "compared with the model")))
         case 2:
             return AnyView(CalloutCard(color: .accentColor, title: String(localized: "Notes on the model"),

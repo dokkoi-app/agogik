@@ -435,8 +435,8 @@ struct PieceView: View {
     }
 
     func profileHint(_ s: Take) -> LocalizedStringKey {
-        if s.isModel { return "The model's sound: level, onsets and pauses. Takes are compared with it." }
-        return "Record a model, or import the score, to see where this take held back or moved ahead."
+        if s.isModel { return "The model's sound: level, onsets and breaths. Takes are compared with it." }
+        return "Record a model, or import the score, to see this take's rit., ten., accel. and breaths."
     }
 
     func comparable(to s: Take) -> [Take] {
@@ -500,7 +500,7 @@ struct PieceView: View {
 
     func marksFooter(_ r: TimingReport, takes: Int) -> LocalizedStringKey {
         if r.basis == .score {
-            return "Held back: two or more beats take 12% or more extra time. Lengthened: one beat 25% or more. Moving ahead: three or more beats 10% quicker. Pause: the sound stops between notes. All relative to the surrounding beats of the same recording."
+            return "rit.: two or more beats take 12% or more extra time. ten.: one beat 25% or more. accel.: three or more beats 10% quicker (accel. cresc. when the sound grows by 3 dB or more). Breath: the sound stops between notes. All relative to the surrounding beats of the same recording."
         }
         if takes > 0 {
             return "Measured against the model, after the overall difference in pace. \"3 of 3 takes\": the same thing happens in every take, which points to an intention rather than an accident."

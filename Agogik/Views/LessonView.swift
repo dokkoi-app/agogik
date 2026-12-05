@@ -170,7 +170,7 @@ struct LessonView: View {
             Button { select(e, r) } label: {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Label(MarkStyle.title(e.kind), systemImage: MarkStyle.symbol(e.kind))
+                        Label { MarkStyle.text(e.kind, MarkStyle.title(e)) } icon: { Image(systemName: MarkStyle.symbol(e.kind)) }
                             .foregroundStyle(MarkStyle.color(e.kind))
                         Text(place(e, r)).monospacedDigit().foregroundStyle(.secondary)
                     }

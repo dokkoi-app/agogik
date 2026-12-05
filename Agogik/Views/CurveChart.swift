@@ -184,8 +184,8 @@ enum DeviationStyle {
 
     static func title(_ k: Deviation.Kind) -> String {
         switch k {
-        case .rushed: return String(localized: "Rushed")
-        case .heldBack: return String(localized: "Held back")
+        case .rushed: return String(localized: "Faster")
+        case .heldBack: return String(localized: "Slower")
         case .louder: return String(localized: "Louder")
         case .softer: return String(localized: "Softer")
         }

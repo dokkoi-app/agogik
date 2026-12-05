@@ -1,13 +1,13 @@
 # Agogik
 
 **Make the timing of a performance visible, for lessons.** Agogik lines up a student's take with the teacher's model recording, without a
-score, and names what a teacher puts into words: held back (ため), lengthened (伸ばし), pause (間), moving ahead (勢い). Notes the teacher
+score, and names what a teacher puts into words: in the score's own terms: rit., ten., accel., breath. Notes the teacher
 leaves on the model show on every take; model and notes travel to the student as a file. Piano and violin. With a score (MusicXML), each
 take is also measured beat by beat on its own; public-domain recordings by Rachmaninoff and Cortot are included.
 Version 1.2 adds a lesson screen for an iPad on the music stand, records per student (how close each week's takes came to the model),
 hand correction of beats, and Sonic Visualiser layers (.svl) for research.
 
-レッスンで言葉にしていた表現（ため・伸ばし・間・勢い）を、録音から目に見える形にする iPhone・iPad アプリです。先生の見本と生徒の演奏を、楽譜なしで照らし合わせます。ピアノとバイオリンに対応。
+レッスンで言葉にしていた表現（rit.・ten.・accel.・ブレス）を、録音から目に見える形にする iPhone・iPad アプリです。先生の見本と生徒の演奏を、楽譜なしで照らし合わせます。ピアノとバイオリンに対応。
 1.2 では、譜面台の iPad で使うレッスン画面、生徒ごとの記録（毎週の録音が見本にどれだけ近づいたか）、拍の手修正、Sonic Visualiser 用の書き出しを加えました。
 
 | | |

@@ -14,11 +14,21 @@ enum MarkStyle {
 
     static func title(_ k: ExpressiveMark.Kind) -> String {
         switch k {
-        case .tame: return String(localized: "Held back")
-        case .lengthening: return String(localized: "Lengthened")
-        case .pause: return String(localized: "Pause")
-        case .momentum: return String(localized: "Moving ahead")
+        case .tame: return "rit."
+        case .lengthening: return "ten."
+        case .pause: return String(localized: "Breath")
+        case .momentum: return "accel."
         }
+    }
+
+    /// The score's own term for a mark: "accel. cresc." when the sound grows with it.
+    static func title(_ e: ExpressiveMark) -> String {
+        e.kind == .momentum && e.crescendo ? "accel. cresc." : title(e.kind)
+    }
+
+    /// Score terms are set in italics, as on the page; "Breath" is a word, not a term.
+    static func text(_ k: ExpressiveMark.Kind, _ s: String) -> Text {
+        k == .pause ? Text(s) : Text(s).italic()
     }
 
     static func symbol(_ k: ExpressiveMark.Kind) -> String {
@@ -56,8 +66,8 @@ enum MarkStyle {
         case (.pause, .score): return String(localized: "The sound stops for \(seconds(e.amount))")
         case (.pause, .model):
             let r = e.refAmount ?? 0
-            if e.amount < 0.05 { return String(localized: "No pause here (model: \(seconds(r)))") }
-            if r < 0.05 { return String(localized: "A pause the model does not have") }
+            if e.amount < 0.05 { return String(localized: "No breath here (model: \(seconds(r)))") }
+            if r < 0.05 { return String(localized: "A breath the model does not have") }
             return String(localized: "Model: \(seconds(r))")
         }
     }
@@ -97,7 +107,7 @@ struct ReportSummary: View {
                 ForEach(ExpressiveMark.Kind.allCases, id: \.self) { k in
                     let n = report.expressions.filter { $0.kind == k }.count
                     if n > 0 {
-                        Label("\(MarkStyle.title(k)) \(n)", systemImage: MarkStyle.symbol(k))
+                        Label { MarkStyle.text(k, MarkStyle.title(k)) + Text(" \(n)") } icon: { Image(systemName: MarkStyle.symbol(k)) }
                             .font(.caption.weight(.medium))
                             .foregroundStyle(MarkStyle.color(k))
                     }
@@ -193,7 +203,7 @@ struct TimingLadder: View {
     }
 
     var accessibilitySummary: String {
-        report.expressions.map { "\(MarkStyle.title($0.kind)) \(MarkStyle.amount($0))" }.joined(separator: ", ")
+        report.expressions.map { "\(MarkStyle.title($0)) \(MarkStyle.amount($0))" }.joined(separator: ", ")
     }
 
     func draw(_ ctx: inout GraphicsContext, w: CGFloat, e: (top: [CGFloat], bottom: [CGFloat])) {
@@ -238,7 +248,7 @@ struct TimingLadder: View {
         // labels of the spans
         for ex in report.expressions {
             guard let i = segs.firstIndex(where: { $0.index == ex.fromSegment }) else { continue }
-            let text = Text("\(MarkStyle.title(ex.kind)) \(MarkStyle.amount(ex))").font(.caption2.weight(.semibold))
+            let text = (MarkStyle.text(ex.kind, MarkStyle.title(ex)) + Text(" \(MarkStyle.amount(ex))")).font(.caption2.weight(.semibold))
                 .foregroundColor(MarkStyle.color(ex.kind))
             ctx.draw(text, at: CGPoint(x: e.bottom[i] + 2, y: Self.bottomY - 14), anchor: .leading)
         }
@@ -333,10 +343,7 @@ struct MarkRow: View {
             RoundedRectangle(cornerRadius: 2).fill(MarkStyle.color(mark.kind)).frame(width: 4, height: 30)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    Text(MarkStyle.title(mark.kind)).font(.subheadline.weight(.semibold))
-                    if mark.kind == .momentum && mark.crescendo {
-                        Text("with a crescendo").font(.caption).foregroundStyle(.secondary)
-                    }
+                    MarkStyle.text(mark.kind, MarkStyle.title(mark)).font(.subheadline.weight(.semibold))
                 }
                 Text(MarkStyle.detail(mark, basis: basis)).font(.caption).foregroundStyle(.secondary)
             }

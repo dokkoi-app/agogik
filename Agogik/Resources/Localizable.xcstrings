@@ -309,6 +309,17 @@
         }
       }
     },
+    "A breath the model does not have" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本にないブレス"
+          }
+        }
+      }
+    },
     "A note left on the model shows on every take." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -316,17 +327,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "見本に残したメモは、どの録音にも表示されます。"
-          }
-        }
-      }
-    },
-    "A pause the model does not have" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "見本にない間"
           }
         }
       }
@@ -580,6 +580,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "どちらも初期設定はオフです。送られるのはテンポと強弱の曲線と曲名だけで、録音は送られません。分布に数えるのは曲ごとに最後に共有した演奏だけです。公開データセット（CC BY 4.0）は研究用に公開され、公開された版を第三者が複製した分は回収できません。"
+          }
+        }
+      }
+    },
+    "Breath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブレス"
           }
         }
       }
@@ -1211,28 +1222,6 @@
         }
       }
     },
-    "Held back" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ため"
-          }
-        }
-      }
-    },
-    "Held back: two or more beats take 12% or more extra time. Lengthened: one beat 25% or more. Moving ahead: three or more beats 10% quicker. Pause: the sound stops between notes. All relative to the surrounding beats of the same recording." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ため：2拍以上が12%以上長い。伸ばし：1拍が25%以上長い。勢い：3拍以上が10%以上短い。間：音と音の間で音が止まる。いずれも同じ録音の前後の拍と比べた値です。"
-          }
-        }
-      }
-    },
     "Help and contact" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1493,17 +1482,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "左手は急がない"
-          }
-        }
-      }
-    },
-    "Lengthened" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "伸ばし"
           }
         }
       }
@@ -1849,17 +1827,6 @@
         }
       }
     },
-    "Moving ahead" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "勢い"
-          }
-        }
-      }
-    },
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1937,6 +1904,17 @@
         }
       }
     },
+    "No breath here (model: %@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここでブレスがない（見本：%@）"
+          }
+        }
+      }
+    },
     "No clear differences at this threshold (8% tempo, 3 dB)." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1955,17 +1933,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "見本との大きな違いはありません"
-          }
-        }
-      }
-    },
-    "No pause here (model: %@)" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ここで間を取っていない（見本：%@）"
           }
         }
       }
@@ -2234,17 +2201,6 @@
         }
       }
     },
-    "Pause" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "間"
-          }
-        }
-      }
-    },
     "Payment is charged to the Apple Account. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the period. It can be cancelled in the subscriptions of the Apple Account in Settings." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2454,13 +2410,13 @@
         }
       }
     },
-    "Record a model, or import the score, to see where this take held back or moved ahead." : {
+    "Record a model, or import the score, to see this take's rit., ten., accel. and breaths." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "見本を録音するか楽譜を読み込むと、この録音のため・伸ばし・勢いが分かります。"
+            "value" : "見本を録音するか楽譜を読み込むと、この録音の rit.・ten.・accel.・ブレスが分かります。"
           }
         }
       }
@@ -2663,17 +2619,6 @@
         }
       }
     },
-    "Rushed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "走り"
-          }
-        }
-      }
-    },
     "Save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2751,13 +2696,13 @@
         }
       }
     },
-    "See the held-back beats, the pauses, the push." : {
+    "See every rit., accel. and breath." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ため・間・勢いを、\n目で見る。"
+            "value" : "rit.・accel.・ブレスを、\n目で見る。"
           }
         }
       }
@@ -3087,7 +3032,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "名演奏と重ねて、\n走り・溜めが一目で。"
+            "value" : "名演奏と重ねて、\n速さの違いが一目で。"
           }
         }
       }
@@ -3620,13 +3565,13 @@
         }
       }
     },
-    "The model's sound: level, onsets and pauses. Takes are compared with it." : {
+    "The model's sound: level, onsets and breaths. Takes are compared with it." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "見本の音の大きさ、音の出だし、間です。ほかの録音はこれと比べます。"
+            "value" : "見本の音の大きさ、音の出だし、ブレスです。ほかの録音はこれと比べます。"
           }
         }
       }
@@ -4137,17 +4082,6 @@
         }
       }
     },
-    "Where it rushed or held back" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "走ったところ・溜めたところ"
-          }
-        }
-      }
-    },
     "Where it was louder or softer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4379,13 +4313,13 @@
         }
       }
     },
-    "with a crescendo" : {
+    "rit.: two or more beats take 12% or more extra time. ten.: one beat 25% or more. accel.: three or more beats 10% quicker (accel. cresc. when the sound grows by 3 dB or more). Breath: the sound stops between notes. All relative to the surrounding beats of the same recording." : {
       "extractionState" : "manual",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "クレッシェンドを伴う"
+            "value" : "rit.：2拍以上が12%以上長い。ten.：1拍が25%以上長い。accel.：3拍以上が10%以上短い（音が3dB以上大きくなるものは accel. cresc.）。ブレス：音と音の間で音が止まる。いずれも同じ録音の前後の拍と比べた値です。"
           }
         }
       }

@@ -119,8 +119,8 @@ struct ShareCardView: View {
                     Text(c).font(.system(size: 13, weight: .semibold)).foregroundStyle(ShareCardView.ink)
                 }
                 HStack(spacing: 12) {
-                    Label { Text("Rushed") } icon: { RoundedRectangle(cornerRadius: 2).fill(Color.red.opacity(0.35)).frame(width: 10, height: 10) }
-                    Label { Text("Held back") } icon: { RoundedRectangle(cornerRadius: 2).fill(Color.blue.opacity(0.35)).frame(width: 10, height: 10) }
+                    Label { Text("Faster") } icon: { RoundedRectangle(cornerRadius: 2).fill(Color.red.opacity(0.35)).frame(width: 10, height: 10) }
+                    Label { Text("Slower") } icon: { RoundedRectangle(cornerRadius: 2).fill(Color.blue.opacity(0.35)).frame(width: 10, height: 10) }
                 }
                 .font(.system(size: 10)).foregroundStyle(ShareCardView.ink.opacity(0.6))
             }
