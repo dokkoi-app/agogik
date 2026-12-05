@@ -28,6 +28,8 @@ struct PieceView: View {
     @State private var showConsentFor: String?
     @State private var shareCardFor: String?
     @State private var computing = false
+    @State private var editBeatsFor: String?
+    @State private var exportURLs: [URL]?
 
     static let scoreTarget = "score"
 
@@ -157,6 +159,12 @@ struct PieceView: View {
     var lessonBinding: Binding<URLBox?> {
         Binding<URLBox?>(get: { lessonURL.map { URLBox(url: $0) } }, set: { lessonURL = $0?.url })
     }
+    var editBinding: Binding<IDBox?> {
+        Binding<IDBox?>(get: { editBeatsFor.map { IDBox(id: $0) } }, set: { editBeatsFor = $0?.id })
+    }
+    var exportBinding: Binding<URLsBox?> {
+        Binding<URLsBox?>(get: { exportURLs.map { URLsBox(urls: $0) } }, set: { exportURLs = $0?.urls })
+    }
     var nameBinding: Binding<Bool> {
         Binding<Bool>(get: { showNameForLesson != nil }, set: { if !$0 { showNameForLesson = nil } })
     }
@@ -205,6 +213,12 @@ struct PieceView: View {
             }
             .sheet(item: lessonBinding) { (box: URLBox) in
                 LessonShareSheet(url: box.url)
+            }
+            .sheet(item: editBinding) { (box: IDBox) in
+                BeatEditView(takeID: box.id)
+            }
+            .sheet(item: exportBinding) { (box: URLsBox) in
+                FilesShareSheet(urls: box.urls)
             }
     }
 
@@ -293,6 +307,7 @@ struct PieceView: View {
     enum ImportMode { case audio, score }
     struct IDBox: Identifiable { var id: String }
     struct URLBox: Identifiable { var url: URL; var id: String { url.absoluteString } }
+    struct URLsBox: Identifiable { var urls: [URL]; var id: String { urls.map(\.absoluteString).joined() } }
 
     // MARK: model
 
@@ -557,6 +572,7 @@ struct PieceView: View {
                         if let c = t.curve { Text(c.isLowConfidence ? "Score match uncertain" : "Measured on the score") }
                         if t.shared != nil { Image(systemName: "chart.bar.doc.horizontal") }
                         if !t.lessonNotes.isEmpty { Image(systemName: "text.bubble") }
+                        if t.hasCorrectedBeats { Image(systemName: "slider.horizontal.3") }
                     }
                     .font(.caption).foregroundStyle(.secondary)
                 }
@@ -588,6 +604,21 @@ struct PieceView: View {
         }
         if t.curve != nil {
             Button { shareCardFor = t.id } label: { Label("Image and video", systemImage: "photo") }
+        }
+        if t.curve != nil && !t.isReference {
+            Button { editBeatsFor = t.id } label: { Label("Adjust beats", systemImage: "slider.horizontal.3") }
+            if t.hasCorrectedBeats {
+                Button { library.revertBeats(of: t) } label: { Label("Revert", systemImage: "arrow.uturn.backward") }
+            }
+        }
+        if !t.isModel && !t.isReference && !library.students.isEmpty {
+            Menu {
+                ForEach(library.students) { st in
+                    Button { library.assign(t, to: st) } label: {
+                        if t.studentID == st.id { Label(st.displayName, systemImage: "checkmark") } else { Text(st.displayName) }
+                    }
+                }
+            } label: { Label("Student", systemImage: "person") }
         }
         if !t.isReference {
             Button(role: .destructive) { delete(t) } label: { Label("Delete", systemImage: "trash") }
@@ -626,6 +657,9 @@ struct PieceView: View {
         if takes.contains(where: { $0.curve != nil }) {
             Button { exportCSV(piece) } label: { Label("Export CSV", systemImage: "tablecells") }
         }
+        if let s = selected, s.curve != nil {
+            Button { exportSonicVisualiser(piece, take: s) } label: { Label("Export for Sonic Visualiser", systemImage: "waveform.path.ecg") }
+        }
         if !piece.isBundled {
             Button { renameText = piece.title; renaming = .piece } label: { Label("Rename the piece", systemImage: "pencil") }
         }
@@ -655,6 +689,26 @@ struct PieceView: View {
 
     func exportCSV(_ piece: Piece) {
         do { _ = try csvFile(piece) } catch { errorMessage = error.localizedDescription }
+    }
+
+    func exportSonicVisualiser(_ piece: Piece, take t: Take) {
+        guard let c = t.curve else { return }
+        let base = (piece.displayTitle + " - " + t.displayName).components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>")).joined()
+        let dir = FileManager.default.temporaryDirectory
+        let files: [(String, String)] = [
+            (base + " beats.svl", SonicVisualiser.beatsLayer(c, name: String(localized: "Beats"))),
+            (base + " tempo.svl", SonicVisualiser.tempoLayer(c, name: String(localized: "Tempo"))),
+            (base + " beats.csv", SonicVisualiser.beatsCSV(c))
+        ]
+        do {
+            exportURLs = try files.map { name, text in
+                let u = dir.appendingPathComponent(name)
+                try text.write(to: u, atomically: true, encoding: .utf8)
+                return u
+            }
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 
     // MARK: actions
@@ -898,6 +952,33 @@ struct ImportSourceSheet: View {
                     }
                 }
             }
+        }
+        .presentationDetents([.medium])
+    }
+}
+
+/// Several files to send at once (the Sonic Visualiser layers).
+struct FilesShareSheet: View {
+    let urls: [URL]
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                Image(systemName: "waveform.path.ecg").font(.system(size: 40)).foregroundStyle(Color.accentColor)
+                VStack(spacing: 4) {
+                    ForEach(urls, id: \.self) { u in Text(u.lastPathComponent).font(.footnote).lineLimit(1) }
+                }
+                Text("In Sonic Visualiser, open the recording, then File > Import Annotation Layer for each .svl file.")
+                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                ShareLink(items: urls) {
+                    Label("Send", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+            }
+            .padding(24)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
         }
         .presentationDetents([.medium])
     }

@@ -175,6 +175,12 @@ This is a favourable test: the two recordings are the same performance (same int
 different timing, not two violinists. It shows that the time map follows strong local changes of tempo on a bowed instrument; a test with
 two different violinists is still to be done.
 
+**Two different violinists (December 2026):** not measured yet. A fair test needs two violinists playing the same music with note onsets
+annotated by hand, under a licence that allows use with this app. The openly available sets checked do not meet this: KRAISLER has one
+violinist; ARME Virtuoso Strings has one first and one second violinist playing different parts, under a non-commercial licence; the Bach
+Violin Dataset has 17 violinists, but its note times come from automatic alignment, not from annotation. Until then, results for
+violin lessons should be read with the score-based violin numbers above in mind.
+
 ## Named expressions
 
 What the app calls ため (held back), 伸ばし (lengthened), 間 (pause) and 勢い (moving ahead) are defined in

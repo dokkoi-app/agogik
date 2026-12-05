@@ -1,5 +1,5 @@
 #!/bin/bash
-# App Store screenshots: builds for the simulator and captures the 5 compositions in English and Japanese,
+# App Store screenshots: builds for the simulator and captures the 6 compositions in English and Japanese,
 # on the largest iPhone (6.9") and the 13" iPad. Output: tools/screenshots/<lang>/<iphone|ipad>/<n>.png
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -33,12 +33,17 @@ shoot() {  # udid folder
   for L in en ja; do
     mkdir -p "$OUT/$L/$DEV"
     LOCALE=$([ "$L" = ja ] && echo ja_JP || echo en_US)
-    for N in 1 2 3 4 5; do
+    for N in 1 2 3 4 5 6; do
       xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -AgogikScreenshot "$N" -AppleLanguages "($L)" -AppleLocale "$LOCALE" >/dev/null
       sleep 5
       xcrun simctl io "$UDID" screenshot --mask=ignored "$OUT/$L/$DEV/$N.png" >/dev/null
     done
   done
+  if [ "$DEV" = iphone ]; then   # the Teacher plan screen, for App Review (not shown on the store)
+    xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -AgogikScreenshot 7 -AppleLanguages "(en)" -AppleLocale en_US >/dev/null
+    sleep 4
+    xcrun simctl io "$UDID" screenshot --mask=ignored "$OUT/review-plan.png" >/dev/null
+  fi
   xcrun simctl shutdown "$UDID" || true
   if [ "$DEV" = iphone ]; then swift "$(pwd)/tools/cover-island.swift" "$OUT"/*/iphone/*.png; fi
 }

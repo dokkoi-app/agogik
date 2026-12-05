@@ -56,6 +56,7 @@ enum LessonFile {
             x.shared = nil
             x.maps = nil
             x.classCode = nil
+            x.studentID = nil
             // takes of this device go out under the sender's name
             if (x.student ?? "").isEmpty && !name.isEmpty && !x.isReference { x.student = name }
             let url = library.audioURL(for: t)
@@ -103,6 +104,7 @@ enum LessonFile {
             var t = pt.take
             t.pieceID = piece.id
             t.maps = nil
+            t.studentID = nil
             if let a = pt.audio, let d = Data(base64Encoded: a) {
                 let name = UUID().uuidString.lowercased() + "." + (pt.audioExtension ?? "m4a")
                 try? d.write(to: Library.audioDir.appendingPathComponent(name))

@@ -61,6 +61,7 @@ Each element of `beats`:
 | `level` | dBFS | A-weighted attack level: maximum of the frame level (1024-sample Hann window, 5 ms hop, A-weighting per IEC 61672) from 20 ms before the beat to `min(250 ms, 0.8 × IOI)` after it |
 | `relLevel` | dB | `level` minus the median `level` of the performance; recordings made at different gains become comparable |
 | `interpolated` | bool | true when no note starts on the beat (rests, held notes); the time is interpolated linearly in score position between the neighbouring note onsets |
+| `edited` | bool, optional | true when the beat time was corrected by hand in the app; tempo on both sides of the beat is measured again from the corrected time. The original measurement is kept on the device. Absent in curves measured before version 1.2 |
 
 ### How the beat time is measured
 
@@ -86,10 +87,10 @@ Accuracy of these times is reported in [ACCURACY.md](ACCURACY.md).
 One row per beat and performance, UTF-8, comma separated, header:
 
 ```
-piece_key,title,composer,source,performer,engine,beat_index,measure,beat,pass,score_position_quarters,time_s,tempo_bpm,tempo_qpm,level_dbfs,level_rel_db,interpolated
+piece_key,title,composer,source,performer,engine,beat_index,measure,beat,pass,score_position_quarters,time_s,tempo_bpm,tempo_qpm,level_dbfs,level_rel_db,interpolated,edited
 ```
 
-Empty `tempo_bpm`/`tempo_qpm` mean "not defined" (last beat, or a tempo outlier as in §2). `interpolated` is `1` or `0`.
+Empty `tempo_bpm`/`tempo_qpm` mean "not defined" (last beat, or a tempo outlier as in §2). `interpolated` and `edited` are `1` or `0`. The `edited` column was added at the end in version 1.2.
 
 ## 4. Open dataset (server)
 
@@ -144,3 +145,9 @@ Internet Archive's Great 78 Project. Disc speed is unknown, so the engine's meas
 (`transposition × 100 + tuningCents`) is used to correct tempo values to concert pitch A4 = 440 Hz
 (`bpm × 2^(−cents/1200)`); `time` stays on the transfer's own timeline so that playback stays in sync. Such curves carry
 the flag `speed-corrected`. Per-reference details are in `dataset/references/summary.json`.
+
+## Sonic Visualiser layers
+
+The app exports the beats of a take as a time-instants layer (`… beats.svl`, labelled `measure.beat`), the local tempo as a
+time-values layer (`… tempo.svl`, beats per minute of the notated beat) and the beats as plain `time,label` lines (`… beats.csv`).
+Frames are at 44,100 Hz. In Sonic Visualiser, open the recording, then use File > Import Annotation Layer for each file.

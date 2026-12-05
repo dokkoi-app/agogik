@@ -26,4 +26,5 @@ fi
 bash tools/screenshots.sh
 node tools/asc.mjs texts "release-notes/$VERSION.json"
 node tools/asc.mjs shots tools/screenshots "release-notes/$VERSION.json"
+node tools/asc.mjs iap tools/screenshots/review-plan.png
 node tools/asc.mjs submit "$VERSION" "$BUILD"

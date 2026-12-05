@@ -1,4 +1,4 @@
-# 音楽大学・音楽教室の方へ / For conservatories and music schools
+# 学校・音楽教室での導入 / For schools and music studios
 
 Agogik（アゴーギク） · Sazame Works
 
@@ -19,6 +19,8 @@ Agogik は、レッスンで言葉にしていた表現（ため・伸ばし・�
 - 先生は見本の録音の上に言葉（メモ）を残せます。見本と比べるどの録音にも、同じ位置にそのメモが表示されます。
 - 見本とメモはファイルとして生徒に送れます（AirDrop・メッセージ・LINE・メール）。生徒は家で見本と自分の演奏を比べ、録音を先生に返せます。当方のサーバーは通りません。
 - 同じ曲を何度も録ると、毎回同じ所で起きる違い（意図した表現）と、一度だけの違い（崩れ）を分けて示します。
+- **レッスン画面**：iPad を譜面台に置いて使う画面です。生徒の画面から「レッスンを開始」「生徒が弾く」「停止」の3回で、見本との一番大きな違いが大きな文字で出ます。レッスン中は画面が消えません。
+- **生徒ごとの記録**：先生は生徒の一覧を持ち、生徒ごと・曲ごとに、録音が見本にどれだけ近づいたかを週ごとに見られます。
 
 **授業**
 - 著作権と著作隣接権の切れた録音（ラフマニノフ 1921・1923年、コルトー 1919〜1925年）を同じ方法で測った曲線を収録しています。名演奏どうしの解釈の違いを、拍ごとの曲線で示せます。録音と楽譜ごとの権利の根拠は[権利の一覧](RIGHTS.md)にまとめています。
@@ -26,6 +28,8 @@ Agogik は、レッスンで言葉にしていた表現（ため・伸ばし・�
 
 **研究**
 - 拍ごとの時刻・テンポ・強弱を CSV で書き出せます。
+- 拍と局所テンポを、Sonic Visualiser の注釈レイヤー（.svl）として書き出せます。
+- 自動で取った拍がずれた所は、手で直せます（10ミリ秒ずつ、またはドラッグ）。直した拍には印が付き、元の測定は残ります。CSV では `edited` の列に出ます。
 - 利用者が共有を選んだ曲線は曲ごとの解釈の分布として集まり、そのうち公開データセットへの提供も選んだ曲線が、版ごとに CC BY 4.0 の公開データセットになります（[データの形](DATA_FORMAT.md)）。
 
 ### 手法と精度
@@ -43,6 +47,25 @@ Agogik は、レッスンで言葉にしていた表現（ため・伸ばし・�
 - 公開の分布への共有は初期設定でオフです。共有を選んだ演奏だけ、曲線と曲名を送ります。氏名・アカウント・端末の識別子は送りません。
 - 生徒から先生への曲線は、メッセージ・LINE・メールなど、普段使っている手段でファイルとして渡ります。当方のサーバーは中継しません。
 - 詳しくは[プライバシーポリシー](PRIVACY.md)をご覧ください。
+
+### 料金と導入
+
+- アプリの機能は無料で使えます。生徒の記録は2人まで無料です。
+- **先生プラン**（生徒の人数の上限がなくなります）：月額 900円、6か月 4,800円、年額 8,400円。App Store のサブスクリプションです。
+- **学校・音楽教室でまとめて導入する場合**：先生プランは、Apple School Manager と Apple Business で先生の人数分まとめて買えます（複数席の購入）。買った席は、お使いの端末管理（MDM）で先生ごとに割り当て、あとから増やしたり減らしたりできます。アプリ自体は無料なので、端末へは MDM でそのまま配れます。
+
+### データの扱い（導入前の確認用）
+
+| 項目 | 扱い |
+|---|---|
+| 録音 | 端末の中だけ。当方のサーバーには送りません |
+| 解析 | 端末の中だけ |
+| 生徒の名前と一覧 | 端末の中だけ。当方のサーバーには送りません |
+| 先生と生徒の録音のやりとり | AirDrop・メッセージ・LINE・メールで端末から端末へ。当方のサーバーは通りません |
+| アカウント | ありません |
+| 支払い | Apple が処理します。当方は支払いの情報を受け取りません |
+| 当方のサーバーに送るもの | 利用者が共有を選んだ曲線（テンポと強弱の数列）と曲名だけ。初期設定はオフ |
+| 広告・トラッキング・アクセス解析 | 使っていません |
 
 ### ご相談
 
@@ -67,6 +90,10 @@ teacher's model recording, without a score, beat by beat. Piano and violin.
 - The teacher can pin words to moments of the model; every take compared with it shows them at the same place.
 - Model and notes travel to students as a file (AirDrop, Messages, LINE, Mail); students compare at home and send takes back. No server.
 - With several takes of the same passage, differences that come back every time (an intention) are told apart from one-off ones (an accident).
+- **Lesson screen**: made for an iPad on the music stand. From a student's page, three taps (Start a lesson, Student plays, Stop) show
+  the biggest difference from the model in large type. The screen stays on during the lesson.
+- **Student records**: the teacher keeps a list of students and sees, for each student and piece, how close the takes came to the model,
+  week by week.
 
 **Classes**
 - Public-domain recordings (Rachmaninoff 1921 and 1923, Cortot 1919 to 1925) are included and measured the same way, so
@@ -77,6 +104,9 @@ teacher's model recording, without a score, beat by beat. Piano and violin.
 
 **Research**
 - Beat times, tempo and dynamics export as CSV.
+- Beats and local tempo export as Sonic Visualiser annotation layers (.svl).
+- Beats that the automatic alignment placed wrongly can be moved by hand (10 ms steps or dragging). Corrected beats are marked, the
+  original measurement is kept, and the CSV has an `edited` column.
 - Curves that users choose to share form a distribution of interpretations for each piece. Those whose users also choose
   to contribute them are released as an open dataset under CC BY 4.0, version by version ([data format](DATA_FORMAT.md)).
 
@@ -102,6 +132,28 @@ their confidence and left out of distributions.
 - Lesson files between teacher and students travel through whatever the class already uses (AirDrop, Messages, LINE, Mail).
   Our server does not relay them.
 - See the [privacy policy](PRIVACY.md).
+
+### Pricing and adoption
+
+- The app's features are free. Records for up to 2 students are free.
+- **Teacher plan** (no limit on students): 900 yen a month, 4,800 yen for 6 months, 8,400 yen a year in Japan
+  (US$5.99, US$29.99, US$49.99). An App Store subscription.
+- **Schools and music studios**: the Teacher plan can be bought for several teachers at once in Apple School Manager and Apple Business
+  (multiseat purchasing). Seats are assigned to teachers with your device management (MDM) and can be added or removed later. The app
+  itself is free and can be distributed with MDM as it is.
+
+### Data handling at a glance
+
+| Item | Handling |
+|---|---|
+| Recordings | On the device only. Never sent to our server |
+| Analysis | On the device only |
+| Students' names and list | On the device only. Never sent to our server |
+| Recordings between teacher and students | Device to device by AirDrop, Messages, LINE or Mail. Never through our server |
+| Accounts | None |
+| Payment | Handled by Apple. We receive no payment information |
+| Sent to our server | Only curves (tempo and level per beat) and the piece title that the user chooses to share. Off by default |
+| Advertising, tracking, analytics | None |
 
 ### Contact
 

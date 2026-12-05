@@ -23,6 +23,8 @@ public struct BeatMeasurement: Codable, Hashable, Sendable {
     public var relLevel: Double
     /// True when no note starts on this beat and the time was interpolated.
     public var interpolated: Bool
+    /// True when the time was corrected by hand (see `BeatEditing`). nil in curves measured before corrections existed.
+    public var edited: Bool? = nil
 
     public var label: String { "\(measure)\(pass > 1 ? String(repeating: "'", count: pass - 1) : "").\(beat)" }
 }
@@ -250,7 +252,7 @@ public enum Compare {
 // MARK: - Export
 
 public enum CurveExport {
-    public static let csvHeader = "piece_key,title,composer,source,performer,engine,beat_index,measure,beat,pass,score_position_quarters,time_s,tempo_bpm,tempo_qpm,level_dbfs,level_rel_db,interpolated"
+    public static let csvHeader = "piece_key,title,composer,source,performer,engine,beat_index,measure,beat,pass,score_position_quarters,time_s,tempo_bpm,tempo_qpm,level_dbfs,level_rel_db,interpolated,edited"
 
     public static func csv(_ curves: [PerformanceCurve]) -> String {
         var lines = [csvHeader]
@@ -260,7 +262,7 @@ public enum CurveExport {
                     c.pieceKey, quote(c.title), quote(c.composer), c.source.rawValue, quote(c.performer ?? ""), quote(c.engine),
                     "\(b.index)", quote(b.measure), "\(b.beat)", "\(b.pass)", fmt(b.position, 4), fmt(b.time, 4),
                     b.bpm.map { fmt($0, 2) } ?? "", b.qpm.map { fmt($0, 2) } ?? "", fmt(b.level, 2), fmt(b.relLevel, 2),
-                    b.interpolated ? "1" : "0"
+                    b.interpolated ? "1" : "0", b.edited == true ? "1" : "0"
                 ]
                 lines.append(cols.joined(separator: ","))
             }

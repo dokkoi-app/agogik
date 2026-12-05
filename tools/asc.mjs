@@ -2,6 +2,7 @@
 // App Store Connect API for Agogik: version texts, screenshots, build, submission.
 //   node tools/asc.mjs texts   release-notes/1.0.json
 //   node tools/asc.mjs shots   tools/screenshots
+//   node tools/asc.mjs iap     tools/screenshots/review-plan.png   (review screenshot of the subscriptions)
 //   node tools/asc.mjs submit  1.0 <buildNumber>
 //   node tools/asc.mjs check
 // API key (Agogik's own, App Manager): env ASC_KEY_ID / ASC_ISSUER_ID / ASC_PRIVATE_KEY_PATH (or ASC_PRIVATE_KEY),
@@ -220,6 +221,45 @@ async function shots(dir, file) {
   }
 }
 
+/** The app's subscriptions (Teacher plan), with their state. */
+async function subscriptions(appId) {
+  const r = await api("GET", `/v1/apps/${appId}/subscriptionGroups?include=subscriptions&limit=10`);
+  return (r.included ?? []).filter((x) => x.type === "subscriptions");
+}
+
+/** Uploads the review screenshot to every subscription that has none yet. */
+async function iap(file) {
+  if (!fs.existsSync(file)) { console.log(`no ${file}: subscriptions left as they are`); return; }
+  const a = await app();
+  const data = fs.readFileSync(file);
+  for (const sub of await subscriptions(a.id)) {
+    const cur = (await api("GET", `/v1/subscriptions/${sub.id}/appStoreReviewScreenshot`)).data;
+    if (cur) { console.log(`review screenshot: ${sub.attributes.productId} already set`); continue; }
+    const r = (await api("POST", "/v1/subscriptionAppStoreReviewScreenshots", { data: { type: "subscriptionAppStoreReviewScreenshots",
+      attributes: { fileName: path.basename(file), fileSize: data.length },
+      relationships: { subscription: { data: { type: "subscriptions", id: sub.id } } } } })).data;
+    for (const op of r.attributes.uploadOperations) {
+      const headers = Object.fromEntries((op.requestHeaders ?? []).map((h) => [h.name, h.value]));
+      const res = await fetch(op.url, { method: op.method, headers, body: data.subarray(op.offset, op.offset + op.length) });
+      if (!res.ok) throw new Error(`upload review screenshot: ${res.status}`);
+    }
+    const md5 = crypto.createHash("md5").update(data).digest("hex");
+    await api("PATCH", `/v1/subscriptionAppStoreReviewScreenshots/${r.id}`, { data: { type: "subscriptionAppStoreReviewScreenshots", id: r.id,
+      attributes: { uploaded: true, sourceFileChecksum: md5 } } });
+    console.log(`review screenshot: ${sub.attributes.productId} uploaded`);
+  }
+}
+
+/** Subscriptions ready for review go in with the app version (the first ones must). */
+async function submitSubscriptions(appId) {
+  for (const sub of await subscriptions(appId)) {
+    if (sub.attributes.state !== "READY_TO_SUBMIT") { console.log(`subscription ${sub.attributes.productId}: ${sub.attributes.state}`); continue; }
+    await api("POST", "/v1/subscriptionSubmissions", { data: { type: "subscriptionSubmissions",
+      relationships: { subscription: { data: { type: "subscriptions", id: sub.id } } } } });
+    console.log(`subscription ${sub.attributes.productId}: submitted with the version`);
+  }
+}
+
 async function submit(versionString, buildNumber) {
   const a = await app();
   const v = await editableVersion(a.id, versionString);
@@ -236,6 +276,7 @@ async function submit(versionString, buildNumber) {
   if (build?.attributes.processingState !== "VALID") throw new Error("build did not finish processing in 45 minutes; run again later");
   await api("PATCH", `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: "builds", id: build.id } });
   console.log(`build ${buildNumber} attached to ${versionString}`);
+  await submitSubscriptions(a.id);
   const open = (await api("GET", `/v1/reviewSubmissions?filter[app]=${a.id}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5`)).data;
   const sub = open[0] ?? (await api("POST", "/v1/reviewSubmissions", { data: { type: "reviewSubmissions", attributes: { platform: "IOS" },
     relationships: { app: { data: { type: "apps", id: a.id } } } } })).data;
@@ -258,6 +299,7 @@ const [cmd, ...rest] = process.argv.slice(2);
 try {
   if (cmd === "texts") await texts(rest[0] ?? "release-notes/1.0.json");
   else if (cmd === "shots") await shots(rest[0] ?? "tools/screenshots", rest[1] ?? "release-notes/1.0.json");
+  else if (cmd === "iap") await iap(rest[0] ?? "tools/screenshots/review-plan.png");
   else if (cmd === "submit") await submit(rest[0], rest[1]);
   else if (cmd === "check") await check();
   else if (cmd === "key") { credentials(); console.log("ok"); }

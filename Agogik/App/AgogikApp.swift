@@ -13,11 +13,14 @@ struct AgogikApp: App {
     @StateObject private var library = Library(demo: AgogikApp.screenshotScene != nil)
     @StateObject private var share = ShareService()
     @StateObject private var analysis = AnalysisService()
+    @StateObject private var plan = TeacherPlan(demo: AgogikApp.screenshotScene != nil)
 
     var body: some Scene {
         WindowGroup {
             Group {
-                if let n = AgogikApp.screenshotScene {
+                if AgogikApp.screenshotScene == 7 {
+                    PlanSheet(sample: true)
+                } else if let n = AgogikApp.screenshotScene {
                     MarketingView(scene: n)
                 } else {
                     RootView()
@@ -26,6 +29,7 @@ struct AgogikApp: App {
             .environmentObject(library)
             .environmentObject(share)
             .environmentObject(analysis)
+            .environmentObject(plan)
         }
     }
 }
@@ -41,9 +45,12 @@ struct RootView: View {
             HomeView(path: $path)
                 .tabItem { Label("Pieces", systemImage: "music.note.list") }
                 .tag(0)
+            StudentsView()
+                .tabItem { Label("Students", systemImage: "person.2") }
+                .tag(1)
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(1)
+                .tag(2)
         }
         .onOpenURL(perform: open)
         .alert("Agogik", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {

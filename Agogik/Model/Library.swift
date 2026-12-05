@@ -144,11 +144,16 @@ struct Take: Codable, Identifiable {
     var maps: [String: TimeMap]?
     /// A historical recording shipped with the app.
     var bundledAudio: String?
+    /// The student (in this teacher's list) who played it.
+    var studentID: String?
+    /// The measurement as it came from the engine, kept when beats were corrected by hand.
+    var originalCurve: PerformanceCurve?
 
     var kind: TakeRole { role ?? .practice }
     var isModel: Bool { kind == .model }
     var isReference: Bool { kind == .reference }
     var lessonNotes: [LessonNote] { notes ?? [] }
+    var hasCorrectedBeats: Bool { originalCurve != nil }
 
     /// The score-measured view used by the curve chart, the distribution and the share card.
     var record: PerformanceRecord? {
@@ -167,6 +172,7 @@ final class Library: ObservableObject {
     @Published private(set) var pieces: [Piece] = []
     @Published private(set) var takes: [Take] = []
     @Published private(set) var models: [String: String] = [:]
+    @Published private(set) var students: [Student] = []
     /// The take to show when a piece opens (just recorded or received).
     @Published var focusTakeID: String?
     @Published var lastError: String?
@@ -180,6 +186,7 @@ final class Library: ObservableObject {
     static let audioDir = documents.appendingPathComponent("Audio", isDirectory: true)
     static let scoresDir = documents.appendingPathComponent("Scores", isDirectory: true)
     static let modelsKey = "agogik.models"
+    static let studentsFile = documents.appendingPathComponent("students.json")
 
     init(demo: Bool = false) {
         for d in [Library.performancesDir, Library.audioDir, Library.scoresDir] {
@@ -187,7 +194,7 @@ final class Library: ObservableObject {
         }
         models = (UserDefaults.standard.dictionary(forKey: Library.modelsKey) as? [String: String]) ?? [:]
         loadPieces()
-        if demo { loadDemo() } else { loadTakes() }
+        if demo { loadDemo() } else { loadTakes(); loadStudents() }
     }
 
     // MARK: pieces
@@ -345,7 +352,8 @@ final class Library: ObservableObject {
                 for j in c.beats.indices {
                     let next = j + 1 < oc.beats.count ? oc.beats[j + 1].time : oc.beats[j].time
                     c.beats[j].time = t
-                    t += (next - oc.beats[j].time) * (1 + 0.03 * sin(Double(j) * 1.7 + Double(k) * 2.3))
+                    // older takes stray further from the model: the students' screen shows the weeks getting closer
+                    t += (next - oc.beats[j].time) * (1 + (k == 0 ? 0.05 : 0.10) * sin(Double(j) * 1.7 + Double(k) * 2.3))
                 }
                 c.id = id
                 list[i].curve = c
@@ -377,6 +385,7 @@ final class Library: ObservableObject {
             models[pid] = "\(pid)-0"
         }
         takes = list
+        loadDemoStudents(now: now)
     }
 
     func save(_ take: Take) {
@@ -480,5 +489,110 @@ final class Library: ObservableObject {
         var t = self.take(take.id) ?? take
         t.notes = (t.notes ?? []).filter { $0.id != note.id }
         if t.isReference { cacheReference(t) } else { save(t) }
+    }
+
+    // MARK: students
+
+    private func loadStudents() {
+        let dec = JSONDecoder()
+        dec.dateDecodingStrategy = .iso8601
+        if let data = try? Data(contentsOf: Library.studentsFile), let list = try? dec.decode([Student].self, from: data) {
+            students = list
+        }
+    }
+
+    private func saveStudents() {
+        let enc = JSONEncoder()
+        enc.dateEncodingStrategy = .iso8601
+        if let data = try? enc.encode(students) { try? data.write(to: Library.studentsFile, options: .atomic) }
+    }
+
+    func student(_ id: String) -> Student? { students.first { $0.id == id } }
+
+    @discardableResult
+    func addStudent(name: String) -> Student {
+        let s = Student(id: "student-" + UUID().uuidString.lowercased(), name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+                        createdAt: Date())
+        students.append(s)
+        saveStudents()
+        return s
+    }
+
+    func renameStudent(_ student: Student, to name: String) {
+        guard let i = students.firstIndex(where: { $0.id == student.id }) else { return }
+        students[i].name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        saveStudents()
+    }
+
+    /// Removes the student from the list. Their recordings stay in the pieces.
+    func deleteStudent(_ student: Student) {
+        students.removeAll { $0.id == student.id }
+        saveStudents()
+        for t in takes where t.studentID == student.id {
+            var x = t
+            x.studentID = nil
+            save(x)
+        }
+    }
+
+    func setLastPiece(_ piece: Piece, for student: Student) {
+        guard let i = students.firstIndex(where: { $0.id == student.id }) else { return }
+        students[i].lastPieceID = piece.id
+        saveStudents()
+    }
+
+    /// Recordings of a student: recorded in a lesson, assigned, or received from them under the same name.
+    func takes(of student: Student) -> [Take] {
+        takes.filter { t in
+            if let id = t.studentID { return id == student.id }
+            return !t.isModel && (t.student ?? "").trimmingCharacters(in: .whitespaces) == student.name && !student.name.isEmpty
+        }
+    }
+
+    /// Pieces a student has recordings of, the most recent first.
+    func pieces(of student: Student) -> [Piece] {
+        var last: [String: Date] = [:]
+        for t in takes(of: student) { last[t.pieceID] = max(last[t.pieceID] ?? .distantPast, t.createdAt) }
+        return pieces.filter { last[$0.id] != nil }.sorted { last[$0.id]! > last[$1.id]! }
+    }
+
+    func assign(_ take: Take, to student: Student?) {
+        var t = take
+        t.studentID = student?.id
+        if let s = student { t.student = s.name }
+        save(t)
+    }
+
+    private func loadDemoStudents(now: Date) {
+        let names = [String(localized: "Student A"), String(localized: "Student B"), String(localized: "Student C")]
+        students = names.enumerated().map { k, n in
+            Student(id: "demo-student-\(k)", name: n, createdAt: now, lastPieceID: k == 0 ? "chopin-op64-1" : nil)
+        }
+        // the three takes of the first student, a week apart
+        let weeks: [String: Double] = ["demo-s2": 14, "demo-s1": 7, "demo-own": 0]
+        for i in takes.indices {
+            if let w = weeks[takes[i].id] {
+                takes[i].studentID = "demo-student-0"
+                takes[i].createdAt = now.addingTimeInterval(-w * 86400 - 3600)
+            }
+        }
+    }
+
+    // MARK: beats corrected by hand
+
+    /// Keeps the corrected measurement and the original one.
+    func correctBeats(of take: Take, times: [Int: Double]) {
+        guard var t = self.take(take.id), let base = t.curve, !times.isEmpty else { return }
+        if t.originalCurve == nil { t.originalCurve = base }
+        t.curve = BeatEditing.apply(times, to: base, profile: t.profile)
+        save(t)
+    }
+
+    /// Back to the measurement from the engine.
+    func revertBeats(of take: Take) {
+        guard var t = self.take(take.id), let o = t.originalCurve else { return }
+        t.curve = o
+        t.originalCurve = nil
+        save(t)
     }
 }

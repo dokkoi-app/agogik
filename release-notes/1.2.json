@@ -1,0 +1,24 @@
+{
+ "version": "1.2",
+ "privacyPolicyUrl": "https://github.com/dokkoi-app/agogik/blob/main/docs/PRIVACY.md",
+ "supportUrl": "https://github.com/dokkoi-app/agogik/blob/main/docs/SUPPORT.md",
+ "localizations": {
+  "ja": {
+   "name": "Agogik",
+   "subtitle": "演奏のため・間・勢いを見える形に",
+   "promotionalText": "楽譜と録音を照らし合わせ、拍ごとのテンポと強弱を測ります。ラフマニノフやコルトーの名演奏と重ねて、どこで走り、どこで溜めたかが一目で分かります。解析は端末の中だけ。",
+   "description": "Agogik は、レッスンで言葉にしていた表現を、録音から目に見える形にするアプリです。\n\n先生の見本と比べる\n先生が弾いた見本を録音すると、それが物差しになります。楽譜は要りません。生徒の演奏を録音すると、すぐ見本と照らし合わせて、どこで時間の使い方が違うかを拍の単位で示します。\n\nレッスン画面\niPad を譜面台に置いて使う画面です。生徒を選んで「生徒が弾く」を押し、弾き終わって停止すると、見本との一番大きな違いが大きな文字で出ます。気になる所から、見本と今の演奏を聴き比べられます。\n\n生徒ごとの記録\n生徒ごと、曲ごとに、録音が見本にどれだけ近づいたかを週ごとに見られます。\n\nため、伸ばし、間、勢い\nレッスンで使う言葉のまま、見本より何パーセント長いか、短いかを示します。全体の速さの違いは除いて比べるので、ゆっくり弾いた録音がどこでもためていることにはなりません。\n\n先生の言葉を録音の上に\n先生は見本の録音の上にメモを残せます。見本と比べるどの録音にも、同じ位置にそのメモが表示されます。\n\n意図か、崩れか\n同じ曲を何度か録音すると、毎回同じ所で起きる違いと、一度だけの違いを分けて示します。\n\n家での練習へ\n見本とメモはファイルで生徒に送れます。AirDrop、メッセージ、LINE、メールで送り、サーバーは通りません。生徒は家で見本と比べ、録音を先生に返せます。\n\nピアノとバイオリン\n楽譜がなくても使えます。MusicXML の楽譜を読み込むと、拍ごとのテンポと強弱も測ります。ショパン、ドビュッシー、バッハなど12曲の楽譜と、ラフマニノフとコルトーの歴史的録音を収録しています。\n\n研究に\n拍ごとのテンポと強弱を CSV で書き出せます。拍と局所テンポを Sonic Visualiser の注釈レイヤーとして書き出せます。自動で取った拍は手で直せます。手法と精度を公開しています。別々のピアニストの録音どうしを照らし合わせたとき、拍の時刻のずれは中央値 10 ミリ秒です。\n\nプライバシー\n録音と解析は端末の中だけで扱います。録音が端末の外に出るのは、自分でレッスンのファイルを送ったときだけです。\n\n音楽大学と音楽教室の方へ\nレッスンや授業での利用、研究用のデータについては、アプリの設定から開ける音大・音楽教室向けのページに相談先を載せています。\n\n先生プラン\n生徒の記録は2人まで無料です。先生プランでは人数の上限がなくなります。1か月、6か月、1年の自動更新のサブスクリプションで、期間が終わる24時間前までに解約しない限り自動で更新されます。\n利用規約 https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+   "keywords": "ピアノ,バイオリン,レッスン,先生,見本,テンポ,強弱,ため,間,ルバート,練習,録音,音大,表現,クラシック",
+   "whatsNew": "生徒ごとの記録と、レッスン画面を加えました。"
+  },
+  "en-US": {
+   "name": "Agogik",
+   "subtitle": "Lesson timing, made visible",
+   "promotionalText": "Match your recording with the score and see tempo and dynamics beat by beat, side by side with Rachmaninoff and Cortot. Analysis stays on your iPhone.",
+   "description": "Agogik makes the timing of a performance visible, for lessons: what a teacher puts into words becomes something teacher and student can see.\n\nCompare with the teacher's model\nRecord the teacher's demonstration and it becomes the measure. No score is needed. Record a take and Agogik lines it up with the model right away, showing beat by beat where the timing differs.\n\nA lesson screen\nMade for an iPad on the music stand. Choose the student, tap Student plays, and when the playing stops the biggest difference from the model appears in large type. Listen to the model and the take from any moment.\n\nStudent records\nFor each student and piece, see week by week how close the takes came to the model.\n\nHeld back, lengthened, pause, moving ahead\nEach is shown as the share of time more or less than the model. The overall difference in pace is taken out first, so a slower take is not held back everywhere.\n\nThe teacher's words on the music\nThe teacher can pin notes to moments of the model. Every take compared with it shows them at the same place.\n\nIntention or accident\nWith several takes of the same passage, Agogik tells differences that come back every time from those that happen once.\n\nFrom the lesson to practice at home\nSend the model and the notes as a file by AirDrop, Messages, LINE or Mail. Nothing goes through a server. The student compares at home and sends takes back.\n\nPiano and violin\nWorks without a score. Import a MusicXML score to also measure tempo and dynamics on every beat. Twelve scores by Chopin, Debussy, Bach and others are included, with historical recordings by Rachmaninoff and Cortot.\n\nFor research\nExport beat-level tempo and dynamics as CSV. Export beats and local tempo as Sonic Visualiser annotation layers. Beats from the automatic alignment can be corrected by hand. The method and its accuracy are published: between two different pianists, beat times are matched with a median error of 10 ms.\n\nPrivacy\nRecordings and their analysis stay on the device. A recording leaves it only when you send a lesson file yourself.\n\nFor conservatories and music schools\nFor lessons, course material and research data, contact details for institutions are on our page for conservatories and music schools, linked from the app settings.\n\nTeacher plan\nRecords for up to 2 students are free. The Teacher plan removes the limit. It is an auto-renewing subscription of 1 month, 6 months or 1 year, renewed automatically unless cancelled at least 24 hours before the end of the period.\nTerms of Use https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+   "keywords": "piano,violin,lesson,teacher,rubato,tempo,timing,dynamics,practice,conservatory,classical",
+   "whatsNew": "Adds student records and a lesson screen."
+  }
+ },
+ "marketingUrl": "https://agogik.enechecker-ai.workers.dev"
+}

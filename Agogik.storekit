@@ -1,0 +1,107 @@
+{
+  "identifier": "6A1B2C3D",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6842303274",
+    "_developerTeamID": "67PUASFL55",
+    "_failTransactionsEnabled": false,
+    "_locale": "ja_JP",
+    "_storefront": "JPN",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21600001",
+      "localizations": [],
+      "name": "agogik_premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "900",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6800000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "No limit on the number of students",
+              "displayName": "Teacher plan, 1 month",
+              "locale": "en_US"
+            },
+            {
+              "description": "生徒の記録の人数の上限がなくなります",
+              "displayName": "先生プラン 1か月",
+              "locale": "ja"
+            }
+          ],
+          "productID": "com.agogik.Agogik.teacher.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "agogik_monthly",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4800",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6800000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "No limit on the number of students",
+              "displayName": "Teacher plan, 6 months",
+              "locale": "en_US"
+            },
+            {
+              "description": "生徒の記録の人数の上限がなくなります",
+              "displayName": "先生プラン 6か月",
+              "locale": "ja"
+            }
+          ],
+          "productID": "com.agogik.Agogik.teacher.halfyear",
+          "recurringSubscriptionPeriod": "P6M",
+          "referenceName": "agogik_halfyear",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "8400",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6800000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "No limit on the number of students",
+              "displayName": "Teacher plan, 1 year",
+              "locale": "en_US"
+            },
+            {
+              "description": "生徒の記録の人数の上限がなくなります",
+              "displayName": "先生プラン 1年",
+              "locale": "ja"
+            }
+          ],
+          "productID": "com.agogik.Agogik.teacher.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "agogik_annual",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

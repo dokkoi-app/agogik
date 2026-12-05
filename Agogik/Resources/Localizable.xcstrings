@@ -67,6 +67,17 @@
         }
       }
     },
+    "%lld beats moved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld拍を動かしました"
+          }
+        }
+      }
+    },
     "%lld curves withdrawn." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -74,6 +85,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 件の曲線を取り下げました。"
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日"
+          }
+        }
+      }
+    },
+    "%lld months" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldか月"
           }
         }
       }
@@ -107,6 +140,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音 %lld件"
+          }
+        }
+      }
+    },
+    "%lld weeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld週間"
+          }
+        }
+      }
+    },
+    "%lld years" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld年"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
           }
         }
       }
@@ -173,6 +239,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "全体で見本より %lld%% 遅い"
+          }
+        }
+      }
+    },
+    "1 month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1か月"
+          }
+        }
+      }
+    },
+    "1 year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1年"
           }
         }
       }
@@ -287,6 +375,28 @@
         }
       }
     },
+    "Add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加"
+          }
+        }
+      }
+    },
+    "Add a note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモを残す"
+          }
+        }
+      }
+    },
     "Add a note here" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -305,6 +415,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "楽譜を追加（MusicXML）"
+          }
+        }
+      }
+    },
+    "Add a student" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒を追加"
           }
         }
       }
@@ -338,6 +459,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%2$@ に録音を %1$lld 件追加しました。"
+          }
+        }
+      }
+    },
+    "Adjust beats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍を修正"
           }
         }
       }
@@ -430,6 +562,17 @@
         }
       }
     },
+    "Beats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍"
+          }
+        }
+      }
+    },
     "Both off unless you turn them on. Only the tempo and dynamics curves and the piece title are sent, never the recording, and only the latest shared performance of each piece counts. The open dataset (CC BY 4.0) is published for research; copies of a published release made by others cannot be recalled." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -470,6 +613,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "Change the piece" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "曲を変える"
           }
         }
       }
@@ -716,6 +870,50 @@
         }
       }
     },
+    "Difference" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本との違い"
+          }
+        }
+      }
+    },
+    "Difference %lld%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本との違い %lld%%"
+          }
+        }
+      }
+    },
+    "Difference %lld%% → %lld%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本との違い %lld%% → %lld%%"
+          }
+        }
+      }
+    },
+    "Difference from the model: how differently each take used time, as a median over the week, after the overall difference in pace. Lower is closer to the model." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本との違いは、全体の速さの違いを除いたうえで、時間の使い方が見本とどれだけ違うかを、その週の録音の中央値で示します。小さいほど見本に近い演奏です。"
+          }
+        }
+      }
+    },
     "Done" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -723,6 +921,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完了"
+          }
+        }
+      }
+    },
+    "Drag the beat or move it in 10 ms steps. Tempo is measured again from the corrected beats; the original measurement is kept and can be restored." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍は、ドラッグするか10ミリ秒ずつ動かせます。テンポは直した拍から測り直します。元の測定は残り、元に戻せます。"
           }
         }
       }
@@ -771,6 +980,17 @@
         }
       }
     },
+    "End the lesson" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レッスンを終える"
+          }
+        }
+      }
+    },
     "Engine" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -789,6 +1009,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "均等な拍"
+          }
+        }
+      }
+    },
+    "Every student, week by week." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒ごとに、\n週ごとの変化を見る。"
           }
         }
       }
@@ -837,6 +1068,17 @@
         }
       }
     },
+    "Export for Sonic Visualiser" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonic Visualiser 形式で書き出す"
+          }
+        }
+      }
+    },
     "Faster" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -855,6 +1097,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "音大・音楽教室の方へ"
+          }
+        }
+      }
+    },
+    "For schools and music studios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学校・音楽教室での導入"
           }
         }
       }
@@ -1024,6 +1277,17 @@
         }
       }
     },
+    "How close each week's takes came to the model." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎週の録音が見本にどれだけ近づいたかを示します。"
+          }
+        }
+      }
+    },
     "Image and short video for social media. CSV for research." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1075,6 +1339,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音を読み込む"
+          }
+        }
+      }
+    },
+    "In Sonic Visualiser, open the recording, then File > Import Annotation Layer for each .svl file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonic Visualiser で録音を開き、.svl ファイルを1つずつ「File > Import Annotation Layer」で読み込みます。"
           }
         }
       }
@@ -1266,6 +1541,28 @@
         }
       }
     },
+    "Listen from here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここから聴く"
+          }
+        }
+      }
+    },
+    "Listen from just before this beat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この拍の少し前から聴く"
+          }
+        }
+      }
+    },
     "Listening to the recording…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1284,6 +1581,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リスト：愛の夢 第3番"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込んでいます…"
           }
         }
       }
@@ -1339,6 +1647,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "動画を作成しています…"
+          }
+        }
+      }
+    },
+    "Manage subscription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブスクリプションを管理"
           }
         }
       }
@@ -1596,6 +1915,17 @@
         }
       }
     },
+    "Next beat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の拍"
+          }
+        }
+      }
+    },
     "No account, no server" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1614,6 +1944,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この基準（テンポ 8%、強弱 3 dB）では、はっきりした違いはありません。"
+          }
+        }
+      }
+    },
+    "No large difference from the model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本との大きな違いはありません"
           }
         }
       }
@@ -1702,6 +2043,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この楽譜の共有された演奏はまだありません。共有された曲線が集まるほど分布ができていきます。"
+          }
+        }
+      }
+    },
+    "No students" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒がいません"
           }
         }
       }
@@ -1893,6 +2245,17 @@
         }
       }
     },
+    "Payment is charged to the Apple Account. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the period. It can be cancelled in the subscriptions of the Apple Account in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お支払いは Apple アカウントに請求されます。期間が終わる24時間前までに解約しない限り、自動で更新されます。解約は、設定の Apple アカウントのサブスクリプションからいつでもできます。"
+          }
+        }
+      }
+    },
     "Performances per piece" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1948,6 +2311,17 @@
         }
       }
     },
+    "Pieces of this student" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この生徒の曲"
+          }
+        }
+      }
+    },
     "Place the device near the instrument, then tap to start" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1970,6 +2344,17 @@
         }
       }
     },
+    "Play again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度"
+          }
+        }
+      }
+    },
     "Play from here" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1977,6 +2362,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ここから再生"
+          }
+        }
+      }
+    },
+    "Previous beat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の拍"
           }
         }
       }
@@ -2043,6 +2439,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音"
+          }
+        }
+      }
+    },
+    "Record a model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本を録る"
           }
         }
       }
@@ -2168,6 +2575,17 @@
         }
       }
     },
+    "Records for up to 2 students are free. The Teacher plan removes the limit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒の記録は2人まで無料です。先生プランでは人数の上限がなくなります。"
+          }
+        }
+      }
+    },
     "Rename" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2197,6 +2615,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "研究"
+          }
+        }
+      }
+    },
+    "Restore purchases" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入を復元"
+          }
+        }
+      }
+    },
+    "Revert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元に戻す"
           }
         }
       }
@@ -2421,6 +2861,17 @@
         }
       }
     },
+    "Send to the student" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒に送る"
+          }
+        }
+      }
+    },
     "Send with the model" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2450,6 +2901,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "系列"
+          }
+        }
+      }
+    },
+    "Set on the nearest onset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近くの音の立ち上がりに合わせる"
           }
         }
       }
@@ -2674,6 +3136,17 @@
         }
       }
     },
+    "Start a lesson" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レッスンを開始"
+          }
+        }
+      }
+    },
     "Start recording" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2681,6 +3154,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "録音を開始"
+          }
+        }
+      }
+    },
+    "Start the Teacher plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先生プランを開始"
           }
         }
       }
@@ -2736,6 +3220,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "途中で止めても、どこまで弾いたかを自動で見つけます。繰り返しの有無も自動で判断します。"
+          }
+        }
+      }
+    },
+    "Student" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒"
+          }
+        }
+      }
+    },
+    "Student A" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒A"
+          }
+        }
+      }
+    },
+    "Student B" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒B"
+          }
+        }
+      }
+    },
+    "Student C" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒C"
+          }
+        }
+      }
+    },
+    "Student plays" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒が弾く"
+          }
+        }
+      }
+    },
+    "Student's name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒の名前"
+          }
+        }
+      }
+    },
+    "Students" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生徒"
           }
         }
       }
@@ -2850,6 +3411,50 @@
         }
       }
     },
+    "Teacher plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先生プラン"
+          }
+        }
+      }
+    },
+    "Teacher plan, 1 month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先生プラン 1か月"
+          }
+        }
+      }
+    },
+    "Teacher plan, 1 year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先生プラン 1年"
+          }
+        }
+      }
+    },
+    "Teacher plan, 6 months" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先生プラン 6か月"
+          }
+        }
+      }
+    },
     "Teacher's demonstration" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2945,6 +3550,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拍ごとのテンポ"
+          }
+        }
+      }
+    },
+    "Terms of Use (EULA)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用規約（EULA）"
+          }
+        }
+      }
+    },
+    "The Teacher plan is active." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先生プランが有効です。"
           }
         }
       }
@@ -3213,6 +3840,17 @@
         }
       }
     },
+    "This performance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今の演奏"
+          }
+        }
+      }
+    },
     "This piece came with a student's curve. Import the same MusicXML score to record it here." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3242,6 +3880,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この録音は見本と同じ曲ではないか、一部しか重なっていないようです。曲と見本を確認してください。"
+          }
+        }
+      }
+    },
+    "This student was removed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この生徒は削除されました"
           }
         }
       }
@@ -3356,6 +4005,17 @@
         }
       }
     },
+    "Unnamed student" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前のない生徒"
+          }
+        }
+      }
+    },
     "Untitled piece" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3429,6 +4089,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "バイオリン"
+          }
+        }
+      }
+    },
+    "Week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週"
+          }
+        }
+      }
+    },
+    "Week by week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週ごとの変化"
+          }
+        }
+      }
+    },
+    "Week of %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の週"
           }
         }
       }

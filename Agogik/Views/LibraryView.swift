@@ -197,6 +197,8 @@ struct NewPieceSheet: View {
 struct SettingsView: View {
     @EnvironmentObject var share: ShareService
     @EnvironmentObject var library: Library
+    @EnvironmentObject var plan: TeacherPlan
+    @State private var showPlan = false
     @State private var showConsent = false
     @State private var withdrawing = false
     @State private var withdrawnCount: Int?
@@ -211,6 +213,21 @@ struct SettingsView: View {
                     Text("Lessons")
                 } footer: {
                     Text("Shown on the recordings and notes you send to a teacher or a student. Lesson files go directly from device to device (AirDrop, Messages, Mail), never through a server.")
+                }
+                Section {
+                    if plan.isActive {
+                        Label("The Teacher plan is active.", systemImage: "checkmark.seal")
+                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                            Label("Manage subscription", systemImage: "creditcard")
+                        }
+                    } else {
+                        Button { showPlan = true } label: { Label("Start the Teacher plan", systemImage: "person.2") }
+                    }
+                    Button("Restore purchases") { Task { await plan.restore() } }
+                } header: {
+                    Text("Teacher plan")
+                } footer: {
+                    Text("Records for up to 2 students are free. The Teacher plan removes the limit.")
                 }
                 Section {
                     Toggle("Share new performances", isOn: Binding(get: { share.shareByDefault }, set: { v in
@@ -244,7 +261,7 @@ struct SettingsView: View {
                     if let p = Links.publicPage { Link(destination: p) { Label("Performances per piece", systemImage: "chart.line.uptrend.xyaxis") } }
                 }
                 Section {
-                    Link(destination: Links.institutions) { Label("For conservatories and music schools", systemImage: "building.columns") }
+                    Link(destination: Links.institutions) { Label("For schools and music studios", systemImage: "building.columns") }
                 } footer: {
                     Text("Lesson use, course material and research data. Contact details are on the page.")
                 }
@@ -257,6 +274,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .sheet(isPresented: $showPlan) { PlanSheet() }
             .sheet(isPresented: $showConsent) {
                 ConsentSheet {
                     share.consentGiven = true

@@ -25,6 +25,7 @@ enum Links {
     static var institutions: URL { URL(string: Bundle.main.object(forInfoDictionaryKey: "AgogikInstitutionsURL") as? String ?? "") ?? repository }
     static let support = URL(string: "https://github.com/dokkoi-app/agogik/blob/main/docs/SUPPORT.md")!
     static let rights = URL(string: "https://github.com/dokkoi-app/agogik/blob/main/docs/RIGHTS.md")!
+    static let eula = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     static var publicPage: URL? { Server.base }
     static var dataset: URL? { Server.url("/dataset") }
 }

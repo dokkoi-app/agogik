@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(FoundationXML)
+import FoundationXML
+#endif
 @testable import AgogikCore
 
 /// A small MusicXML score: 4/4, a two-measure repeated section and a closing measure, one note per beat.
@@ -259,5 +262,51 @@ final class TimingTests: XCTestCase {
         var c = a; c.refStart = 5; c.refEnd = 6
         let r = { (x: ExpressiveMark) in TimingReport(basis: .model, segments: [], expressions: [x], pace: 1, rubato: 0, confidence: 1) }
         XCTAssertEqual(Timing.recurrence(a, in: [r(b), r(c)]), 1)
+    }
+
+    private func gridCurve(times: [Double], unitRatio: Double = 1) -> PerformanceCurve {
+        var beats: [BeatMeasurement] = []
+        for (i, t) in times.enumerated() {
+            var bpm: Double?, qpm: Double?
+            if i + 1 < times.count { qpm = 60 / (times[i + 1] - t); bpm = qpm! / unitRatio }
+            beats.append(BeatMeasurement(index: i, measure: "\(i / 4 + 1)", beat: i % 4 + 1, pass: 1, position: Double(i),
+                                         time: t, bpm: bpm, qpm: qpm, level: -20, relLevel: 0, interpolated: false))
+        }
+        return PerformanceCurve(id: "c", pieceKey: "k", title: "T", composer: "", source: .selfPerformance, performer: nil, year: nil,
+                                engine: agogikEngineVersion, repeatMode: .unfold, gridBeats: times.count, medianBPM: 60,
+                                tuningCents: 0, transposition: 0, confidence: 1, flags: [], beats: beats)
+    }
+
+    func testBeatCorrectionRecomputesTempo() {
+        // beats every 0.5 s (120 qpm); beat 4 was found 0.2 s late, and the notated beat is a half note (ratio 2)
+        var times = (0..<10).map { Double($0) * 0.5 }
+        times[4] += 0.2
+        let curve = gridCurve(times: times, unitRatio: 2)
+        let fixed = BeatEditing.apply([4: 2.0], to: curve)
+        XCTAssertEqual(fixed.beats[4].time, 2.0, accuracy: 1e-9)
+        XCTAssertEqual(fixed.beats[4].edited, true)
+        XCTAssertNil(fixed.beats[3].edited)
+        XCTAssertEqual(fixed.beats[3].qpm!, 120, accuracy: 1e-6)
+        XCTAssertEqual(fixed.beats[4].qpm!, 120, accuracy: 1e-6)
+        XCTAssertEqual(fixed.beats[4].bpm!, 60, accuracy: 1e-6, "notated beat unit is kept")
+        XCTAssertTrue(fixed.flags.contains("edited"))
+        XCTAssertTrue(CurveExport.csv([fixed]).contains(",1\n"))
+        // a time past the next beat is kept before it
+        let clamped = BeatEditing.apply([4: 9.0], to: curve)
+        XCTAssertLessThan(clamped.beats[4].time, clamped.beats[5].time)
+    }
+
+    func testSonicVisualiserLayersAreWellFormed() throws {
+        var curve = gridCurve(times: (0..<8).map { 1 + Double($0) * 0.5 })
+        curve.title = "A & B <test>"
+        for svl in [SonicVisualiser.beatsLayer(curve, name: curve.title), SonicVisualiser.tempoLayer(curve)] {
+            let doc = try XMLDocument(data: Data(svl.utf8))
+            let points = try doc.nodes(forXPath: "//dataset/point")
+            XCTAssertGreaterThanOrEqual(points.count, 7)
+            let first = (points[0] as? XMLElement)?.attribute(forName: "frame")?.stringValue
+            XCTAssertEqual(first, "44100")
+            XCTAssertEqual(try doc.nodes(forXPath: "//display/layer").count, 1)
+        }
+        XCTAssertTrue(SonicVisualiser.beatsCSV(curve).hasPrefix("1.0000,1.1\n"))
     }
 }

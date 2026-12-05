@@ -14,7 +14,8 @@ struct MarketingView: View {
         case 1: return "See the held-back beats, the pauses, the push."
         case 2: return "Teacher's notes, pinned to the music."
         case 3: return "Every time, or just once?"
-        case 4: return "No score needed. Piano and violin."
+        case 4: return "Every student, week by week."
+        case 5: return "No score needed. Piano and violin."
         default: return "Send the model. Compare at home."
         }
     }
@@ -24,7 +25,8 @@ struct MarketingView: View {
         case 1: return "Each take is lined up with the model recording, beat by beat."
         case 2: return "A note left on the model shows on every take."
         case 3: return "Takes that agree point to an intention, not an accident."
-        case 4: return "Record the teacher's demonstration: it becomes the measure."
+        case 4: return "How close each week's takes came to the model."
+        case 5: return "Record the teacher's demonstration: it becomes the measure."
         default: return "By AirDrop or Messages. Nothing goes through a server."
         }
     }
@@ -92,6 +94,11 @@ struct MarketingView: View {
             return AnyView(CalloutCard(color: every ? .green : .orange, title: String(localized: "\(n + 1) of \(d.recurrence.takes + 1) takes"),
                                        detail: every ? String(localized: "The same place every time") : String(localized: "The same place, more than once")))
         case 4:
+            let w = d.weeks.compactMap(\.difference)
+            guard let a = w.first, let b = w.last, w.count > 1 else { return nil }
+            return AnyView(CalloutCard(color: .green, title: String(localized: "Difference \(Int((a * 100).rounded()))% → \(Int((b * 100).rounded()))%"),
+                                       detail: String(localized: "Week by week")))
+        case 5:
             return AnyView(CalloutCard(color: .red, title: String(localized: "Record first"),
                                        detail: String(localized: "Choose the piece after playing")))
         default:
@@ -110,6 +117,8 @@ struct Demo {
     let report: TimingReport
     let focus: ExpressiveMark?
     let recurrence: (counts: [String: Int], takes: Int)
+    let student: Student?
+    let weeks: [WeekSummary]
 
     init?(library: Library) {
         guard let p = library.piece("chopin-op64-1"), let m = library.model(for: p),
@@ -117,6 +126,8 @@ struct Demo {
         piece = p; model = m; take = t; report = r
         focus = r.expressions.filter { $0.kind == .tame }.max { $0.amount < $1.amount } ?? r.expressions.first
         recurrence = TakeComparison.recurrence(of: r, take: t, target: m, others: library.takes(for: p))
+        student = library.students.first
+        weeks = student.map { StudentProgress.weeks(of: $0, piece: p, library: library) } ?? []
     }
 
     func place(_ e: ExpressiveMark) -> String {
@@ -226,8 +237,9 @@ struct DemoScreen: View {
             }
             if let d = Demo(library: library) {
                 switch scene {
-                case 4: homeScreen
-                case 5: lessonScreen(d)
+                case 4: studentScreen(d)
+                case 5: homeScreen
+                case 6: lessonScreen(d)
                 default: pieceScreen(d)
                 }
             }
@@ -365,6 +377,34 @@ struct DemoScreen: View {
                         }
                         .padding(.vertical, 9)
                         if i < min(4, library.recentPieces.count) - 1 { Divider().padding(.leading, 36) }
+                    }
+                }
+            }
+        }
+    }
+
+    func studentScreen(_ d: Demo) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(d.student?.displayName ?? "").font(.system(size: 28, weight: .bold)).padding(.horizontal, 18)
+            Text(d.piece.displayTitle).font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 18)
+            Text("Week by week").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 28)
+            card {
+                WeekChart(weeks: d.weeks).frame(height: pad ? 260 : 170)
+            }
+            card {
+                VStack(spacing: 0) {
+                    ForEach(Array(d.weeks.reversed().enumerated()), id: \.offset) { i, w in
+                        HStack {
+                            Text("Week of \(w.start.formatted(.dateTime.month().day()))")
+                            Spacer()
+                            Text("\(w.takes.count) recordings").foregroundStyle(.secondary)
+                            if let x = w.difference {
+                                Text("Difference \(Int((x * 100).rounded()))%").monospacedDigit()
+                            }
+                        }
+                        .font(.subheadline)
+                        .padding(.vertical, 9)
+                        if i < d.weeks.count - 1 { Divider() }
                     }
                 }
             }
