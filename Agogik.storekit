@@ -69,33 +69,6 @@
           "subscriptionGroupID": "21600001",
           "type": "RecurringSubscription",
           "winbackOffers": []
-        },
-        {
-          "adHocOffers": [],
-          "codeOffers": [],
-          "displayPrice": "8400",
-          "familyShareable": false,
-          "groupNumber": 1,
-          "internalID": "6800000001",
-          "introductoryOffer": null,
-          "localizations": [
-            {
-              "description": "No limit on the number of students",
-              "displayName": "Teacher plan, 1 year",
-              "locale": "en_US"
-            },
-            {
-              "description": "生徒の記録の人数の上限がなくなります",
-              "displayName": "先生プラン 1年",
-              "locale": "ja"
-            }
-          ],
-          "productID": "com.agogik.Agogik.teacher.annual",
-          "recurringSubscriptionPeriod": "P1Y",
-          "referenceName": "agogik_annual",
-          "subscriptionGroupID": "21600001",
-          "type": "RecurringSubscription",
-          "winbackOffers": []
         }
       ]
     }

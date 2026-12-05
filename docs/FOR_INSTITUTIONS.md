@@ -51,7 +51,7 @@ Agogik は、レッスンで言葉にしていた表現（ため・伸ばし・�
 ### 料金と導入
 
 - アプリの機能は無料で使えます。生徒の記録は2人まで無料です。
-- **先生プラン**（生徒の人数の上限がなくなります）：月額 900円、6か月 4,800円、年額 8,400円。App Store のサブスクリプションです。
+- **先生プラン**（生徒の人数の上限がなくなります）：月額 900円、6か月 4,800円。App Store のサブスクリプションです。
 - **学校・音楽教室でまとめて導入する場合**：先生プランは、Apple School Manager と Apple Business で先生の人数分まとめて買えます（複数席の購入）。買った席は、お使いの端末管理（MDM）で先生ごとに割り当て、あとから増やしたり減らしたりできます。アプリ自体は無料なので、端末へは MDM でそのまま配れます。
 
 ### データの扱い（導入前の確認用）
@@ -136,8 +136,8 @@ their confidence and left out of distributions.
 ### Pricing and adoption
 
 - The app's features are free. Records for up to 2 students are free.
-- **Teacher plan** (no limit on students): 900 yen a month, 4,800 yen for 6 months, 8,400 yen a year in Japan
-  (US$5.99, US$29.99, US$49.99). An App Store subscription.
+- **Teacher plan** (no limit on students): 900 yen a month or 4,800 yen for 6 months in Japan
+  (US$5.99, US$29.99). An App Store subscription.
 - **Schools and music studios**: the Teacher plan can be bought for several teachers at once in Apple School Manager and Apple Business
   (multiseat purchasing). Seats are assigned to teachers with your device management (MDM) and can be added or removed later. The app
   itself is free and can be distributed with MDM as it is.

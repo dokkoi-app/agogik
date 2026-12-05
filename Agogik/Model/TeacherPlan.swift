@@ -4,8 +4,7 @@ import StoreKit
 /// The Teacher plan: records for more than `freeStudents` students. Everything else in the app is free.
 @MainActor
 final class TeacherPlan: ObservableObject {
-    static let productIDs = ["com.agogik.Agogik.teacher.monthly", "com.agogik.Agogik.teacher.halfyear",
-                             "com.agogik.Agogik.teacher.annual"]
+    static let productIDs = ["com.agogik.Agogik.teacher.monthly", "com.agogik.Agogik.teacher.halfyear"]
     static let freeStudents = 2
 
     @Published private(set) var products: [Product] = []

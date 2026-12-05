@@ -316,8 +316,7 @@ struct PlanSheet: View {
 
     static let sampleRows: [SampleRow] = [
         SampleRow(id: "m", name: String(localized: "Teacher plan, 1 month"), period: String(localized: "1 month"), price: "$5.99"),
-        SampleRow(id: "h", name: String(localized: "Teacher plan, 6 months"), period: String(localized: "\(6) months"), price: "$29.99"),
-        SampleRow(id: "a", name: String(localized: "Teacher plan, 1 year"), period: String(localized: "1 year"), price: "$49.99")
+        SampleRow(id: "h", name: String(localized: "Teacher plan, 6 months"), period: String(localized: "\(6) months"), price: "$29.99")
     ]
 
     var body: some View {
@@ -329,7 +328,7 @@ struct PlanSheet: View {
                 if sample {
                     Section {
                         ForEach(Self.sampleRows) { r in
-                            PlanRow(name: r.name, period: r.period, price: r.price, selected: r.id == "a", action: {})
+                            PlanRow(name: r.name, period: r.period, price: r.price, selected: r.id == "h", action: {})
                         }
                     }
                     Section {

@@ -221,6 +221,9 @@ async function shots(dir, file) {
   }
 }
 
+/** The plans the app sells (monthly and 6 months). */
+const PLAN_IDS = ["com.agogik.Agogik.teacher.monthly", "com.agogik.Agogik.teacher.halfyear"];
+
 /** The app's subscriptions (Teacher plan), with their state. */
 async function subscriptions(appId) {
   const r = await api("GET", `/v1/apps/${appId}/subscriptionGroups?include=subscriptions&limit=10`);
@@ -233,8 +236,9 @@ async function iap(file) {
   const a = await app();
   const data = fs.readFileSync(file);
   for (const sub of await subscriptions(a.id)) {
+    if (!PLAN_IDS.includes(sub.attributes.productId)) continue;
     const cur = (await api("GET", `/v1/subscriptions/${sub.id}/appStoreReviewScreenshot`)).data;
-    if (cur) { console.log(`review screenshot: ${sub.attributes.productId} already set`); continue; }
+    if (cur) await api("DELETE", `/v1/subscriptionAppStoreReviewScreenshots/${cur.id}`);
     const r = (await api("POST", "/v1/subscriptionAppStoreReviewScreenshots", { data: { type: "subscriptionAppStoreReviewScreenshots",
       attributes: { fileName: path.basename(file), fileSize: data.length },
       relationships: { subscription: { data: { type: "subscriptions", id: sub.id } } } } })).data;
@@ -253,6 +257,7 @@ async function iap(file) {
 /** Subscriptions ready for review go in with the app version (the first ones must). */
 async function submitSubscriptions(appId) {
   for (const sub of await subscriptions(appId)) {
+    if (!PLAN_IDS.includes(sub.attributes.productId)) continue;
     if (sub.attributes.state !== "READY_TO_SUBMIT") { console.log(`subscription ${sub.attributes.productId}: ${sub.attributes.state}`); continue; }
     await api("POST", "/v1/subscriptionSubmissions", { data: { type: "subscriptionSubmissions",
       relationships: { subscription: { data: { type: "subscriptions", id: sub.id } } } } });
