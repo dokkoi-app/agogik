@@ -1,5 +1,6 @@
 import SwiftUI
 import Charts
+import StoreKit
 import AgogikCore
 
 /// The teacher's students: each one's pieces and how their takes moved, week by week.
@@ -328,7 +329,7 @@ struct PlanSheet: View {
                 if sample {
                     Section {
                         ForEach(Self.sampleRows) { r in
-                            row(name: r.name, period: r.period, price: r.price, selected: r.id == "a") {}
+                            PlanRow(name: r.name, period: r.period, price: r.price, selected: r.id == "a", action: {})
                         }
                     }
                     Section {
@@ -379,10 +380,26 @@ struct PlanSheet: View {
     var selectedID: String? { chosen ?? plan.products.last?.id }
 
     func productRow(_ p: Product) -> some View {
-        row(name: p.displayName, period: TeacherPlan.period(p), price: p.displayPrice, selected: selectedID == p.id) { chosen = p.id }
+        let id = p.id
+        return PlanRow(name: p.displayName, period: TeacherPlan.period(p), price: p.displayPrice,
+                       selected: selectedID == id, action: { chosen = id })
     }
 
-    func row(name: String, period: String, price: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    func buy() {
+        guard let id = selectedID, let p = plan.products.first(where: { $0.id == id }) else { return }
+        Task { await plan.purchase(p) }
+    }
+}
+
+/// One plan in the Teacher plan sheet: name, period, price and a check mark.
+struct PlanRow: View {
+    let name: String
+    let period: String
+    let price: String
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
         Button(action: action) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
@@ -395,10 +412,5 @@ struct PlanSheet: View {
                     .foregroundStyle(selected ? Color.accentColor : Color.secondary)
             }
         }
-    }
-
-    func buy() {
-        guard let id = selectedID, let p = plan.products.first(where: { $0.id == id }) else { return }
-        Task { await plan.purchase(p) }
     }
 }
